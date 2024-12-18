@@ -17,5 +17,10 @@
     <string name="shop">Shop</string>
     <string name="trasp">Trasp</string>
     <string name="viaggi">Viaggi</string>
+    <string name="nome_conto">NOME CONTO</string>
+    <string name="badge_conto">BADGE CONTO</string>
+    <string name="inserisci_nome_conto">Inserisci nome conto</string>
+    <string name="saldo_iniziale_conto">SALDO INIZIALE CONTO</string>
+    <string name="inserisci_nel_totale">Inserisci nel Totale</string>
 
 </resources>
