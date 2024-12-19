@@ -1,3 +1,17 @@
 <resources>
     <string name="app_name">PaySlice</string>
+    <string name="totale">Totale</string>
+    <string name="title_activity_bottom_navigation_views">BottomNavigationViewsActivity</string>
+    <string name="title_home">Home</string>
+    <string name="title_categorie">Categorie</string>
+    <string name="title_conti">Conti</string>
+    <string name="aggiungi_conto">Aggiungi conto</string>
+    <string name="aggiungi_attivita">Aggiungi attività</string>
+    <string name="aggiungi_categoria">Aggiungi categoria</string>
+    <string name="spesa">Spesa</string>
+    <string name="entrata">Entrata</string>
+    <string name="nome">Nome</string>
+    <string name="data">Data</string>
+    <string name="importo">Importo</string>
+
 </resources>
