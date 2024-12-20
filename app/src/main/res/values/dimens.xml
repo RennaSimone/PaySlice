@@ -5,6 +5,4 @@
     <dimen name="bottom_navigation_bar_height">75dp</dimen>
     <dimen name="button_height_from_bottom_nav_bar">25dp</dimen>
     <dimen name="margin">16dp</dimen>
-    <color name="black">#FF000000</color>
-    <color name="white">#FFFFFFFF</color>
 </resources>
