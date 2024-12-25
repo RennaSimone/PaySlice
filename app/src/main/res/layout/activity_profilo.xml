@@ -5,7 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ProfiloActivity">
+    tools:context=".ui.home.ProfiloActivity">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -20,7 +20,7 @@
             android:layout_marginTop="50dp"/>
 
         <Button
-            android:id="@+id/button_disconnettiConto"
+            android:id="@+id/button_disconnettiProfilo"
             android:layout_width="275dp"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
@@ -33,7 +33,7 @@
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
             android:text="@string/cambia_valuta"
-            android:layout_below="@id/button_disconnettiConto"
+            android:layout_below="@id/button_disconnettiProfilo"
             android:layout_marginTop="20dp"/>
 
         <Button

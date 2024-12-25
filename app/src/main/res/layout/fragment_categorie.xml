@@ -34,7 +34,7 @@
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp"
-            android:background="@drawable/round_backgroud">
+            android:background="@drawable/round_background">
 
             <LinearLayout
                 android:id="@+id/button_containerCategorie"

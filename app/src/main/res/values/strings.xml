@@ -16,5 +16,7 @@
     <string name="disconnetti_profilo">Disconnetti profilo</string>
     <string name="cambia_valuta">Cambia valuta</string>
     <string name="indietro">Indietro</string>
+    <string name="si">Sì</string>
+    <string name="no">No</string>
 
 </resources>

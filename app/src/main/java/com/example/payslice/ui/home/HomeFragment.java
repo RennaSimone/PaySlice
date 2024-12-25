@@ -14,7 +14,6 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.payslice.ProfiloActivity;
 import com.example.payslice.R;
 import com.example.payslice.databinding.FragmentHomeBinding;
 
