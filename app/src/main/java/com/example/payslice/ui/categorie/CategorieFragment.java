@@ -39,17 +39,12 @@ public class CategorieFragment extends Fragment {
 
         Button aggiungiSpesaButton = view.findViewById(R.id.button_spesaCategorie);
         Button aggiungiEntrataButton = view.findViewById(R.id.button_entrataCategorie);
-        Button aggiungiCategoriaButton = view.findViewById(R.id.button_aggiungiCategoria);
 
         aggiungiSpesaButton.setOnClickListener(v -> {
             Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
         });
 
         aggiungiEntrataButton.setOnClickListener(v -> {
-            Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
-        });
-
-        aggiungiCategoriaButton.setOnClickListener(v -> {
             Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
         });
 

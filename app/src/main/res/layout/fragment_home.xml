@@ -49,7 +49,7 @@
             android:textSize="45sp"/>
 
         <Button
-            android:id="@+id/button_profile"
+            android:id="@+id/button_profilo"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_alignParentEnd="true"

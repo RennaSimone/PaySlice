@@ -1,5 +1,6 @@
 package com.example.payslice.ui.home;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -13,6 +14,7 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
 
+import com.example.payslice.ProfiloActivity;
 import com.example.payslice.R;
 import com.example.payslice.databinding.FragmentHomeBinding;
 
@@ -37,13 +39,14 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Button profileButton = view.findViewById(R.id.button_profile);
+        Button profiloButton = view.findViewById(R.id.button_profilo);
         Button spesaButton = view.findViewById(R.id.button_spesaHome);
         Button entrataButton = view.findViewById(R.id.button_entrataHome);
         Button aggiungiAttivitaButton = view.findViewById(R.id.button_aggiungiAttivita);
 
-        profileButton.setOnClickListener(v -> {
-                Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
+        profiloButton.setOnClickListener(v -> {
+                Intent intent = new Intent(getContext(), ProfiloActivity.class);
+                startActivity(intent);
         });
 
         spesaButton.setOnClickListener(v -> {

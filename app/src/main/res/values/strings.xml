@@ -13,5 +13,8 @@
     <string name="nome">Nome</string>
     <string name="data">Data</string>
     <string name="importo">Importo</string>
+    <string name="disconnetti_profilo">Disconnetti profilo</string>
+    <string name="cambia_valuta">Cambia valuta</string>
+    <string name="indietro">Indietro</string>
 
 </resources>
