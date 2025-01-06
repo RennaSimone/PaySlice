@@ -1,4 +1,4 @@
-package com.example.payslice.ui.categorie;
+package com.example.payslice.ui.bottomNavigationViews.categorie;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
+import com.example.payslice.adapter.CategoriaAdapter;
 
 public class CategorieFragment extends Fragment {
 
@@ -24,11 +25,9 @@ public class CategorieFragment extends Fragment {
                              ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_categorie, container, false);
 
-        // Inizializza RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerViewCategorie);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        // Inizializza l'Adapter con il click listener
         CategoriaAdapter adapter = new CategoriaAdapter(categoria -> {
             // Comportamento al click di una categoria
             String messaggio = "Hai cliccato: " + categoria.getNome();
@@ -36,10 +35,8 @@ public class CategorieFragment extends Fragment {
         });
         recyclerView.setAdapter(adapter);
 
-        // Inizializza ViewModel
         viewModel = new ViewModelProvider(this).get(CategorieViewModel.class);
 
-        // Osserva i dati del ViewModel
         viewModel.getCategorie().observe(getViewLifecycleOwner(), categorie -> {
             adapter.setCategorie(categorie);
         });

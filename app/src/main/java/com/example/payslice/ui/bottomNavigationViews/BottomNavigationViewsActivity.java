@@ -1,7 +1,8 @@
-package com.example.payslice;
+package com.example.payslice.ui.bottomNavigationViews;
 
 import android.os.Bundle;
 
+import com.example.payslice.R;
 import com.google.android.material.bottomnavigation.BottomNavigationView;
 
 import androidx.appcompat.app.AppCompatActivity;

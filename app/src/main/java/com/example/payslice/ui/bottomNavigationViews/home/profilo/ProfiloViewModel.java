@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home;
+package com.example.payslice.ui.bottomNavigationViews.home.profilo;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

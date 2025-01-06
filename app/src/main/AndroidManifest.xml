@@ -13,10 +13,10 @@
         android:theme="@style/Theme.PaySlice"
         tools:targetApi="31">
         <activity
-            android:name=".ui.home.ProfiloActivity"
+            android:name=".ui.bottomNavigationViews.home.profilo.ProfiloActivity"
             android:exported="false" />
         <activity
-            android:name=".BottomNavigationViewsActivity"
+            android:name=".ui.bottomNavigationViews.BottomNavigationViewsActivity"
             android:exported="true"
             android:label="@string/title_activity_bottom_navigation_views">
             <intent-filter>

@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home;
+package com.example.payslice.ui.bottomNavigationViews.home;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -16,6 +16,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
 import com.example.payslice.databinding.FragmentHomeBinding;
+import com.example.payslice.ui.bottomNavigationViews.home.profilo.ProfiloActivity;
 
 public class HomeFragment extends Fragment {
 
@@ -31,6 +32,7 @@ public class HomeFragment extends Fragment {
 
         final TextView textView = binding.textHome;
         homeViewModel.getText().observe(getViewLifecycleOwner(), textView::setText);
+
         return root;
     }
 

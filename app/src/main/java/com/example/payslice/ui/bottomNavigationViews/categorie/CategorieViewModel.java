@@ -1,10 +1,11 @@
-package com.example.payslice.ui.categorie;
+package com.example.payslice.ui.bottomNavigationViews.categorie;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.payslice.R;
+import com.example.payslice.model.Categoria;
 
 import java.util.ArrayList;
 import java.util.List;

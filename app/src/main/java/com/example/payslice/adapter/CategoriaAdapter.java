@@ -1,4 +1,4 @@
-package com.example.payslice.ui.categorie;
+package com.example.payslice.adapter;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -9,6 +9,8 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
+import com.example.payslice.model.Categoria;
+import com.example.payslice.ui.bottomNavigationViews.categorie.OnCategoriaClickListener;
 
 import java.util.List;
 

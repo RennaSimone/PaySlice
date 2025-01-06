@@ -1,15 +1,15 @@
-package com.example.payslice.ui.home;
+package com.example.payslice.ui.bottomNavigationViews.home.profilo;
 
 import android.content.Intent;
 import android.os.Bundle;
 import android.widget.Button;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.DialogFragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
+import com.example.payslice.ui.bottomNavigationViews.home.HomeFragment;
 
 public class ProfiloActivity extends AppCompatActivity {
 
