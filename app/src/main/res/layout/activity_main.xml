@@ -23,4 +23,6 @@
         android:spinnerMode="dropdown"
         android:entries="@array/currencies_array" />
 
+
+
 </LinearLayout>
