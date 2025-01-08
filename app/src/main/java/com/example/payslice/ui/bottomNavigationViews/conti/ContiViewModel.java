@@ -17,7 +17,7 @@ public class ContiViewModel extends ViewModel {
 
     public ContiViewModel() {
         // Aggiungi un conto predefinito
-        conti.add(new Conto("Predefinito", R.drawable.badge_conto_predefinito, 0.0));
+        conti.add(new Conto("Predefinito", 0.0, true));
         contiLiveData.setValue(conti);
     }
 

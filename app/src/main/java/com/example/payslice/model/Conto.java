@@ -5,9 +5,10 @@ public class Conto {
     private double importo;
     private boolean totale;
 
-    public Conto(String nome, int badgeResId, double importo) {
+    public Conto(String nome, double importo, boolean totale) {
         this.nome = nome;
         this.importo = importo;
+        this.totale = totale;
     }
 
     public void setNome() {
