@@ -18,5 +18,21 @@
     <string name="indietro">Indietro</string>
     <string name="si">Sì</string>
     <string name="no">No</string>
+    <string name="inserisci_nome_categoria">Inserisci nome categoria</string>
+    <string name="badge_categoria">BADGE CATEGORIA</string>
+    <string name="budget_massimo">BUDGET MASSIMO</string>
+    <string name="budget">-------</string>
+    <string name="euro">€</string>
+    <string name="annulla">Annulla</string>
+    <string name="salva">Salva</string>
+    <string name="nome_conto">NOME CONTO</string>
+    <string name="badge_conto">BADGE CONTO</string>
+    <string name="inserisci_nome_conto">Inserisci nome conto</string>
+    <string name="saldo_iniziale_conto">SALDO INIZIALE CONTO</string>
+    <string name="inserisci_nel_totale">Inserisci nel Totale</string>
+    <string name="confirm_delete">CONFERMA CANCELLAZIONE</string>
+    <string name="cancella_conto">Sei sicuro di voler cancellare il conto?</string>
+    <string name="conferma">Conferma</string>
+    <string name="cancella">Cancella</string>
 
 </resources>
