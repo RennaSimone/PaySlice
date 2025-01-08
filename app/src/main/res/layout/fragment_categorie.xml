@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.categorie.CategorieFragment">
+    tools:context=".ui.bottomNavigationViews.categorie.CategorieFragment">
 
     <TextView
         android:id="@+id/text_categorie"
@@ -34,8 +34,7 @@
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp"
-            android:layout_above="@+id/button_aggiungiCategoria"
-            android:background="@drawable/round_backgroud">
+            android:background="@drawable/round_background">
 
             <LinearLayout
                 android:id="@+id/button_containerCategorie"
@@ -67,27 +66,16 @@
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView
-                android:id="@+id/recycler_view_activities_categorie"
+                android:id="@+id/recyclerViewCategorie"
                 android:layout_width="match_parent"
                 android:layout_height="match_parent"
                 android:layout_below="@+id/button_containerCategorie"
-                android:layout_alignParentBottom="true"
                 android:layout_marginTop="10dp"
                 android:layout_marginBottom="10dp"
                 android:layout_marginLeft="10dp"
                 android:layout_marginRight="10dp"/>
 
         </RelativeLayout>
-
-        <Button
-            android:id="@+id/button_aggiungiCategoria"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:text="@string/aggiungi_categoria"
-            android:drawableLeft="@drawable/baseline_add_24"
-            android:layout_centerHorizontal="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginBottom="@dimen/button_height_from_bottom_nav_bar"/>
 
     </RelativeLayout>
 </androidx.constraintlayout.widget.ConstraintLayout>

@@ -14,16 +14,18 @@
         tools:targetApi="31">
 
         <activity
-            android:name=".BottomNavigationViewsActivity"
+            android:name=".ui.bottomNavigationViews.home.profilo.ProfiloActivity"
+            android:exported="false" />
+        <activity
+            android:name=".ui.bottomNavigationViews.BottomNavigationViewsActivity"
             android:exported="true"
-            android:label="@string/title_activity_bottom_navigation_views" >
+            android:label="@string/title_activity_bottom_navigation_views">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".MainActivity"
             android:exported="true" />

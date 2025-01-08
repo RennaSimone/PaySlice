@@ -4,7 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.home.HomeFragment">
+    tools:context=".ui.bottomNavigationViews.home.HomeFragment">
 
     <TextView
         android:id="@+id/text_home"
@@ -49,7 +49,7 @@
             android:textSize="45sp"/>
 
         <Button
-            android:id="@+id/button_profile"
+            android:id="@+id/button_profilo"
             android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_alignParentEnd="true"
@@ -67,7 +67,7 @@
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp"
-            android:background="@drawable/round_backgroud">
+            android:background="@drawable/round_background">
 
             <LinearLayout
                 android:id="@+id/button_containerHome"

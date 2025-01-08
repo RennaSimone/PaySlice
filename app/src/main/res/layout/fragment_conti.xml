@@ -4,21 +4,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.conti.ContiFragment">
-
-    <TextView
-        android:id="@+id/text_conti"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_marginStart="8dp"
-        android:layout_marginTop="8dp"
-        android:layout_marginEnd="8dp"
-        android:textAlignment="center"
-        android:textSize="20sp"
-        app:layout_constraintBottom_toBottomOf="parent"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toTopOf="parent" />
+    tools:context=".ui.bottomNavigationViews.conti.ContiFragment">
 
     <RelativeLayout
         android:layout_width="match_parent"
@@ -37,6 +23,7 @@
             app:drawableLeftCompat="@drawable/moneybag"/>
 
         <TextView
+            android:id="@+id/importo_in_conti"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_below="@id/totale_in_conti"
@@ -44,6 +31,29 @@
             android:gravity="center"
             android:text="€€€€"
             android:textSize="45sp"/>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_below="@id/importo_in_conti"
+            android:layout_above="@id/button_aggiungiConto"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginEnd="10dp"
+            android:background="@drawable/round_background">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerViewConti"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:layout_marginTop="10dp"
+                android:layout_marginBottom="10dp"
+                android:layout_marginLeft="10dp"
+                android:layout_marginRight="10dp"
+                />
+
+        </LinearLayout>
 
         <Button
             android:id="@+id/button_aggiungiConto"
