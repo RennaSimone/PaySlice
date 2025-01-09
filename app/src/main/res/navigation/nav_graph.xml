@@ -7,7 +7,7 @@
 
     <fragment
         android:id="@+id/loginFragment"
-        android:name="com.example.payslice.LoginFragment"
+        android:name="com.example.payslice.ui.login.LoginFragment"
         tools:layout="@layout/fragment_login"
         android:label="LoginFragment" >
         <action
@@ -18,7 +18,7 @@
 
     <fragment
         android:id="@+id/pickACurrencyFragment"
-        android:name="com.example.payslice.PickACurrencyFragment"
+        android:name="com.example.payslice.ui.login.PickACurrencyFragment"
         android:label="PickACurrencFragment"
         tools:layout="@layout/fragment_pick_a_currency">
 

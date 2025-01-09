@@ -1,8 +1,10 @@
-package com.example.payslice;
+package com.example.payslice.ui.login;
 
 import android.os.Bundle;
 
 import androidx.appcompat.app.AppCompatActivity;
+
+import com.example.payslice.R;
 
 public class LoginActivity extends AppCompatActivity {
 

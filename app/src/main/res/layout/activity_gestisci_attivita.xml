@@ -1,0 +1,166 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent">
+
+    <!-- Inserire nome attività -->
+    <EditText
+        android:layout_width="300dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="35dp"
+        android:gravity="center"
+        android:text="Inserire nome attività" />
+
+    <!-- Scegli_Categoria -->
+    <TextView
+        android:layout_width="300dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="150dp"
+        android:gravity="center"
+        android:text="Scegli Categoria"
+        android:padding="1dp"
+        android:textSize="18sp" />
+
+    <!-- Spesa -->
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="85dp"
+        android:padding="10dp"
+        android:text="spesa"
+        tools:ignore="DuplicateIds" />
+
+    <!-- Entrata -->
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="240dp"
+        android:layout_marginTop="85dp"
+        android:padding="10dp"
+        android:text="entrata"
+        tools:ignore="DuplicateIds" />
+
+    <!-- Categorie  -->
+    <EditText
+        android:layout_width="300dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="150dp"
+        android:gravity="center"
+        android:text="Scegli Categoria"
+        android:padding="1dp"
+        android:textSize="18sp" />
+
+    <!-- Spinner per Categorie -->
+    <RelativeLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:padding="16dp">
+
+        <Spinner
+            android:layout_width="300dp"
+            android:layout_height="40dp"
+            android:layout_marginStart="24dp"
+            android:layout_marginTop="185dp"
+            />
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent" >
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:layout_width="wrap_content"
+                android:layout_height="match_parent" />
+
+        </RelativeLayout>
+    </RelativeLayout>
+
+    <!-- Scegli conto -->
+    <EditText
+        android:layout_width="300dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="260dp"
+        android:background="#6200EE"
+        android:padding="1dp"
+        android:gravity="center"
+        android:text="Scegli Conto"
+        android:textColor="#FFFFFF"
+        tools:ignore="DuplicateIds" />
+
+    <!-- Spinner per Conti -->
+
+    <!-- Seleziona Giorno -->
+    <Button
+        android:layout_width="195dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="135dp"
+        android:layout_marginTop="365dp"
+        android:text="Seleziona Giorno"
+        android:background="#6200EE"
+        android:textColor="#FFFFFF"
+        android:padding="10dp" />
+
+    <!-- Data -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="365dp"
+        android:padding="14dp"
+        android:text="Data"
+        tools:ignore="DuplicateIds" />
+
+    <!-- Importo -->
+    <TextView
+        android:layout_width="300dp"
+        android:layout_height="30dp"
+        android:layout_marginStart="40dp"
+        android:layout_marginTop="427dp"
+        android:padding="1dp"
+        android:gravity="center"
+        android:text="Importo" />
+
+    <!-- Euro Simbolo -->
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="160dp"
+        android:layout_marginTop="470dp"
+        android:padding="10dp"
+        android:text="Euro"
+        tools:ignore="DuplicateIds" />
+
+    <!-- Puntini -->
+    <EditText
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="470dp"
+        android:padding="10dp"
+        android:text="--------" />
+
+    <!-- Annulla -->
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="50dp"
+        android:layout_marginTop="560dp"
+        android:padding="10dp"
+        android:text="@string/annulla"
+        />
+
+    <!-- Salva -->
+    <Button
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="240dp"
+        android:layout_marginTop="560dp"
+        android:padding="10dp"
+        android:text="@string/salva" />
+
+</RelativeLayout>

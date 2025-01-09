@@ -1,4 +1,4 @@
-package com.example.payslice;
+package com.example.payslice.ui.login;
 
 import android.content.Intent;
 import android.os.Bundle;
