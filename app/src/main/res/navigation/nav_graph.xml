@@ -1,0 +1,28 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/nav_graph"
+    app:startDestination="@id/loginFragment">
+
+    <fragment
+        android:id="@+id/loginFragment"
+        android:name="com.example.payslice.LoginFragment"
+        tools:layout="@layout/fragment_login"
+        android:label="LoginFragment" >
+        <action
+            android:id="@+id/action_loginFragment_to_pickACurrencyFragment"
+            app:destination="@id/pickACurrencyFragment" />
+
+    </fragment>
+
+    <fragment
+        android:id="@+id/pickACurrencyFragment"
+        android:name="com.example.payslice.PickACurrencyFragment"
+        android:label="PickACurrencFragment"
+        tools:layout="@layout/fragment_pick_a_currency">
+
+    </fragment>
+
+
+</navigation>

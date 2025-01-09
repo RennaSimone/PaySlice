@@ -1,0 +1,12 @@
+<resources>
+    <string name="app_name">PaySlice</string>
+    <string name="already_registered">⬇️ Login now! ⬇️</string>
+    <string name="welcome">Welcome to PaySlice</string>
+    <string name="email">E-mail</string>
+    <string name="password">PASSWORD</string>
+    <string name="password_forgotten">Did you forget your PASSWORD? AGAIN?</string>
+    <string name="login_with_google">Login with Google</string>
+    <string name="or">OR</string>
+    <string name="login">Login</string>
+
+</resources>

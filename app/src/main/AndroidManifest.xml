@@ -24,17 +24,24 @@
 
         <activity
             android:name=".ui.bottomNavigationViews.home.profilo.ProfiloActivity"
-            android:exported="false" />
+            android:exported="false"/>
 
         <activity
-            android:name=".ui.bottomNavigationViews.BottomNavigationViewsActivity"
-            android:exported="true"
-            android:label="@string/title_activity_bottom_navigation_views">
+            android:name=".LoginActivity"
+            android:exported="true" >
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
+
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
 
+        <activity
+            android:name=".ui.bottomNavigationViews.BottomNavigationViewsActivity"
+            android:exported="true"
+            android:label="@string/title_activity_bottom_navigation_views"/>
+
+
     </application>
+
 </manifest>
