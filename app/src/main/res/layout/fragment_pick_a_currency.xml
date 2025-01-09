@@ -25,29 +25,31 @@
                 android:id="@+id/textView_selected_currency"
                 android:layout_width="wrap_content"
                 android:layout_height="wrap_content"
+                android:layout_marginBottom="16dp"
+                android:fontFamily="sans-serif-medium"
                 android:text="Seleziona una valuta"
                 android:textColor="@android:color/black"
-                android:textSize="20sp"
-                android:layout_marginBottom="16dp"
-                android:fontFamily="sans-serif-medium"/>
+                android:textSize="20sp" />
 
             <!-- Spinner per la scelta della valuta con bordi e sfondo personalizzato -->
+
+            <!-- Bottone per confermare la selezione -->
+
             <androidx.appcompat.widget.AppCompatSpinner
                 android:id="@+id/spinner_currency"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
-                android:spinnerMode="dropdown"
+                android:layout_marginBottom="24dp"
                 android:entries="@array/currencies_array"
-                android:layout_marginBottom="24dp"/>
+                android:spinnerMode="dropdown" />
 
-            <!-- Bottone per confermare la selezione -->
             <Button
                 android:id="@+id/button_confirm_currency"
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
                 android:text="Conferma"
-                android:textColor="@android:color/white"
-                android:layout_marginTop="16dp"/>
+                android:textColor="@android:color/white" />
 
         </LinearLayout>
 

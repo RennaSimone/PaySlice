@@ -19,7 +19,7 @@ public class PickACurrency extends AppCompatActivity {
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_pick_a_currency);
+        setContentView(R.layout.fragment_pick_a_currency);
 
 
     }
