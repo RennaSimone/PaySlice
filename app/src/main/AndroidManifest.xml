@@ -12,36 +12,31 @@
         android:supportsRtl="true"
         android:theme="@style/Theme.PaySlice"
         tools:targetApi="31">
-
+        <activity
+            android:name=".CategoriaSelezionataActivity"
+            android:exported="false" />
         <activity
             android:name=".ModificaConto"
-            android:exported="true" >
-        </activity>
-
+            android:exported="true"></activity>
         <activity
             android:name=".ButtonActivity"
             android:exported="true" />
-
         <activity
             android:name=".ui.bottomNavigationViews.home.profilo.ProfiloActivity"
-            android:exported="false"/>
-
+            android:exported="false" />
         <activity
             android:name=".LoginActivity"
-            android:exported="true" >
+            android:exported="true">
             <intent-filter>
                 <action android:name="android.intent.action.MAIN" />
 
                 <category android:name="android.intent.category.LAUNCHER" />
             </intent-filter>
         </activity>
-
         <activity
             android:name=".ui.bottomNavigationViews.BottomNavigationViewsActivity"
             android:exported="true"
-            android:label="@string/title_activity_bottom_navigation_views"/>
-
-
+            android:label="@string/title_activity_bottom_navigation_views" />
     </application>
 
 </manifest>

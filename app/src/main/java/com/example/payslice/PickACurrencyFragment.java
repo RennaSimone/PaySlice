@@ -31,6 +31,7 @@ public class PickACurrencyFragment extends Fragment {
             Intent intent = new Intent(getActivity(), BottomNavigationViewsActivity.class);
             startActivity(intent);
         });
+
         return view;
     }
 }
