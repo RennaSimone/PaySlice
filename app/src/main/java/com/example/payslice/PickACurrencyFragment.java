@@ -23,7 +23,6 @@ public class PickACurrencyFragment extends Fragment {
         Spinner spinner = view.findViewById(R.id.spinner_currency);
 
         // Puoi aggiungere logica qui per gestire lo Spinner
-        // ...
 
         return view;
     }

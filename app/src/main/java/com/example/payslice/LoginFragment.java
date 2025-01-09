@@ -6,6 +6,7 @@ import android.os.Bundle;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.fragment.app.FragmentTransaction;
 
 import android.view.LayoutInflater;
 import android.view.View;
@@ -26,10 +27,6 @@ public class LoginFragment extends Fragment {
         // Required empty public constructor
     }
 
-
-
-
-
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
@@ -48,22 +45,23 @@ public class LoginFragment extends Fragment {
         loginButton.setOnClickListener(v -> {
             if (isEmailOk(editTextEmail.getText().toString()))  {
                 if(isPasswordOk(editTextPassword.getText().toString())){
-                    Intent intent = new Intent(getActivity(), PickACurrency.class);
+                    // Crea una nuova istanza del Fragment di destinazione
+                    PickACurrencyFragment pickACurrencyFragment = new PickACurrencyFragment();
 
-                    startActivity(intent);
+                    // Esegui la transazione per sostituire il Fragment
+                    FragmentTransaction transaction = requireActivity().getSupportFragmentManager().beginTransaction();
+                    transaction.replace(R.id.fragment_container, pickACurrencyFragment); // ID del contenitore nel layout dell'Activity
+                    transaction.addToBackStack(null); // Aggiungi al back stack (per supportare il pulsante "Indietro")
+                    transaction.commit(); // Conferma la transazione
+
                 } else {
                     editTextPassword.setError("The password must have at least 8 characters");
-                    Snackbar.make(view.findViewById(android.R.id.content), "Errore password, riprova", Snackbar.LENGTH_SHORT)
-                            .show();
+                    Snackbar.make(view, "Errore password, riprova", Snackbar.LENGTH_SHORT).show();
                 }
             } else {
                 editTextEmail.setError("The email must be in correct format");
-                Snackbar.make(view.findViewById(android.R.id.content), "Errore email, riprova", Snackbar.LENGTH_SHORT)
-                        .show();
-
-
+                Snackbar.make(view, "Errore email, riprova", Snackbar.LENGTH_SHORT).show();
             }
-
         });
     }
     private boolean isEmailOk(String email) {
