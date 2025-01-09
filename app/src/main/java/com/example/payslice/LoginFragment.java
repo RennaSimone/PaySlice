@@ -16,11 +16,6 @@ import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
 import org.apache.commons.validator.routines.EmailValidator;
-import android.os.Bundle;
-import androidx.fragment.app.Fragment;
-import android.view.LayoutInflater;
-import android.view.View;
-import android.view.ViewGroup;
 
 
 public class LoginFragment extends Fragment {
@@ -32,17 +27,13 @@ public class LoginFragment extends Fragment {
     }
 
 
-    public static LoginFragment newInstance() {
-        LoginFragment fragment = new LoginFragment();
 
-        return fragment;
-    }
 
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
-        // Inflate the layout for this fragment
+
         return inflater.inflate(R.layout.fragment_login, container, false);
     }
 
@@ -59,10 +50,6 @@ public class LoginFragment extends Fragment {
                 if(isPasswordOk(editTextPassword.getText().toString())){
                     Intent intent = new Intent(getActivity(), PickACurrency.class);
 
-                    // Bundle bundle = new Bundle();
-                    // bundle.putString("EMAIL_KEY", editTextEmail.getText().toString());
-                    // intent.putExtra("EMAIL_KEY", editTextEmail.getText().toString());
-
                     startActivity(intent);
                 } else {
                     editTextPassword.setError("The password must have at least 8 characters");
@@ -77,8 +64,6 @@ public class LoginFragment extends Fragment {
 
             }
 
-
-            // Log.d(TAG, "Launch new activity");
         });
     }
     private boolean isEmailOk(String email) {
