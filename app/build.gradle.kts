@@ -1,5 +1,6 @@
 plugins {
     alias(libs.plugins.android.application)
+    id("com.google.gms.google-services")
 }
 
 android {
@@ -49,8 +50,12 @@ dependencies {
     implementation(libs.material.v190)
     implementation(libs.fragment)
     implementation(libs.gridlayout)
-    implementation ("androidx.navigation:navigation-fragment-ktx:2.7.3")
-    implementation ("androidx.navigation:navigation-ui-ktx:2.7.3")
+
+    implementation(platform(libs.firebase.bom))
+    implementation(libs.firebase.auth)
+    implementation(libs.play.services.auth)
+    implementation(libs.firebase.database)
+    implementation(libs.runner)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)

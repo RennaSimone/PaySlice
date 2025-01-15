@@ -1,0 +1,25 @@
+<?xml version="1.0" encoding="utf-8"?>
+<navigation xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/mobile_navigation"
+    app:startDestination="@id/navigation_home">
+
+    <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.payslice.ui.home.home.HomeFragment"
+        android:label="@string/title_home"
+        tools:layout="@layout/fragment_home" />
+
+    <fragment
+        android:id="@+id/navigation_categorie"
+        android:name="com.example.payslice.ui.home.categorie.CategorieFragment"
+        android:label="@string/title_categorie"
+        tools:layout="@layout/fragment_categorie" />
+
+    <fragment
+        android:id="@+id/navigation_conti"
+        android:name="com.example.payslice.ui.home.conti.ContiFragment"
+        android:label="@string/title_conti"
+        tools:layout="@layout/fragment_conti" />
+</navigation>

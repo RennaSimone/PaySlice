@@ -9,9 +9,7 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
-import com.example.payslice.model.Categoria;
 import com.example.payslice.model.Conto;
-import com.example.payslice.ui.bottomNavigationViews.categorie.OnCategoriaClickListener;
 
 import java.util.List;
 

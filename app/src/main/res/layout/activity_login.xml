@@ -6,13 +6,13 @@
     android:layout_height="match_parent"
     android:orientation="vertical"
     android:gravity="center"
-    tools:context=".ui.login.LoginActivity">
+    tools:context=".ui.welcome.LoginActivity">
 
     <androidx.fragment.app.FragmentContainerView
+        android:id="@+id/login_host_fragment"
         android:name="androidx.navigation.fragment.NavHostFragment"
-        app:navGraph="@navigation/nav_graph"
+        app:navGraph="@navigation/welcome_nav_graph"
         app:defaultNavHost="true"
-        android:id="@+id/fragment_container"
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 

@@ -35,14 +35,21 @@
     <string name="conferma">Conferma</string>
     <string name="cancella">Cancella</string>
 
-    <string name="already_registered">⬇️ Login now! ⬇️</string>
-    <string name="welcome">Welcome to PaySlice</string>
+    <string name="already_registered">⬇️Effettua l\'accesso ora!⬇️</string>
+    <string name="welcome">Benvenuto su PaySlice</string>
     <string name="email">E-mail</string>
-    <string name="password">PASSWORD</string>
-    <string name="password_forgotten">Did you forget your PASSWORD? AGAIN?</string>
-    <string name="login_with_google">Login with Google</string>
-    <string name="or">OR</string>
-    <string name="login">Login</string>
+    <string name="password">Password</string>
+    <string name="password_forgotten">Hai dimenticato la password? ANCORA?</string>
+    <string name="login_with_google">Accesso con Google</string>
+    <string name="or">O</string>
+    <string name="login">Accesso</string>
+    <string name="register">Effettua la registrazione! </string>
+
+    <!-- ERRORI -->
+    <string name="error_email_login">Controlla l\'indirizzo email</string>
+    <string name="error_password_login">La password deve avere almeno 8 caratteri</string>
+    <string name="error_unexpected">Errore sconosciuto</string>
+    <string name="error_collision_user">Email già registrata</string>
 
     <!-- Array di valute -->
     <string-array name="currencies_array">
@@ -52,5 +59,8 @@
         <item>Yen giapponese (¥)</item>
         <item>Franco svizzero (CHF)</item>
     </string-array>
+
+    <string name="registrati">Registrati</string>
+    <string name="registrati_ora">⬇️Registrati ora!⬇️</string>
 
 </resources>
