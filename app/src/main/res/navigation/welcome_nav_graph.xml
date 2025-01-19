@@ -34,8 +34,8 @@
         android:label="RegistrationFragment"
         tools:layout="@layout/fragment_registration">
         <action
-            android:id="@+id/action_registationFragment_to_pickACurrencyFragment"
-            app:destination="@id/pickACurrencyFragment"/>
+            android:id="@+id/action_registrationFragment_to_loginFragment"
+            app:destination="@id/loginFragment"/>
     </fragment>
 
     <activity

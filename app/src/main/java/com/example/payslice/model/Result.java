@@ -1,33 +1,30 @@
 package com.example.payslice.model;
 
-public abstract class Result {
-    private Result() {}
+// Utilizzata per rappresentare i risultati delle operazioni di autenticazione.
 
-    public boolean isSuccess() {
-        return !(this instanceof Error);
+public abstract class Result<T> {
+
+    public static class Success<T> extends Result<T> {
+        private final T data;
+
+        public Success(T data) {
+            this.data = data;
+        }
+
+        public T getData() {
+            return data;
+        }
     }
 
-    public static final class UserSuccess extends Result {
-        private final User user;
-        public UserSuccess(User user) {
-            this.user = user;
-        }
-        public User getData() {
-            return user;
-        }
-    }
+    public static class Error<T> extends Result<T> {
+        private final Exception exception;
 
-    /**
-     * Class that represents an error occurred during the interaction
-     * with a Web Service or a local database.
-     */
-    public static final class Error extends Result {
-        private final String message;
-        public Error(String message) {
-            this.message = message;
+        public Error(Exception exception) {
+            this.exception = exception;
         }
-        public String getMessage() {
-            return message;
+
+        public Exception getException() {
+            return exception;
         }
     }
 }

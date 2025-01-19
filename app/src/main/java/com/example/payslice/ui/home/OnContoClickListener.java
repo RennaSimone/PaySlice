@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.conti;
+package com.example.payslice.ui.home;
 
 import com.example.payslice.model.Conto;
 

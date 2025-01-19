@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.conti;
+package com.example.payslice.ui.home.activity;
 
 import android.os.Bundle;
 

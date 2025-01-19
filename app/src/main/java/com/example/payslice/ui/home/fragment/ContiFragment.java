@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.conti;
+package com.example.payslice.ui.home.fragment;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -15,6 +15,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
+import com.example.payslice.ui.home.viewModel.ContiViewModel;
 
 import java.util.ArrayList;
 

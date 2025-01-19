@@ -1,19 +1,12 @@
 package com.example.payslice.ui.welcome.fragment;
 
-import static com.example.payslice.util.Constants.INVALID_CREDENTIALS_ERROR;
-import static com.example.payslice.util.Constants.INVALID_USER_ERROR;
-
-import android.app.Activity;
 import android.content.Intent;
 import android.os.Bundle;
 
-import androidx.activity.result.ActivityResultLauncher;
-import androidx.activity.result.IntentSenderRequest;
-import androidx.activity.result.contract.ActivityResultContracts;
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
-import androidx.fragment.app.FragmentTransaction;
+import androidx.lifecycle.ViewModelProvider;
 import androidx.navigation.Navigation;
 
 import android.util.Log;
@@ -21,21 +14,18 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
+import android.widget.TextView;
+import android.widget.Toast;
 
 import com.example.payslice.R;
-import com.example.payslice.model.Result;
-import com.example.payslice.model.User;
-import com.example.payslice.ui.home.HomeActivity;
 import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
-import com.google.android.gms.auth.api.identity.BeginSignInRequest;
-import com.google.android.gms.auth.api.identity.BeginSignInResult;
-import com.google.android.gms.auth.api.identity.Identity;
-import com.google.android.gms.auth.api.identity.SignInClient;
-import com.google.android.gms.auth.api.identity.SignInCredential;
+import com.example.payslice.util.Constants;
+import com.google.android.gms.auth.api.signin.GoogleSignIn;
+import com.google.android.gms.auth.api.signin.GoogleSignInAccount;
+import com.google.android.gms.auth.api.signin.GoogleSignInClient;
+import com.google.android.gms.auth.api.signin.GoogleSignInOptions;
 import com.google.android.gms.common.api.ApiException;
-import com.google.android.gms.common.util.SharedPreferencesUtils;
-import com.google.android.gms.tasks.OnFailureListener;
-import com.google.android.gms.tasks.OnSuccessListener;
+import com.google.android.gms.tasks.Task;
 import com.google.android.material.snackbar.Snackbar;
 import com.google.android.material.textfield.TextInputEditText;
 
@@ -47,120 +37,27 @@ public class LoginFragment extends Fragment {
 
     private TextInputEditText editTextEmail, editTextPassword;
 
-    private SignInClient oneTapClient;
-    private BeginSignInRequest signInRequest;
-    private ActivityResultLauncher<IntentSenderRequest> activityResultLauncher;
-    private ActivityResultContracts.StartIntentSenderForResult startIntentSenderForResult;
     private UserViewModel userViewModel;
 
-    public LoginFragment() {}
+    private GoogleSignInClient googleSignInClient;
+    private static final int RC_SIGN_IN = 100;
 
     @Override
     public void onCreate(@Nullable Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-/*
-        oneTapClient = Identity.getSignInClient(requireActivity());
-        signInRequest = BeginSignInRequest.builder()
-                .setPasswordRequestOptions(BeginSignInRequest.PasswordRequestOptions.builder()
-                        .setSupported(true)
-                        .build())
-                .setGoogleIdTokenRequestOptions(BeginSignInRequest.GoogleIdTokenRequestOptions.builder()
-                        .setSupported(true)
-                        //Your server's client ID (271242652006)
-                        .setServerClientId(getString(R.string.default_web_client_id))
-                        //Only show accounts previously used to sign in
-                        .setFilterByAuthorizedAccounts(false)
-                        .build())
-                .setAutoSelectEnabled(true)
-                .build();
-
-        startIntentSenderForResult = new ActivityResultContracts.StartIntentSenderForResult();
-
-        activityResultLauncher = registerForActivityResult(startIntentSenderForResult, activityResult -> {
-            if (activityResult.getResultCode() == Activity.RESULT_OK) {
-                try {
-                    SignInCredential credential = oneTapClient.getSignInCredentialFromIntent(activityResult.getData());
-                    String idToken = credential.getGoogleIdToken();
-                    if (idToken !=  null) {
-                        // Got an ID token from Google. Use it to authenticate with Firebase.
-                        userViewModel.getGoogleUserMutableLiveData(idToken).observe(getViewLifecycleOwner(), authenticationResult -> {
-                            if (authenticationResult.isSuccess()) {
-                                User user = ((Result.UserSuccess) authenticationResult).getData();
-                                //saveLoginData(user.getEmail(), null, user.getIdToken());
-                                Log.i(TAG, "Logged as: " + user.getEmail());
-                                userViewModel.setAuthenticationError(false);
-                                retrieveUserInformationAndStartActivity(user, getView());
-                            } else {
-                                userViewModel.setAuthenticationError(true);
-                                Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                                        getErrorMessage(((Result.Error) authenticationResult).getMessage()),
-                                        Snackbar.LENGTH_SHORT).show();
-                            }
-                        });
-                    }
-                } catch (ApiException e) {
-                    Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                            requireActivity().getString(R.string.error_unexpected),
-                            Snackbar.LENGTH_SHORT).show();
-                }
-            }
-        });
-*/
+        userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
     }
-/*
-    private void retrieveUserInformationAndStartActivity(User user, View view) {
-        //progressIndicator.setVisibility(View.VISIBLE);
-
-        userViewModel.getUserPreferences(user.getIdToken()).observe(
-                getViewLifecycleOwner(), userPreferences -> {
-                    //The viewmodel updated sharedprefs
-                    goToNextPage(view);
-                }
-        );
-    }
-*/
-    private String getErrorMessage(String errorType) {
-        switch (errorType) {
-            case INVALID_CREDENTIALS_ERROR:
-                return requireActivity().getString(R.string.error_password_login);
-            case INVALID_USER_ERROR:
-                return requireActivity().getString(R.string.error_email_login);
-            default:
-                return requireActivity().getString(R.string.error_unexpected);
-        }
-    }
-
 
     @Override
     public View onCreateView(LayoutInflater inflater, ViewGroup container,
                              Bundle savedInstanceState) {
         return inflater.inflate(R.layout.fragment_login, container, false);
     }
-/*
-    private void goToNextPage(View view) {
-        SharedPreferencesUtils sharedPreferencesUtil =
-                new SharedPreferencesUtils(requireActivity().getApplication());
-
-        if (sharedPreferencesUtil.readStringData(SHARED_PREFERENCES_FILENAME,
-                SHARED_PREFERENCES_COUNTRY_OF_INTEREST) != null &&
-                sharedPreferencesUtil.readStringSetData(SHARED_PREFERENCES_FILENAME,
-                        SHARED_PREFERENCES_CATEGORIES_OF_INTEREST) != null) {
-
-            startActivity(new Intent(getContext(), HomeActivity.class));
-        } else {
-            Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_pickACurrencyFragment);
-        }
-    }
-*/
 
     @Override
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
-/*
-        if (userViewModel.getLoggedUser() != null) {
-            goToNextPage(view);
-        }
-*/
+
         editTextEmail = view.findViewById(R.id.textInputEmail);
         editTextPassword = view.findViewById(R.id.textInputPassword);
 
@@ -168,51 +65,122 @@ public class LoginFragment extends Fragment {
         Button loginGoogleButton = view.findViewById(R.id.loginWithGoogleButton);
         Button signUpButton = view.findViewById(R.id.signUpButton);
 
+        TextView statusTextView = view.findViewById(R.id.statusTextView);
+
+        // Osserva i cambiamenti dello stato
+        userViewModel.getStatusMessage().observe(getViewLifecycleOwner(), statusMessage -> {
+            statusTextView.setText(statusMessage);
+            statusTextView.setVisibility(View.VISIBLE);
+        });
+
         loginButton.setOnClickListener(v -> {
-            if (editTextEmail.getText() != null && isEmailOk(editTextEmail.getText().toString())) {
-                if (editTextPassword.getText() != null && isPasswordOk(editTextPassword.getText().toString())) {
-                    Navigation.findNavController(v).navigate(R.id.action_loginFragment_to_pickACurrencyFragment);
-                } else {
-                    editTextPassword.setError(getString(R.string.error_password_login));
-                }
-            } else {
-                editTextEmail.setError(getString(R.string.error_email_login));
+            String email = editTextEmail.getText().toString().trim();
+            String password = editTextPassword.getText().toString().trim();
+
+            userViewModel.getIsAuthenticated().setValue(false);
+
+            if (isEmailOk(email) & isPasswordOk(password)) {
+                userViewModel.login(email, password);
+                userViewModel.getIsAuthenticated().observe(getViewLifecycleOwner(), isSuccessful -> {
+                    if (isSuccessful != null) {
+                        if (isSuccessful) {
+                            Navigation.findNavController(view).navigate(
+                                    R.id.action_loginFragment_to_pickACurrencyFragment);
+                        }
+                    }
+                });
+            } else if (!isEmailOk(email)) {
+                Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                        "Email non valida", Snackbar.LENGTH_SHORT).show();
+            }
+            if (!isPasswordOk(password)) {
+                Snackbar.make(requireActivity().findViewById(android.R.id.content),
+                        "La password deve avere almeno 8 caratteri",
+                        Snackbar.LENGTH_SHORT).show();
             }
         });
 
-        loginGoogleButton.setOnClickListener(v -> oneTapClient.beginSignIn(signInRequest)
-                .addOnSuccessListener(requireActivity(), new OnSuccessListener<BeginSignInResult>() {
-                    @Override
-                    public void onSuccess(BeginSignInResult result) {
-                        IntentSenderRequest intentSenderRequest =
-                                new IntentSenderRequest.Builder(result.getPendingIntent()).build();
-                        activityResultLauncher.launch(intentSenderRequest);
-                    }
-                })
-                .addOnFailureListener(requireActivity(), new OnFailureListener() {
-                    @Override
-                    public void onFailure(@NonNull Exception e) {
-                        // No saved credentials found. Launch the One Tap sign-up flow, or
-                        // do nothing and continue presenting the signed-out UI.
-                        Log.d(TAG, e.getLocalizedMessage());
+        // Configurazione di GoogleSignInClient
+        GoogleSignInOptions gso = new GoogleSignInOptions.Builder(GoogleSignInOptions.DEFAULT_SIGN_IN)
+                .requestIdToken(getString(R.string.default_web_client_id)) // ID cliente configurato in Firebase
+                .requestEmail()
+                .build();
 
-                        Snackbar.make(requireActivity().findViewById(android.R.id.content),
-                                "Unexpected error",
-                                Snackbar.LENGTH_SHORT).show();
-                    }
-                })
-        );
+        googleSignInClient = GoogleSignIn.getClient(requireActivity(), gso);
+
+        loginGoogleButton.setOnClickListener(v -> {
+            Intent signInIntent = googleSignInClient.getSignInIntent();
+            startActivityForResult(signInIntent, RC_SIGN_IN);
+        });
+
+        observeViewModel(view);
 
         signUpButton.setOnClickListener(v -> {
             Navigation.findNavController(v).navigate(R.id.action_loginFragment_to_registrationFragment);
         });
 
     }
-    private boolean isEmailOk(String email) {
-        return EmailValidator.getInstance().isValid(email);
+
+    private void observeViewModel(View view) {
+        userViewModel.getUserLiveData().observe(getViewLifecycleOwner(), user -> {
+            if (user != null) {
+                Toast.makeText(getContext(), "Welcome " + user.getEmail(), Toast.LENGTH_SHORT).show();
+                Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_pickACurrencyFragment);
+            }
+        });
+        userViewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {
+            if (error != null) {
+                Toast.makeText(getContext(), "Authentication failed: " + error, Toast.LENGTH_SHORT).show();
+            }
+        });
     }
 
+    @Override
+    public void onActivityResult(int requestCode, int resultCode, @Nullable Intent data) {
+        super.onActivityResult(requestCode, resultCode, data);
+        if (requestCode == RC_SIGN_IN) {
+            Task<GoogleSignInAccount> task = GoogleSignIn.getSignedInAccountFromIntent(data);
+            try {
+                GoogleSignInAccount account = task.getResult(ApiException.class);
+                if (account != null) {
+                    userViewModel.authenticateWithGoogle(account.getIdToken());
+                }
+            } catch (ApiException e) {
+                Log.e("GoogleSignIn", "Google sign-in failed", e);
+            }
+        }
+    }
+
+    /**
+     * Checks if the email address has a correct format.
+     * @param email The email address to be validated
+     * @return true if the email address is valid, false otherwise
+     */
+    private boolean isEmailOk(String email) {
+        // Check if the email is valid through the use of this library:
+        // https://commons.apache.org/proper/commons-validator/
+        if (!EmailValidator.getInstance().isValid((email))) {
+            editTextEmail.setError(getString(R.string.error_email_login));
+            return false;
+        } else {
+            editTextPassword.setError(null);
+            return true;
+        }
+    }
+
+    /**
+     * Checks if the password is not empty.
+     * @param password The password to be checked
+     * @return True if the password has at least 6 characters, false otherwise
+     */
     private boolean isPasswordOk(String password) {
-        return password.length() > 7;
+        // Check if the password length is correct
+        if (password.isEmpty() || password.length() < Constants.MINIMUM_LENGTH_PASSWORD) {
+            editTextEmail.setError(getString(R.string.error_password_login));
+            return false;
+        } else {
+            editTextPassword.setError(null);
+            return true;
+        }
     }
 }

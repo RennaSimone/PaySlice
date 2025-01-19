@@ -1,138 +1,39 @@
 package com.example.payslice.repository.user;
 
-import androidx.lifecycle.MutableLiveData;
+import androidx.lifecycle.LiveData;
 
-import com.example.payslice.model.User;
-import com.example.payslice.source.user.BaseUserAuthenticationRemoteDataSource;
-import com.example.payslice.source.user.BaseUserDataRemoteDataSource;
 import com.example.payslice.model.Result;
+import com.example.payslice.model.User;
+import com.example.payslice.source.user.UserAuthenticationFirebaseDataSource;
+import com.google.firebase.auth.FirebaseAuth;
 
-import java.util.Set;
+// Classe che gestisce l'accesso ai dati tramite UserAuthenticationFirebaseDataSource
 
-/**
- * Repository class to get the user information.
- */
-public class UserRepository implements IUserRepository, UserResponseCallback {
+public class UserRepository {
 
-    private static final String TAG = UserRepository.class.getSimpleName();
+    private final UserAuthenticationFirebaseDataSource userDataSource;
 
-    private final BaseUserAuthenticationRemoteDataSource userRemoteDataSource;
-    private final BaseUserDataRemoteDataSource userDataRemoteDataSource;
-    private final MutableLiveData<Result> userMutableLiveData;
-    private final MutableLiveData<Result> userPreferencesMutableLiveData;
-
-    public UserRepository(BaseUserAuthenticationRemoteDataSource userRemoteDataSource,
-                          BaseUserDataRemoteDataSource userDataRemoteDataSource) {
-        this.userRemoteDataSource = userRemoteDataSource;
-        this.userDataRemoteDataSource = userDataRemoteDataSource;
-        this.userMutableLiveData = new MutableLiveData<>();
-        this.userPreferencesMutableLiveData = new MutableLiveData<>();
-        this.userRemoteDataSource.setUserResponseCallback(this);
-        this.userDataRemoteDataSource.setUserResponseCallback(this);
+    public UserRepository(UserAuthenticationFirebaseDataSource userDataSource) {
+        this.userDataSource = userDataSource;
     }
 
-    @Override
-    public MutableLiveData<Result> getUser(String email, String password, boolean isUserRegistered) {
-        if (isUserRegistered) {
-            signIn(email, password);
-        } else {
-            signUp(email, password);
-        }
-        return userMutableLiveData;
+    public LiveData<Result<String>> register(String email, String password) {
+        return userDataSource.registerUser(email, password);
     }
 
-    @Override
-    public MutableLiveData<Result> getGoogleUser(String idToken) {
-        signInWithGoogle(idToken);
-        return userMutableLiveData;
+    public LiveData<Result<String>> login(String email, String password) {
+        return userDataSource.loginUser(email, password);
     }
 
-    @Override
-    public MutableLiveData<Result> getUserPreferences(String idToken) {
-        userDataRemoteDataSource.getUserPreferences(idToken);
-        return userPreferencesMutableLiveData;
+    public void loginWithGoogle(String idToken, Callback<Result<User>> callback) {
+        userDataSource.loginWithGoogle(idToken, callback);
     }
 
-    @Override
-    public User getLoggedUser() {
-        return userRemoteDataSource.getLoggedUser();
+    public void logOut() {
+        userDataSource.signOut();  // Delegazione del logout al DataSource
     }
 
-    @Override
-    public MutableLiveData<Result> logout() {
-        userRemoteDataSource.logout();
-        return userMutableLiveData;
+    public boolean isUserLoggedIn() {
+        return userDataSource.isUserLoggedIn();
     }
-
-    @Override
-    public void signUp(String email, String password) {
-        userRemoteDataSource.signUp(email, password);
-    }
-
-    @Override
-    public void signIn(String email, String password) {
-        userRemoteDataSource.signIn(email, password);
-    }
-
-    @Override
-    public void signInWithGoogle(String token) {
-        userRemoteDataSource.signInWithGoogle(token);
-    }
-
-//    @Override
-    public void saveUserPreferences(String favoriteCountry, Set<String> favoriteTopics, String idToken) {
-        userDataRemoteDataSource.saveUserPreferences(favoriteCountry, favoriteTopics, idToken);
-    }
-
-    @Override
-    public void onSuccessFromAuthentication(User user) {
-        if (user != null) {
-            userDataRemoteDataSource.saveUserData(user);
-        }
-    }
-
-    @Override
-    public void onFailureFromAuthentication(String message) {
-    //    Result.Error result = new Result.Error(message);
-    //    userMutableLiveData.postValue(result);
-    }
-
-    @Override
-    public void onSuccessFromRemoteDatabase(User user) {
-    //    Result.UserSuccess result = new Result.UserSuccess(user);
-    //    userMutableLiveData.postValue(result);
-    }
-
-    @Override
-    public void onSuccessFromGettingUserPreferences() {
-    //    userPreferencesMutableLiveData.postValue(new Result.UserSuccess(null));
-    }
-
-    @Override
-    public void onFailureFromRemoteDatabase(String message) {
-    //    Result.Error result = new Result.Error(message);
-    //    userMutableLiveData.postValue(result);
-    }
-
-    @Override
-    public void onSuccessLogout() {
-
-    }
-
-//    @Override
-    public void onFailureFromRemote(Exception exception) {
-
-    }
-
-//    @Override
-    public void onFailureFromLocal(Exception exception) {
-
-    }
-
-    //@Override
-    public void onFailureFromCloud(Exception exception) {
-
-    }
-
-
 }

@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.conti;
+package com.example.payslice.ui.home.viewModel;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;

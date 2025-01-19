@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.home.profilo;
+package com.example.payslice.ui.home.profilo;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -9,11 +9,13 @@ import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
-import com.example.payslice.ui.home.home.HomeFragment;
+import com.example.payslice.ui.home.fragment.HomeFragment;
+import com.example.payslice.ui.welcome.LoginActivity;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 public class ProfiloActivity extends AppCompatActivity {
 
-    private ProfiloViewModel viewModel;
+    private UserViewModel userViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -23,17 +25,17 @@ public class ProfiloActivity extends AppCompatActivity {
         Button logoutButton = findViewById(R.id.button_disconnettiProfilo);
         Button indietroButton = findViewById(R.id.button_indietro);
 
-        viewModel = new ViewModelProvider(this).get(ProfiloViewModel.class);
+        userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
 
         logoutButton.setOnClickListener(v -> {
             showLogoutConfirmationDialog();
         });
 
-        viewModel.getLogoutConfirmed().observe(this, confirmed -> {
+        userViewModel.getLogoutConfirmed().observe(this, confirmed -> {
             if (confirmed) {
-                //LOGOUT CONFERMATO, AGGIUNGERE DISCONNESSIONE
-            } else {
-                //Operazione annullata
+                userViewModel.logOut();
+                Intent intent = new Intent(this, LoginActivity.class);
+                startActivity(intent);
             }
         });
 

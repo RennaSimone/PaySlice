@@ -5,26 +5,17 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.home.home.profilo.ProfiloActivity">
+    tools:context=".ui.home.profilo.ProfiloActivity">
 
     <RelativeLayout
         android:layout_width="match_parent"
         android:layout_height="match_parent">
-
-        <View
-            android:id="@+id/immagine_profilo"
-            android:layout_width="100dp"
-            android:layout_height="100dp"
-            android:background="@drawable/round_button"
-            android:layout_centerHorizontal="true"
-            android:layout_marginTop="50dp"/>
 
         <Button
             android:id="@+id/button_disconnettiProfilo"
             android:layout_width="275dp"
             android:layout_height="wrap_content"
             android:layout_centerHorizontal="true"
-            android:layout_below="@id/immagine_profilo"
             android:layout_marginTop="50dp"
             android:text="@string/disconnetti_profilo"/>
 

@@ -10,7 +10,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Categoria;
-import com.example.payslice.ui.home.categorie.OnCategoriaClickListener;
+import com.example.payslice.ui.home.OnCategoriaClickListener;
 
 import java.util.List;
 
