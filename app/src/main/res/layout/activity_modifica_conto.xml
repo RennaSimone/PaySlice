@@ -1,438 +1,157 @@
 <?xml version="1.0" encoding="utf-8"?>
-<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
     xmlns:tools="http://schemas.android.com/tools"
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
     android:orientation="vertical"
-    tools:context=".ui.home.activity.ModificaConto">
+    tools:context=".ui.home.activity.ModificaContoActivity">
+
+    <FrameLayout
+        android:id="@+id/nomeConto_container"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_alignParentTop="true">
+
+        <TextView
+            android:id="@+id/textView_NomeOrNuovo_Conto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/background_textview_modificaconto"
+            android:padding="10dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:text="@string/nome_conto"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+    </FrameLayout>
+
+    <EditText
+        android:id="@+id/editText_nomeConto"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_gravity="center"
+        android:background="@drawable/round_background"
+        android:hint="@string/inserisci_nome_conto"
+        android:padding="10dp"
+        android:paddingStart="32dp"
+        android:paddingEnd="32dp"
+        android:layout_marginStart="@dimen/margin"
+        android:layout_marginEnd="@dimen/margin"
+        android:layout_below="@+id/nomeConto_container"
+        />
 
     <TextView
-        android:id="@+id/textView2"
+        android:id="@+id/textSaldoIniziale"
         android:layout_width="match_parent"
-        android:layout_height="48dp"
-        android:layout_marginStart="64dp"
-        android:layout_marginTop="16dp"
-        android:layout_marginEnd="64dp"
-        android:background="@drawable/background_nome_conto"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="32dp"
+        android:layout_marginStart="@dimen/margin"
+        android:layout_marginEnd="@dimen/margin"
+        android:background="@drawable/background_card_categoria"
         android:gravity="center"
-        android:text="@string/nome_conto">
+        android:padding="5dp"
+        android:text="@string/saldo_iniziale_conto"
+        android:layout_below="@id/editText_nomeConto"
+        android:textSize="16dp"
+        />
 
-    </TextView>
-
-    <ScrollView
+    <LinearLayout
+        android:id="@+id/saldo_container"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
         android:layout_marginTop="16dp"
-        android:layout_marginBottom="106dp">
+        android:layout_below="@id/textSaldoIniziale">
 
-        <LinearLayout
-            android:layout_width="match_parent"
+        <EditText
+            android:id="@+id/importo_conto"
+            android:layout_width="150dp"
             android:layout_height="wrap_content"
-            android:layout_marginTop="16dp"
-            android:orientation="vertical">
+            android:layout_marginStart="16dp"
+            android:gravity="end"
+            android:background="@drawable/round_background"
+            android:padding="10dp"
+            android:paddingEnd="16dp"
+            android:hint="@string/zero_value"
+            android:inputType="numberDecimal"
+            />
 
-            <com.google.android.material.textfield.TextInputLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginStart="32dp"
-                android:layout_marginEnd="32dp"
-                android:background="@drawable/background_nome_categoria">
+        <TextView
+            android:id="@+id/valuta_usata"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="16dp"
+            android:gravity="end"
+            android:background="@drawable/round_background"
+            android:padding="10dp"
+            android:text="@string/euro"
+            android:textSize="20sp"
+            />
+    </LinearLayout>
 
-                <com.google.android.material.textfield.TextInputEditText
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:gravity="center"
-                    android:hint="@string/inserisci_nome_conto"
-                    android:textColor="#FFFFFF" />
-
-            </com.google.android.material.textfield.TextInputLayout>
-
-            <TextView
-                android:id="@+id/textView3"
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:layout_marginStart="32dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="32dp"
-                android:background="@drawable/background_badge_categoria"
-                android:gravity="center"
-                android:text="@string/badge_categoria"
-                android:textColor="#FFFFFF" />
-
-            <GridLayout
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="16dp"
-                android:columnCount="4">
-
-
-
-                <ImageView
-                    android:id="@+id/imageView1"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView2"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView3"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView4"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView5"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView6"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView7"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView8"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView9"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView10"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView11"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView12"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView13"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-                <ImageView
-                    android:id="@+id/imageView14"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView15"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView4ù16"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView17"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView18"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView19"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView20"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView21"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="8dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-                <ImageView
-                    android:id="@+id/imageView22"
-                    android:layout_width="80dp"
-                    android:layout_height="80dp"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="16dp"
-                    tools:srcCompat="@tools:sample/avatars"
-                    android:src="@drawable/baseline_house_24"
-                    android:background="@drawable/background_nome_conto"/>
-
-
-
-
-            </GridLayout>
-
-            <TextView
-                android:id="@+id/textView4"
-                android:layout_width="match_parent"
-                android:layout_height="32dp"
-                android:layout_marginStart="32dp"
-                android:layout_marginTop="40dp"
-                android:layout_marginEnd="32dp"
-                android:background="@drawable/background_budget_massimo"
-                android:gravity="center"
-                android:text="@string/saldo_iniziale_conto"
-                android:textSize="16sp" />
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="16dp"
-                android:layout_marginEnd="16dp">
-
-
-                <com.google.android.material.textfield.TextInputLayout
-                    android:id="@+id/textInputLayout"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginEnd="240dp"
-                    android:background="@drawable/background_e">
-
-                    <com.google.android.material.textfield.TextInputEditText
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:gravity="center"
-                        android:hint="@string/budget" />
-
-                </com.google.android.material.textfield.TextInputLayout>
-
-                <TextView
-                    android:id="@+id/textView5"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_alignParentBottom="true"
-                    android:layout_marginStart="160dp"
-                    android:layout_marginTop="0dp"
-                    android:layout_marginEnd="180dp"
-                    android:layout_marginBottom="0dp"
-
-                    android:background="@drawable/background_e"
-                    android:gravity="center"
-                    android:text="@string/euro"
-                    android:textSize="20sp" />
-
-            </RelativeLayout>
-
-            <RelativeLayout
-                android:layout_width="match_parent"
-                android:layout_height="48dp"
-                android:layout_marginStart="16dp"
-                android:layout_marginTop="48dp"
-                android:layout_marginEnd="16dp"
-                android:layout_marginBottom="32dp">
-
-
-                <TextView
-                    android:id="@+id/textView6"
-                    android:layout_width="wrap_content"
-                    android:layout_height="32dp"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_alignParentBottom="true"
-                    android:layout_marginStart="16dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="96dp"
-                    android:layout_marginBottom="8dp"
-                    android:background="@drawable/background_inserisci_nel_totale"
-                    android:gravity="center"
-                    android:text="@string/inserisci_nel_totale"
-                    android:textSize="20sp" />
-
-                <Switch
-                    android:id="@+id/switch3"
-                    android:layout_width="wrap_content"
-                    android:layout_height="wrap_content"
-                    android:layout_alignParentStart="true"
-                    android:layout_alignParentTop="true"
-                    android:layout_alignParentEnd="true"
-                    android:layout_alignParentBottom="true"
-                    android:layout_marginStart="301dp"
-                    android:layout_marginTop="8dp"
-                    android:layout_marginEnd="32dp"
-                    android:layout_marginBottom="8dp"
-                    tools:ignore="UseSwitchCompatOrMaterialXml" />
-
-            </RelativeLayout>
-
-        </LinearLayout>
-
-    </ScrollView>
-
-    <RelativeLayout
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="64dp"
-        android:layout_marginStart="16dp"
-        android:layout_marginTop="-96dp"
-        android:layout_marginEnd="16dp">
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:layout_marginTop="32dp"
+        android:layout_below="@id/saldo_container">
 
-        <Button
-            android:id="@+id/button"
+        <TextView
+            android:id="@+id/textView6"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginStart="30dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="200dp"
-            android:layout_marginBottom="0dp"
-            android:text="@string/annulla" />
+            android:text="@string/inserisci_nel_totale"
+            android:layout_marginStart="@dimen/margin"
+            android:layout_marginEnd="@dimen/margin"
+            android:padding="5dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:background="@drawable/background_card_categoria"
+            android:gravity="center"
+            android:textSize="16sp" />
+
+        <Switch
+            android:id="@+id/switch_inserisiInTotale"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_marginEnd="48dp"
+            tools:ignore="UseSwitchCompatOrMaterialXml"
+            />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        >
 
         <Button
-            android:id="@+id/button2"
-            android:layout_width="wrap_content"
-            android:layout_height="wrap_content"
-            android:layout_alignParentStart="true"
-            android:layout_alignParentTop="true"
-            android:layout_alignParentEnd="true"
-            android:layout_alignParentBottom="true"
-            android:layout_marginStart="200dp"
-            android:layout_marginTop="0dp"
-            android:layout_marginEnd="30dp"
-            android:layout_marginBottom="0dp"
+            android:id="@+id/button_indietro"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:text="@string/indietro" />
+
+        <Button
+            android:id="@+id/button_salva"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
             android:text="@string/salva" />
 
-
-    </RelativeLayout>
-
-
-</LinearLayout>
+    </LinearLayout>
+</RelativeLayout>

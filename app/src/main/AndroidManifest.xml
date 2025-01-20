@@ -18,10 +18,10 @@
 
         <activity
             android:name=".ui.home.activity.CategoriaSelezionataActivity"
-            android:exported="false" />
+            android:exported="true" />
 
         <activity
-            android:name=".ui.home.activity.ModificaConto"
+            android:name=".ui.home.activity.ModificaContoActivity"
             android:exported="true" />
 
         <activity
@@ -30,7 +30,7 @@
 
         <activity
             android:name=".ui.home.profilo.ProfiloActivity"
-            android:exported="false" />
+            android:exported="true" />
 
         <activity
             android:name=".ui.welcome.LoginActivity"

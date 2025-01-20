@@ -1,9 +1,11 @@
 package com.example.payslice.ui.home.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -15,6 +17,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
+import com.example.payslice.ui.home.activity.ModificaContoActivity;
+import com.example.payslice.ui.home.profilo.ProfiloActivity;
 import com.example.payslice.ui.home.viewModel.ContiViewModel;
 
 import java.util.ArrayList;
@@ -57,5 +61,17 @@ public class ContiFragment extends Fragment {
         });
 
         return root;
+    }
+
+    @Override
+    public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
+        super.onViewCreated(view, savedInstanceState);
+
+        Button aggiungiConto = view.findViewById(R.id.button_aggiungiConto);
+
+        aggiungiConto.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), ModificaContoActivity.class);
+            startActivity(intent);
+        });
     }
 }
