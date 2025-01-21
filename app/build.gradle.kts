@@ -57,11 +57,13 @@ dependencies {
     implementation(libs.firebase.database)
     implementation(libs.runner)
     implementation(libs.picasso)
+    implementation(libs.room.common)
+    implementation(libs.room.runtime)
 
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
-
+    annotationProcessor(libs.room.compiler)
 
 
 }

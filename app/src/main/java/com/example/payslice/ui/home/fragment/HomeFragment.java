@@ -7,14 +7,21 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
+import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
-import com.example.payslice.ui.home.profilo.ProfiloActivity;
+import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.ui.home.activity.ProfiloActivity;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
+
+import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 

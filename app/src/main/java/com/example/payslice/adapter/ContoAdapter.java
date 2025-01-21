@@ -3,7 +3,6 @@ package com.example.payslice.adapter;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
@@ -11,14 +10,20 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.model.Conto;
 
+import java.util.ArrayList;
 import java.util.List;
 
 public class ContoAdapter extends RecyclerView.Adapter<ContoAdapter.ContoViewHolder> {
 
-    private List<Conto> conti;
+    private List<Conto> conti = new ArrayList<>();
+    private OnContoClickListener listener;
 
-    public ContoAdapter(List<Conto> conti) {
-        this.conti = conti;
+    public interface OnContoClickListener {
+        void onContoClick(Conto conto);
+    }
+
+    public void setOnContoClickListener(OnContoClickListener listener) {
+        this.listener = listener;
     }
 
     public void setConti(List<Conto> conti) {
@@ -39,6 +44,12 @@ public class ContoAdapter extends RecyclerView.Adapter<ContoAdapter.ContoViewHol
         holder.nomeConto.setText(conto.getNome());
         holder.importoConto.setText(String.valueOf(conto.getImporto()));
 
+        // Gestione click sul singolo conto
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onContoClick(conto);
+            }
+        });
     }
 
     @Override
@@ -47,9 +58,7 @@ public class ContoAdapter extends RecyclerView.Adapter<ContoAdapter.ContoViewHol
     }
 
     static class ContoViewHolder extends RecyclerView.ViewHolder {
-        ImageView badgeConto;
-        TextView nomeConto;
-        TextView importoConto;
+        TextView nomeConto,importoConto;
 
         public ContoViewHolder(@NonNull View itemView) {
             super(itemView);

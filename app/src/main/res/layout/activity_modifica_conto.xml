@@ -23,7 +23,7 @@
             android:padding="10dp"
             android:paddingStart="32dp"
             android:paddingEnd="32dp"
-            android:text="@string/nome_conto"
+            android:text="@string/nuovo_conto"
             android:textColor="#FFFFFF"
             android:textSize="20sp" />
     </FrameLayout>
@@ -122,6 +122,22 @@
             />
 
     </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/button_container"
+        android:layout_marginBottom="25dp"
+        >
+
+        <ImageView
+            android:id="@+id/button_cestino"
+            android:src="@drawable/baseline_delete_forever_24"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            />
+    </FrameLayout>
 
     <LinearLayout
         android:id="@+id/button_container"

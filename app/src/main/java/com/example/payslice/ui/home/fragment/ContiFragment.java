@@ -17,50 +17,61 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
+import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.ui.home.activity.ModificaContoActivity;
-import com.example.payslice.ui.home.profilo.ProfiloActivity;
-import com.example.payslice.ui.home.viewModel.ContiViewModel;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 
-import java.util.ArrayList;
+import java.util.Locale;
 
 public class ContiFragment extends Fragment {
 
-    private ContiViewModel contiViewModel; // Il ViewModel per la gestione dei dati
-    private TextView textTotale; // TextView per mostrare il totale degli importi
-    private RecyclerView recyclerView; // RecyclerView per i conti
-    private ContoAdapter contoAdapter; // Adapter per il RecyclerView
+    private ContoViewModel contoViewModel;
+    private TextView totaleTextView;
 
-    @Nullable
     @Override
-    public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        // Inflata il layout del Fragment
+    public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_conti, container, false);
 
-        // Inizializza il TextView per il totale
-        textTotale = root.findViewById(R.id.importo_in_conti);
+        // Creazione del Repository
+        ContoRepository contoRepository = new ContoRepository(requireContext());
 
-        // Inizializza la RecyclerView
-        recyclerView = root.findViewById(R.id.recyclerViewConti);
+        // Creazione del ViewModel utilizzando la Factory
+        ContoViewModelFactory factory = new ContoViewModelFactory(contoRepository);
+        contoViewModel = new ViewModelProvider(this, factory).get(ContoViewModel.class);
+
+        // Configurazione della RecyclerView
+        RecyclerView recyclerView = root.findViewById(R.id.recyclerViewConti);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
-        // Crea l'Adapter per la RecyclerView
-        contoAdapter = new ContoAdapter(new ArrayList<>());
-        recyclerView.setAdapter(contoAdapter);
+        ContoAdapter adapter = new ContoAdapter();
+        recyclerView.setAdapter(adapter);
 
-        // Inizializza il ViewModel
-        contiViewModel = new ViewModelProvider(this).get(ContiViewModel.class);
+        // Osserva i conti per aggiornare il RecyclerView
+        contoViewModel.getConti().observe(getViewLifecycleOwner(), conti -> {
+            adapter.setConti(conti);
+            // Aggiorna il totale mostrato nella TextView
+            aggiornaTotale();
+        });
 
-        // Osserva i dati dei conti e aggiorna la UI
-        contiViewModel.getConti().observe(getViewLifecycleOwner(), conti -> {
-            // Aggiorna l'Adapter del RecyclerView
-            contoAdapter.setConti(conti);
+        // Osserva i dati
+        contoViewModel.getConti().observe(getViewLifecycleOwner(), adapter::setConti);
 
-            // Calcola il totale e aggiorna il TextView
-            double totaleConsiderato = contiViewModel.getTotaleConsiderato();
-            textTotale.setText(String.valueOf(totaleConsiderato));
+        totaleTextView = root.findViewById(R.id.importo_in_conti);
+
+        adapter.setOnContoClickListener(conto -> {
+            Intent intent = new Intent(getContext(), ModificaContoActivity.class);
+            intent.putExtra("CONTO_ID", conto.getId()); // Passa l'ID del conto
+            startActivity(intent);
         });
 
         return root;
+    }
+
+    private void aggiornaTotale() {
+        double totale = contoViewModel.getTotaleConsiderato();
+        String totaleFormatted = String.format(Locale.getDefault(), "%.2f", totale);
+        totaleTextView.setText(totaleFormatted); // Mostra solo l'importo
     }
 
     @Override

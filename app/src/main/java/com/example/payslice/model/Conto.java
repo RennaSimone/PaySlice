@@ -1,17 +1,30 @@
 package com.example.payslice.model;
 
+import androidx.room.Entity;
+import androidx.room.PrimaryKey;
+
+@Entity(tableName = "conto")
 public class Conto {
+
+    public Conto() {}
+
+    @PrimaryKey(autoGenerate = true)
+    private int id;
     private String nome;
     private double importo;
-    private boolean totale;
+    private boolean inTotale;
 
-    public Conto(String nome, double importo, boolean totale) {
+    public Conto(String nome, double importo, boolean inTotale) {
         this.nome = nome;
         this.importo = importo;
-        this.totale = totale;
+        this.inTotale = inTotale;
     }
 
-    public void setNome() {
+    public int getId() { return id; }
+
+    public void setId(int id) { this.id = id; }
+
+    public void setNome(String nome) {
         this.nome = nome;
     }
 
@@ -19,7 +32,7 @@ public class Conto {
         return nome;
     }
 
-    public void setImporto() {
+    public void setImporto(double importo) {
         this.importo = importo;
     }
 
@@ -27,12 +40,11 @@ public class Conto {
         return importo;
     }
 
-    public void setTotale() {
-        this.totale = totale;
+    public void setInTotale(boolean inTotale) {
+        this.inTotale = inTotale;
     }
 
-    public boolean getTotale() {
-        return totale;
+    public boolean getInTotale() {
+        return inTotale;
     }
 }
-

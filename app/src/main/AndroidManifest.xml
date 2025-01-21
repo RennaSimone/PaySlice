@@ -29,7 +29,7 @@
             android:exported="true" />
 
         <activity
-            android:name=".ui.home.profilo.ProfiloActivity"
+            android:name=".ui.home.activity.ProfiloActivity"
             android:exported="true" />
 
         <activity

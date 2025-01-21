@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.profilo;
+package com.example.payslice.ui.home.activity;
 
 import android.content.Intent;
 import android.os.Bundle;
@@ -10,6 +10,7 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
 import com.example.payslice.ui.home.fragment.HomeFragment;
+import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
 import com.example.payslice.ui.welcome.LoginActivity;
 import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 

@@ -1,4 +1,4 @@
-package com.example.payslice.ui.home.profilo;
+package com.example.payslice.ui.home.dialog;
 
 import android.os.Bundle;
 import android.view.LayoutInflater;
@@ -12,7 +12,6 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.payslice.R;
 import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
-
 public class ConfermaLogoutDialog extends DialogFragment {
 
     private UserViewModel userViewModel;
@@ -21,8 +20,7 @@ public class ConfermaLogoutDialog extends DialogFragment {
 
         userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
 
-
-        View rootView = inflater.inflate(R.layout.fragment_conferma_logout, container, false);
+        View rootView = inflater.inflate(R.layout.dialog_conferma_logout, container, false);
 
         Button confirmButton = rootView.findViewById(R.id.button_confermaLogout);
         confirmButton.setOnClickListener(v -> {
