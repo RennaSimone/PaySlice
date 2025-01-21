@@ -4,7 +4,8 @@ import androidx.lifecycle.LiveData;
 
 import com.example.payslice.model.Result;
 import com.example.payslice.model.User;
-import com.example.payslice.source.users.UserAuthenticationFirebaseDataSource;
+import com.example.payslice.source.user.UserAuthenticationFirebaseDataSource;
+import com.google.firebase.auth.FirebaseAuth;
 
 // Classe che gestisce l'accesso ai dati tramite UserAuthenticationFirebaseDataSource
 
