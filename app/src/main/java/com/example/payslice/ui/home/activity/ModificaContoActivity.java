@@ -44,8 +44,8 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
         // Controlla se è in modalità modifica o creazione
         Intent intent = getIntent();
         if (intent.hasExtra("CONTO_ID")) {
-            contoId = intent.getIntExtra("CONTO_ID", -1);
-            if (contoId != -1)
+            contoId = intent.getIntExtra("CONTO_ID", 0);
+            if (contoId != 0)
                 caricaDatiConto(contoId);
         }
 
@@ -85,7 +85,7 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
         boolean inTotale = inTotaleSwitch.isChecked();
 
         // Verifica se è stato passato un ID per modificare un conto esistente
-        if (contoId != -1) {
+        if (contoId != 0) {
             // Modifica il conto esistente
             Conto contoEsistente = new Conto();
 
@@ -97,11 +97,7 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
             contoViewModel.updateConto(contoEsistente);
         } else {
             // Crea un nuovo conto
-            Conto nuovoConto = new Conto();
-            nuovoConto.setNome(nome);
-            nuovoConto.setImporto(importo);
-            nuovoConto.setInTotale(inTotale);
-
+            Conto nuovoConto = new Conto(nome, importo, inTotale);
             contoViewModel.insertConto(nuovoConto);
         }
 
