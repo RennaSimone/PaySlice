@@ -1,4 +1,4 @@
-package com.example.payslice.source.users;
+package com.example.payslice.source.user;
 
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
