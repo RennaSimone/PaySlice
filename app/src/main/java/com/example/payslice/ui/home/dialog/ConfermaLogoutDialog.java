@@ -25,14 +25,14 @@ public class ConfermaLogoutDialog extends DialogFragment {
         Button confirmButton = rootView.findViewById(R.id.button_confermaLogout);
         confirmButton.setOnClickListener(v -> {
             // Conferma il logout
-            userViewModel.confirmLogout(true);
+            userViewModel.confirmLogout(false);
             dismiss(); // Chiude il dialogo
         });
 
         Button cancelButton = rootView.findViewById(R.id.button_annullaLogout);
         cancelButton.setOnClickListener(v -> {
             // Annulla il logout
-            userViewModel.confirmLogout(false);
+            userViewModel.confirmLogout(true);
             dismiss(); // Chiude il dialogo
         });
 
