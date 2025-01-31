@@ -1,0 +1,274 @@
+<?xml version="1.0" encoding="utf-8"?>
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/main"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical"
+    tools:context=".ui.home.activity.GestisciTransazioneActivity">
+
+    <FrameLayout
+        android:id="@+id/nomeTransazione_container"
+        android:layout_width="match_parent"
+        android:layout_height="100dp"
+        android:layout_alignParentTop="true">
+
+        <TextView
+            android:id="@+id/textView_NomeOrNuova_Transazione"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center"
+            android:background="@drawable/background_textview_modificaconto"
+            android:padding="10dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:text="@string/nuova_transazione"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
+    </FrameLayout>
+
+    <ScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:layout_marginStart="@dimen/margin"
+        android:layout_marginEnd="@dimen/margin"
+        android:layout_marginBottom="16dp"
+        android:layout_below="@id/nomeTransazione_container"
+        android:layout_above="@id/delete_button">
+
+        <RelativeLayout
+            android:layout_width="match_parent"
+            android:layout_height="match_parent">
+
+            <EditText
+                android:id="@+id/editText_nomeTransazione"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center"
+                android:background="@drawable/round_background"
+                android:hint="@string/inserisci_nome_transazione"
+                android:padding="10dp"
+                android:paddingStart="32dp"
+                android:paddingEnd="32dp"
+                android:layout_marginStart="@dimen/margin"
+                android:layout_marginEnd="@dimen/margin"
+                />
+
+            <RelativeLayout
+                android:id="@+id/categorie_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_below="@id/editText_nomeTransazione"
+                android:background="@drawable/round_background"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="@dimen/margin"
+                android:layout_marginEnd="@dimen/margin">
+
+                <LinearLayout
+                    android:id="@+id/button_containerTransazioni"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="horizontal"
+                    android:layout_alignParentTop="true">
+
+                    <Button
+                        android:id="@+id/button_spesaTransazioni"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/spesa"/>
+                    <Button
+                        android:id="@+id/button_entrataTransazioni"
+                        android:layout_width="0dp"
+                        android:layout_height="50dp"
+                        android:layout_weight="1"
+                        android:layout_marginTop="10dp"
+                        android:layout_marginStart="10dp"
+                        android:layout_marginEnd="10dp"
+                        android:layout_marginBottom="10dp"
+                        android:text="@string/entrata"/>
+                </LinearLayout>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/recyclerViewCategorie"
+                    android:layout_width="match_parent"
+                    android:layout_height="match_parent"
+                    android:layout_below="@+id/button_containerTransazioni"
+                    android:layout_marginEnd="10dp"
+                    android:layout_marginStart="10dp"
+                    android:layout_marginBottom="10dp"
+                    />
+            </RelativeLayout>
+
+            <LinearLayout
+                android:id="@+id/conto_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_below="@id/categorie_container">
+
+                <TextView
+                    android:id="@+id/scegli_conto"
+                    android:layout_width="108dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/background_card_categoria"
+                    android:padding="10dp"
+                    android:text="@string/scegli_conto"
+                    android:textSize="16sp"
+                    />
+
+                <Spinner
+                    android:id="@+id/spinner_conto"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/round_background"
+                    android:padding="10dp"
+                    />
+
+            </LinearLayout>
+
+            <LinearLayout
+                android:id="@+id/data_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_below="@id/conto_container">
+
+                <TextView
+                    android:id="@+id/scegli_data"
+                    android:layout_width="108dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16dp"
+                    android:background="@drawable/background_card_categoria"
+                    android:padding="10dp"
+                    android:text="@string/data"
+                    android:textSize="16sp"
+                    android:gravity="center"
+                    />
+
+                <TextView
+                    android:id="@+id/seleziona_data"
+                    android:layout_width="0dp"
+                    android:layout_height="match_parent"
+                    android:layout_marginStart="16dp"
+                    android:layout_marginEnd="16dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/round_background"
+                    android:padding="10dp"
+                    android:gravity="center"
+                    android:text="Seleziona data"
+                    android:textSize="16sp"
+                    />
+            </LinearLayout>
+
+            <TextView
+                android:id="@+id/textSaldoIniziale"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:layout_marginStart="@dimen/margin"
+                android:layout_marginEnd="@dimen/margin"
+                android:background="@drawable/background_card_categoria"
+                android:gravity="center"
+                android:padding="5dp"
+                android:text="@string/importo"
+                android:layout_below="@id/data_container"
+                android:textSize="16dp"
+                />
+
+            <LinearLayout
+                android:id="@+id/saldo_container"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal"
+                android:layout_marginTop="16dp"
+                android:layout_below="@id/textSaldoIniziale">
+
+                <EditText
+                    android:id="@+id/importo_transazione"
+                    android:layout_width="150dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:gravity="end"
+                    android:background="@drawable/round_background"
+                    android:padding="10dp"
+                    android:paddingEnd="16dp"
+                    android:hint="@string/zero_value"
+                    android:inputType="numberDecimal"
+                    />
+
+                <TextView
+                    android:id="@+id/valuta_usata"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="16dp"
+                    android:gravity="end"
+                    android:background="@drawable/round_background"
+                    android:padding="10dp"
+                    android:text="@string/euro"
+                    android:textSize="20sp"
+                    />
+            </LinearLayout>
+        </RelativeLayout>
+    </ScrollView>
+
+    <FrameLayout
+        android:id="@+id/delete_button"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_above="@id/button_container"
+        android:layout_marginBottom="10dp"
+        >
+
+        <ImageView
+            android:id="@+id/button_cestino"
+            android:src="@drawable/baseline_delete_forever_24"
+            android:layout_width="50dp"
+            android:layout_height="50dp"
+            android:layout_gravity="center"
+            />
+    </FrameLayout>
+
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_alignParentBottom="true"
+        android:orientation="horizontal"
+        >
+
+        <Button
+            android:id="@+id/button_indietro"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:text="@string/indietro" />
+
+        <Button
+            android:id="@+id/button_salva"
+            android:layout_width="0dp"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_weight="1"
+            android:text="@string/salva" />
+
+    </LinearLayout>
+</RelativeLayout>

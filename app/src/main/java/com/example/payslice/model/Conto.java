@@ -47,4 +47,9 @@ public class Conto {
     public boolean getInTotale() {
         return inTotale;
     }
+
+    @Override
+    public String toString() {
+        return nome; // Mostra il nome del conto nello Spinner
+    }
 }

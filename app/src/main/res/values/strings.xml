@@ -62,5 +62,9 @@
     <string name="elimina_conto">Elimina conto</string>
     <string name="conferma_disconnessione">Conferma disconnessione</string>
     <string name="sei_sicuro_di_voler_disconnetterti">Sei sicuro di voler disconnetterti?</string>
+    <string name="inserisci_nome_transazione">Inserisci nome transazione</string>
+    <string name="nuova_transazione">NUOVA TRANSAZIONE</string>
+    <string name="scegli_conto">Scegli conto</string>
+    <string name="aggiungi_transazione">Aggiungi transazione</string>
 
 </resources>

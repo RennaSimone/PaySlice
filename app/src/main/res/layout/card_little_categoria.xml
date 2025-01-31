@@ -5,17 +5,22 @@
     android:layout_height="wrap_content"
     android:background="@drawable/background_card_categoria"
     android:orientation="horizontal"
-    android:padding="10dp">
+    android:padding="10dp"
+    android:layout_marginEnd="10dp">
 
     <ImageView
         android:id="@+id/badgeCategoria"
         android:layout_width="60dp"
-        android:layout_height="60dp"/>
+        android:layout_height="60dp"
+        android:layout_centerHorizontal="true"/>
 
     <TextView
+        android:id="@+id/nomeCategoria"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
         android:text="Categoria"
+        android:gravity="center"
+        android:layout_centerHorizontal="true"
         android:layout_below="@id/badgeCategoria"/>
 
 </RelativeLayout>

@@ -10,36 +10,43 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Categoria;
-import com.example.payslice.ui.home.OnCategoriaClickListener;
 
 import java.util.List;
+import java.util.Locale;
 
 public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.CategoriaViewHolder> {
-
     private List<Categoria> categorie;
-    private final OnCategoriaClickListener listener;
+    private OnCategoriaClickListener listener;
+    private final boolean isSmallLayout;
+    private int selectedPosition = -1; // Memorizza la posizione della categoria selezionata
+
+    public interface OnCategoriaClickListener {
+        void onCategoriaClick(Categoria categoria);
+    }
+
+    public CategoriaAdapter(OnCategoriaClickListener listener, boolean isSmallLayout) {
+        this.listener = listener;
+        this.isSmallLayout = isSmallLayout;
+    }
 
     public void setCategorie(List<Categoria> categorie) {
         this.categorie = categorie;
         notifyDataSetChanged();
     }
 
-    public CategoriaAdapter(OnCategoriaClickListener listener) {
-        this.listener = listener;
-    }
-
     @NonNull
     @Override
     public CategoriaViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        View view = LayoutInflater.from(parent.getContext())
-                .inflate(R.layout.card_categoria, parent, false);
+        // Se isSmallLayout è true, usa card_little_categoria, altrimenti usa card_categoria
+        int layoutId = isSmallLayout ? R.layout.card_little_categoria : R.layout.card_categoria;
+        View view = LayoutInflater.from(parent.getContext()).inflate(layoutId, parent, false);
         return new CategoriaViewHolder(view);
     }
 
     @Override
     public void onBindViewHolder(@NonNull CategoriaViewHolder holder, int position) {
         Categoria categoria = categorie.get(position);
-        holder.bind(categoria, listener);
+        holder.bind(categoria, position);
     }
 
     @Override
@@ -47,7 +54,14 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
         return categorie != null ? categorie.size() : 0;
     }
 
-    static class CategoriaViewHolder extends RecyclerView.ViewHolder {
+    public void setSelectedPosition (int position) {
+        int previousSelectedPosition = selectedPosition;
+        selectedPosition = position;
+        notifyItemChanged(previousSelectedPosition);
+        notifyItemChanged(selectedPosition);
+    }
+
+    class CategoriaViewHolder extends RecyclerView.ViewHolder {
         ImageView badgeCategoria;
         TextView nomeCategoria;
         TextView importoCategoria;
@@ -56,16 +70,33 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
             super(itemView);
             badgeCategoria = itemView.findViewById(R.id.badgeCategoria);
             nomeCategoria = itemView.findViewById(R.id.nomeCategoria);
-            importoCategoria = itemView.findViewById(R.id.importoCategoria);
+            // Se il layout è grande, trova anche il campo importoCategoria
+            if (itemView.findViewById(R.id.importoCategoria) != null) {
+                importoCategoria = itemView.findViewById(R.id.importoCategoria);
+            }
         }
 
-        public void bind(Categoria categoria, OnCategoriaClickListener listener) {
+        public void bind(Categoria categoria, int position) {
             nomeCategoria.setText(categoria.getNome());
             badgeCategoria.setImageResource(categoria.getBadgeResId());
-            importoCategoria.setText(String.valueOf(categoria.getImporto()));
 
-            // Imposta il listener per il click
-            itemView.setOnClickListener(v -> listener.onCategoriaClick(categoria));
+            // Se il layout è grande, mostra anche l'importo
+            if (importoCategoria != null) {
+                importoCategoria.setText(String.format(Locale.getDefault(), "€ %.2f", categoria.getImporto()));
+            }
+
+            /// Cambia il colore di sfondo se la categoria è selezionata
+            if (position == selectedPosition) {
+                itemView.setBackgroundResource(R.drawable.selected_categoria); // Aggiungi il bordo per l'elemento selezionato
+            } else {
+                itemView.setBackgroundResource(0); // Rimuovi il bordo quando non selezionato
+            }
+
+            // Gestisci il click per selezionare la categoria
+            itemView.setOnClickListener(v -> {
+                setSelectedPosition(position);  // Cambia la selezione
+                listener.onCategoriaClick(categoria);  // Informa la Activity della selezione
+            });
         }
     }
 }

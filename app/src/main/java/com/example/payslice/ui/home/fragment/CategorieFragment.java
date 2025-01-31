@@ -1,6 +1,7 @@
 package com.example.payslice.ui.home.fragment;
 
 import android.os.Bundle;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -16,16 +17,24 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.CategoriaAdapter;
-import com.example.payslice.ui.home.viewModel.CategorieViewModel;
+import com.example.payslice.repository.conto.CategoriaRepository;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 
 public class CategorieFragment extends Fragment {
 
-    private CategorieViewModel viewModel;
+    private CategoriaViewModel categoriaViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_categorie, container, false);
 
+        // Crea ViewModel e Repository
+        CategoriaRepository categoriaRepository = new CategoriaRepository(getContext());
+        CategoriaViewModelFactory factory = new CategoriaViewModelFactory(categoriaRepository);
+        categoriaViewModel = new ViewModelProvider(this, factory).get(CategoriaViewModel.class);
+
+        // Imposta RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerViewCategorie);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
@@ -33,13 +42,18 @@ public class CategorieFragment extends Fragment {
             // Comportamento al click di una categoria
             String messaggio = "Hai cliccato: " + categoria.getNome();
             Toast.makeText(getContext(), messaggio, Toast.LENGTH_SHORT).show();
-        });
+        }, false);
         recyclerView.setAdapter(adapter);
 
-        viewModel = new ViewModelProvider(this).get(CategorieViewModel.class);
+        // Carica le categorie di tipo "spesa" di default
+        categoriaViewModel.loadCategorie("spesa");
 
-        viewModel.getCategorie().observe(getViewLifecycleOwner(), categorie -> {
-            adapter.setCategorie(categorie);
+        // Osserva i cambiamenti nelle categorie
+        categoriaViewModel.getCategorie().observe(getViewLifecycleOwner(), categorie -> {
+            if (categorie != null) {
+                Log.d("CategorieFragment", "Categorie caricate: " + categorie.size());
+                adapter.setCategorie(categorie);  // Imposta le categorie nel RecyclerView
+            }
         });
 
         return view;
@@ -52,7 +66,10 @@ public class CategorieFragment extends Fragment {
         Button aggiungiSpesaButton = view.findViewById(R.id.button_spesaCategorie);
         Button aggiungiEntrataButton = view.findViewById(R.id.button_entrataCategorie);
 
-        aggiungiSpesaButton.setOnClickListener(v -> viewModel.loadCategorie("spesa"));
-        aggiungiEntrataButton.setOnClickListener(v -> viewModel.loadCategorie("entrata"));
+        aggiungiSpesaButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("spesa"));
+        aggiungiEntrataButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("entrata"));
     }
 }
+
+
+

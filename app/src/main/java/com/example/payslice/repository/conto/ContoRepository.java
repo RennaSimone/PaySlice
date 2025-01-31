@@ -40,15 +40,4 @@ public class ContoRepository {
     public LiveData<Conto> getContoById(int contoId) {
         return contoDataSource.getContoById(contoId);
     }
-
-    // Metodo per inizializzare un conto predefinito
-    private void inizializzaContoPredefinito() {
-        LiveData<List<Conto>> contiLiveData = contoDataSource.getAllConti();
-        contiLiveData.observeForever(conti -> {
-            if (conti == null || conti.isEmpty()) {
-                Conto contoPredefinito = new Conto("Conto Predefinito", 0.0, true);
-                contoDataSource.insert(contoPredefinito);
-            }
-        });
-    }
 }

@@ -7,24 +7,23 @@ import android.widget.Button;
 import android.widget.EditText;
 import android.widget.ImageView;
 import android.widget.Switch;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Conto;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
-import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 
-public class ModificaContoActivity extends AppCompatActivity implements ConfermaCancellazioneContoDialog.OnConfermaCancellazioneListener{
+public class GestisciContoActivity extends AppCompatActivity implements ConfermaCancellazioneContoDialog.OnConfermaCancellazioneListener{
 
-    private EditText nomeEditText;
-    private EditText importoEditText;
+    private TextView nuovoTextView;
+    private EditText nomeEditText, importoEditText;
     private Switch inTotaleSwitch;
     private Button salvaButton, indietroButton;
     private int contoId;
@@ -34,7 +33,7 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
     @Override
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
-        setContentView(R.layout.activity_modifica_conto);
+        setContentView(R.layout.activity_gestisci_conto);
 
         // Imposta il ViewModel per interagire con il repository
         ContoRepository contoRepository = new ContoRepository(this);
@@ -49,6 +48,7 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
                 caricaDatiConto(contoId);
         }
 
+        nuovoTextView = findViewById(R.id.textView_NomeOrNuovo_Conto);
         nomeEditText = findViewById(R.id.editText_nomeConto);
         importoEditText = findViewById(R.id.importo_conto);
         inTotaleSwitch = findViewById(R.id.switch_inserisiInTotale);
@@ -109,6 +109,7 @@ public class ModificaContoActivity extends AppCompatActivity implements Conferma
     private void caricaDatiConto(int contoId) {
         contoViewModel.getContoById(contoId).observe(this, conto -> {
             if (conto != null) {
+                nuovoTextView.setText(conto.getNome());
                 nomeEditText.setText(conto.getNome());
                 importoEditText.setText(String.valueOf(conto.getImporto()));
                 inTotaleSwitch.setChecked(conto.getInTotale());

@@ -62,7 +62,7 @@
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             android:layout_below="@id/totaleValore_in_home"
-            android:layout_above="@id/button_aggiungiAttivita"
+            android:layout_above="@id/button_aggiungiTransazione"
             android:gravity="center"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
@@ -133,7 +133,7 @@
         </LinearLayout>
 
         <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recycler_view_activities_home"
+            android:id="@+id/recyclerView_transazioni_home"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
             android:layout_below="@id/info_container"
@@ -146,10 +146,10 @@
         </RelativeLayout>
 
         <Button
-            android:id="@+id/button_aggiungiAttivita"
+            android:id="@+id/button_aggiungiTransazione"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:text="@string/aggiungi_attivita"
+            android:text="@string/aggiungi_transazione"
             android:drawableLeft="@drawable/baseline_add_24"
             android:layout_centerHorizontal="true"
             android:layout_alignParentBottom="true"
