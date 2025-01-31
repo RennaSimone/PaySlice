@@ -17,7 +17,7 @@
         <!-- Layout principale -->
         <LinearLayout
             android:layout_width="match_parent"
-            android:layout_height="wrap_content"
+            android:layout_height="match_parent"
             android:orientation="vertical"
             android:padding="16dp">
 
@@ -32,10 +32,7 @@
                 android:textColor="@android:color/black"
                 android:textSize="20sp" />
 
-            <!-- Spinner per la scelta della valuta con bordi e sfondo personalizzato -->
-
-            <!-- Bottone per confermare la selezione -->
-
+            <!-- Spinner per la scelta della valuta -->
             <androidx.appcompat.widget.AppCompatSpinner
                 android:id="@+id/spinner_currency"
                 android:layout_width="match_parent"
@@ -44,6 +41,7 @@
                 android:entries="@array/currencies_array"
                 android:spinnerMode="dropdown" />
 
+            <!-- Bottone per confermare la selezione -->
             <Button
                 android:id="@+id/button_confirm_currency"
                 android:layout_width="match_parent"
@@ -51,6 +49,42 @@
                 android:layout_marginTop="16dp"
                 android:text="Conferma"
                 android:textColor="@android:color/white" />
+
+            <!-- Divider -->
+            <View
+                android:layout_width="match_parent"
+                android:layout_height="1dp"
+                android:background="@android:color/darker_gray"
+                android:layout_marginTop="16dp"/>
+
+            <!-- Titolo per la tabella -->
+            <TextView
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="Tassi di Cambio (1€ equivale a:)"
+                android:textSize="18sp"
+                android:textStyle="bold"
+                android:layout_marginTop="16dp"/>
+
+            <!-- RecyclerView per la tabella -->
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/recyclerView_exchange_rates"
+                android:layout_width="match_parent"
+                android:layout_height="0dp"
+                android:layout_weight="1"
+                android:layout_marginTop="16dp"
+                android:padding="8dp"
+                android:background="@android:color/white"/>
+            <!-- Messaggio sull'aggiornamento -->
+            <TextView
+                android:id="@+id/textView_last_update"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="16dp"
+                android:text="Ultimo aggiornamento: ---"
+                android:textSize="14sp"
+                android:textColor="@android:color/darker_gray"
+                android:gravity="center"/>
 
         </LinearLayout>
 
