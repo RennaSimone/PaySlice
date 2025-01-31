@@ -30,7 +30,7 @@ roomCompiler = "2.6.1"
 simplexml = { module = "org.simpleframework:simple-xml", version = "2.7.1" }
 
 retrofit = { module = "com.squareup.retrofit2:retrofit", version.ref = "retrofit" }
-retrofitConverter = { module = "com.squareup.retrofit2:converter-simplexml", version.ref = "retrofit" }
+retrofitConverter = { module = "com.squareup.retrofit2:converter-simplexml", version="2.9.0"}
 
 commons-validator = { module = "commons-validator:commons-validator", version.ref = "commonsValidator" }
 firebase-auth = { module = "com.google.firebase:firebase-auth" }
