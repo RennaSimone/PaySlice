@@ -1,4 +1,4 @@
-package com.example.payslice.database;
+package com.example.payslice.database.conto;
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
 import androidx.room.Delete;
@@ -18,9 +18,6 @@ public interface ContoDao {
 
     @Update
     void update(Conto conto);
-
-    @Delete
-    void delete(Conto conto);
 
     @Query("DELETE FROM conto WHERE id = :contoId")
     void deleteById(int contoId);

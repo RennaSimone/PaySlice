@@ -3,8 +3,8 @@ package com.example.payslice.source.conto;
 import android.content.Context;
 import androidx.lifecycle.LiveData;
 
-import com.example.payslice.database.ContoDao;
-import com.example.payslice.database.ContoDatabase;
+import com.example.payslice.database.conto.ContoDao;
+import com.example.payslice.database.PaySliceDatabase;
 import com.example.payslice.model.Conto;
 
 import java.util.List;
@@ -17,7 +17,7 @@ public class ContoDataSource {
     private final ExecutorService executor;
 
     public ContoDataSource(Context context) {
-        ContoDatabase database = ContoDatabase.getInstance(context);
+        PaySliceDatabase database = PaySliceDatabase.getInstance(context);
         contoDao = database.contoDao();
         executor = Executors.newFixedThreadPool(2); // Esecuzione in thread separato
     }

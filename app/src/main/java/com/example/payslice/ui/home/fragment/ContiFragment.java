@@ -18,7 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
 import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.ui.home.activity.ModificaContoActivity;
+import com.example.payslice.ui.home.activity.GestisciContoActivity;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 
@@ -33,10 +33,8 @@ public class ContiFragment extends Fragment {
     public View onCreateView(@NonNull LayoutInflater inflater, ViewGroup container, Bundle savedInstanceState) {
         View root = inflater.inflate(R.layout.fragment_conti, container, false);
 
-        // Creazione del Repository
+        // Creazione del Repository e ViewModel
         ContoRepository contoRepository = new ContoRepository(requireContext());
-
-        // Creazione del ViewModel utilizzando la Factory
         ContoViewModelFactory factory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, factory).get(ContoViewModel.class);
 
@@ -60,7 +58,7 @@ public class ContiFragment extends Fragment {
         totaleTextView = root.findViewById(R.id.importo_in_conti);
 
         adapter.setOnContoClickListener(conto -> {
-            Intent intent = new Intent(getContext(), ModificaContoActivity.class);
+            Intent intent = new Intent(getContext(), GestisciContoActivity.class);
             intent.putExtra("CONTO_ID", conto.getId()); // Passa l'ID del conto
             startActivity(intent);
         });
@@ -81,7 +79,7 @@ public class ContiFragment extends Fragment {
         Button aggiungiConto = view.findViewById(R.id.button_aggiungiConto);
 
         aggiungiConto.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), ModificaContoActivity.class);
+            Intent intent = new Intent(getContext(), GestisciContoActivity.class);
             startActivity(intent);
         });
     }

@@ -7,32 +7,62 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
-import android.widget.TextView;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.recyclerview.widget.LinearLayoutManager;
+import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
-import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.ui.home.activity.ProfiloActivity;
-import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
-import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 
-import java.util.Locale;
+import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
+import com.example.payslice.ui.home.activity.ProfiloActivity;
+import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
+import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
 
 public class HomeFragment extends Fragment {
 
-    @Override
-    public void onCreate(@Nullable Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-    }
+    private TransazioneViewModel transazioneViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_home, container, false);
+        View view = inflater.inflate(R.layout.fragment_home, container, false);
+
+        // Inizializza il ViewModel e Repository
+        TransazioneRepository transazioneRepository = new TransazioneRepository(getContext());
+        TransazioneViewModelFactory factory = new TransazioneViewModelFactory(transazioneRepository);
+        transazioneViewModel = new ViewModelProvider(this, factory).get(TransazioneViewModel.class);
+
+        // Imposta RecyclerView
+        RecyclerView recyclerView = view.findViewById(R.id.recyclerView_transazioni_home);
+        recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        TransazioneAdapter adapter = new TransazioneAdapter();
+        recyclerView.setAdapter(adapter);
+
+        // Carica le transazioni di tipo "spesa" di default
+        transazioneViewModel.loadTransazioni("spesa");
+
+        adapter.setOnTransazioneClickListener(transazione -> {
+            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+            intent.putExtra("TRANSAZIONE_ID", transazione.getId()); // Passa l'ID della transazione
+            startActivity(intent);
+        });
+
+        transazioneViewModel.getTransazioniConBadge().observe(getViewLifecycleOwner(), adapter::setTransazioni);
+
+        // Gestisci il click dei bottoni per caricare le transazioni per tipo
+        Button spesaButton = view.findViewById(R.id.button_spesaHome);
+        Button entrataButton = view.findViewById(R.id.button_entrataHome);
+
+        spesaButton.setOnClickListener(v -> transazioneViewModel.loadTransazioni("spesa"));
+        entrataButton.setOnClickListener(v -> transazioneViewModel.loadTransazioni("entrata"));
+
+        return view;
     }
 
     @Override
@@ -40,25 +70,16 @@ public class HomeFragment extends Fragment {
         super.onViewCreated(view, savedInstanceState);
 
         ImageView profiloButton = view.findViewById(R.id.button_profilo);
-        Button spesaButton = view.findViewById(R.id.button_spesaHome);
-        Button entrataButton = view.findViewById(R.id.button_entrataHome);
-        Button aggiungiAttivitaButton = view.findViewById(R.id.button_aggiungiAttivita);
+        Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
 
         profiloButton.setOnClickListener(v -> {
                 Intent intent = new Intent(getContext(), ProfiloActivity.class);
                 startActivity(intent);
         });
 
-        spesaButton.setOnClickListener(v -> {
-            Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
-        });
-
-        entrataButton.setOnClickListener(v -> {
-            Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
-        });
-
-        aggiungiAttivitaButton.setOnClickListener(v -> {
-            Toast.makeText(getActivity(), "Bottone cliccato!", Toast.LENGTH_SHORT).show();
+        aggiungiTransazioneButton.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+            startActivity(intent);
         });
     }
 

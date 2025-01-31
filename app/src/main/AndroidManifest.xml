@@ -13,7 +13,7 @@
         android:theme="@style/Theme.PaySlice"
         tools:targetApi="31" >
         <activity
-            android:name=".ui.GestisciAttivitaActivity"
+            android:name=".ui.home.activity.GestisciTransazioneActivity"
             android:exported="true" />
 
         <activity
@@ -21,11 +21,7 @@
             android:exported="true" />
 
         <activity
-            android:name=".ui.home.activity.ModificaContoActivity"
-            android:exported="true" />
-
-        <activity
-            android:name=".ui.ButtonActivity"
+            android:name=".ui.home.activity.GestisciContoActivity"
             android:exported="true" />
 
         <activity
