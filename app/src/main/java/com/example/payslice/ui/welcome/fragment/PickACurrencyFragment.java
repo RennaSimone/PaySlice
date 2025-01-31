@@ -1,10 +1,12 @@
 package com.example.payslice.ui.welcome.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
+import android.widget.Button;
 import android.widget.TextView;
 import android.widget.Toast;
 
@@ -20,6 +22,7 @@ import com.example.payslice.api.ECBApiService;
 import com.example.payslice.model.ExchangeRate;
 import com.example.payslice.model.ExchangeRates;
 import com.example.payslice.model.Rate;
+import com.example.payslice.ui.home.HomeActivity;
 
 import java.util.ArrayList;
 import java.util.List;
@@ -58,6 +61,13 @@ public class PickACurrencyFragment extends Fragment {
 
         // Recupera i dati delle valute
         fetchExchangeRates();
+
+        Button button = view.findViewById(R.id.button_confirm_currency);
+
+        button.setOnClickListener(v -> {
+            Intent intent = new Intent(getActivity(), HomeActivity.class);
+            startActivity(intent);
+        });
 
 
     }

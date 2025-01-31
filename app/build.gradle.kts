@@ -63,7 +63,6 @@ dependencies {
     implementation(libs.retrofitConverter)
     implementation(libs.simplexml)
 
-
     testImplementation(libs.junit)
     androidTestImplementation(libs.ext.junit)
     androidTestImplementation(libs.espresso.core)
