@@ -34,10 +34,16 @@ public class TransazioneViewModel extends ViewModel {
         transazioneRepository.getTransazioniByTipo(tipo).observeForever(transazioni::setValue);
     }
 
-    // Restituisce un conto per ID
+    // Restituisce una transazione per ID
     public LiveData<Transazione> getTransazioneById(int transazioneId) {
         return transazioneRepository.getTransazioneById(transazioneId);
     }
+
+    // Metodo per recuperare tutte le transazioni associate a una specifica categoria
+    public LiveData<List<Transazione>> getTransazioniByCategoriaId(int categoriaId) {
+        return transazioneRepository.getTransazioniByCategoriaId(categoriaId);
+    }
+
     // Imposta la categoria selezionata
     public void setCategoriaSelezionata(Categoria categoria) {
         categoriaSelezionata.setValue(categoria);

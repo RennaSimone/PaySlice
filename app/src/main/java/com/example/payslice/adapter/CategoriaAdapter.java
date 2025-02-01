@@ -1,5 +1,6 @@
 package com.example.payslice.adapter;
 
+import android.content.Intent;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -10,6 +11,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Categoria;
+import com.example.payslice.ui.home.activity.CategoriaSelezionataActivity;
 
 import java.util.List;
 import java.util.Locale;
@@ -95,7 +97,10 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
             // Gestisci il click per selezionare la categoria
             itemView.setOnClickListener(v -> {
                 setSelectedPosition(position);  // Cambia la selezione
-                listener.onCategoriaClick(categoria);  // Informa la Activity della selezione
+                listener.onCategoriaClick(categoria);// Informa la Activity della selezione
+                Intent intent = new Intent(v.getContext(), CategoriaSelezionataActivity.class);
+                intent.putExtra("CATEGORIA_ID", categoria.getId());
+                v.getContext().startActivity(intent);
             });
         }
     }
