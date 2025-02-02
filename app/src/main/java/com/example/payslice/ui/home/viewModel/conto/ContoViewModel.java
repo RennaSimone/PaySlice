@@ -61,4 +61,8 @@ public class ContoViewModel extends ViewModel {
         }
         return totale; // Restituisci il totale
     }
+
+    public void aggiornaSaldoConto(int contoId, double importo, boolean isEntrata) {
+        contoRepository.aggiornaSaldoConto(contoId, importo, isEntrata);
+    }
 }

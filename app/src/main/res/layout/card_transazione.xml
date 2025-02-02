@@ -5,7 +5,7 @@
     android:layout_height="wrap_content"
     android:orientation="horizontal"
     android:background="@drawable/background_card_categoria"
-    android:padding="10dp"
+    android:padding="5dp"
     android:layout_marginBottom="10dp"
     >
 
@@ -16,6 +16,15 @@
         android:layout_weight="1"
         android:padding="10dp"
         android:text="Transazione"
+        android:textSize="16sp" />
+
+    <TextView
+        android:id="@+id/dataTransazione"
+        android:layout_width="0dp"
+        android:layout_height="40dp"
+        android:layout_weight="1"
+        android:padding="10dp"
+        android:text="@string/data"
         android:textSize="16sp" />
 
     <TextView

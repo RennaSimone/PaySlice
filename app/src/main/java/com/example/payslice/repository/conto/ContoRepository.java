@@ -4,7 +4,7 @@ import android.content.Context;
 import androidx.lifecycle.LiveData;
 
 import com.example.payslice.model.Conto;
-import com.example.payslice.source.conto.ContoDataSource;
+import com.example.payslice.source.ContoDataSource;
 
 import java.util.List;
 
@@ -39,5 +39,9 @@ public class ContoRepository {
     // Restituisce un conto per ID
     public LiveData<Conto> getContoById(int contoId) {
         return contoDataSource.getContoById(contoId);
+    }
+
+    public void aggiornaSaldoConto(int contoId, double importo, boolean isEntrata) {
+        contoDataSource.aggiornaSaldoConto(contoId, importo, isEntrata);
     }
 }

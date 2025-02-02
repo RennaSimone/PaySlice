@@ -100,43 +100,11 @@
                     android:text="@string/entrata" />
             </LinearLayout>
 
-        <LinearLayout
-            android:id="@+id/info_container"
-            android:layout_width="match_parent"
-            android:layout_height="wrap_content"
-            android:layout_below="@id/button_containerHome"
-            android:orientation="horizontal">
-
-            <TextView
-                android:id="@+id/text_nome"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="2"
-                android:gravity="center"
-                android:text="@string/nome"/>
-
-            <TextView
-                android:id="@+id/text_data"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="@string/data"/>
-
-            <TextView
-                android:id="@+id/text_importo"
-                android:layout_width="0dp"
-                android:layout_height="wrap_content"
-                android:layout_weight="1"
-                android:gravity="center"
-                android:text="@string/importo"/>
-        </LinearLayout>
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView_transazioni_home"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@id/info_container"
+            android:layout_below="@id/button_containerHome"
             android:layout_alignParentBottom="true"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"

@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -72,6 +73,12 @@ public class HomeFragment extends Fragment {
         ImageView profiloButton = view.findViewById(R.id.button_profilo);
         Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
 
+        Button aggiungiSpesaButton = view.findViewById(R.id.button_spesaHome);
+        Button aggiungiEntrataButton = view.findViewById(R.id.button_entrataHome);
+
+        aggiungiSpesaButton.setOnClickListener(v -> transazioneViewModel.loadTransazioni("spesa"));
+        aggiungiEntrataButton.setOnClickListener(v -> transazioneViewModel.loadTransazioni("entrata"));
+
         profiloButton.setOnClickListener(v -> {
                 Intent intent = new Intent(getContext(), ProfiloActivity.class);
                 startActivity(intent);
@@ -82,6 +89,4 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         });
     }
-
-
 }

@@ -66,4 +66,8 @@ public class TransazioneDataSource {
     public LiveData<List<Transazione>> getTransazioniByTipo(String tipo) {
         return transazioneDao.getTransazioniByTipo(tipo);
     }
+
+    public void deleteById (int transazioneId) {
+        executor.execute(() -> transazioneDao.deleteById(transazioneId));
+    }
 }

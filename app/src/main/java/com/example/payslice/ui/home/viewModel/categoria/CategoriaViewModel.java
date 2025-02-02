@@ -28,39 +28,13 @@ public class CategoriaViewModel extends ViewModel {
         categoriaRepository.getCategorieByTipo(tipo).observeForever(categorie::setValue);
     }
 
-    public int getBadgeFromIdCategoria(int idCategoria) {
-        String nomeCategoria = categoriaRepository.getCategoriaNomeById(idCategoria);
-        switch (nomeCategoria) {
-            case "Altro":
-                return R.drawable.badge_categoria_altro;
-            case "Abbigliamento":
-                return R.drawable.badge_categoria_abbigliamento;
-            case "Benzina":
-                return R.drawable.badge_categoria_benzina;
-            case "Casa":
-                return R.drawable.badge_categoria_casa;
-            case "Cibo":
-                return R.drawable.badge_categoria_pizza;
-            case "Istruzione":
-                return R.drawable.badge_categoria_istruzione;
-            case "Regali":
-                return R.drawable.badge_categoria_regali;
-            case "Ristorante":
-                return R.drawable.badge_categoria_ristorante;
-            case "Salute":
-                return R.drawable.badge_categoria_salute;
-            case "Sport":
-                return R.drawable.badge_categoria_sport;
-            case "Trasporti":
-                return R.drawable.badge_categoria_trasporti;
-            case "Vacanze":
-                return R.drawable.badge_categoria_vacanze;
-            case "Investimenti":
-                return R.drawable.badge_categoria_investimenti;
-            case "Stipendio":
-                return R.drawable.badge_categoria_stipendio;
-            default:
-                return R.drawable.badge_categoria_altro; // Default se non trovata
-        }
+    public LiveData<Categoria> getCategoriaById(int categoriaId) {
+        return categoriaRepository.getCategoriaById(categoriaId);  // Restituisce la categoria tramite ID
     }
+/*
+    // Metodo per aggiornare l'importo della categoria
+    public void aggiornaImportoCategoria(int categoriaId, double nuovoImporto) {
+        categoriaRepository.aggiornaImportoCategoria(categoriaId, nuovoImporto);
+    }
+    */
 }

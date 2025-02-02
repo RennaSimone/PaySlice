@@ -71,5 +71,13 @@ public class CategoriaDataSource {
     public String getCategoriaNomeById(int categoriaId) {
         return categoriaDao.getCategoriaNomeById(categoriaId);
     }
+/*
+    public void aggiornaImportoCategoria(int categoriaId, double nuovoImporto) {
+        executor.execute(() -> {
+            categoriaDao.updateImportoCategoria(categoriaId, nuovoImporto); // Esegui l'aggiornamento su un thread separato
+        });
+    }
+
+ */
 }
 

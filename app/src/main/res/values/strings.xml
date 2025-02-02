@@ -66,5 +66,6 @@
     <string name="nuova_transazione">NUOVA TRANSAZIONE</string>
     <string name="scegli_conto">Scegli conto</string>
     <string name="aggiungi_transazione">Aggiungi transazione</string>
+    <string name="sei_sicuro_di_voler_cancellare_la_transazione">Sei sicuro di voler cancellare la transazione?</string>
 
 </resources>

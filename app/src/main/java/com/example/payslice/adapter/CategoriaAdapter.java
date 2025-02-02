@@ -61,6 +61,17 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
         notifyItemChanged(selectedPosition);
     }
 
+    public void setCategoriaSelezionata(int categoriaId) {
+        if (categorie == null) return; // Evita NullPointerException
+
+        for (int i = 0; i < categorie.size(); i++) {
+            if (categorie.get(i).getId() == categoriaId) {
+                setSelectedPosition(i); // Usa il metodo esistente per selezionare l'elemento
+                break;
+            }
+        }
+    }
+
     class CategoriaViewHolder extends RecyclerView.ViewHolder {
         ImageView badgeCategoria;
         TextView nomeCategoria;
@@ -84,12 +95,13 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
             if (importoCategoria != null) {
                 importoCategoria.setText(String.format(Locale.getDefault(), "€ %.2f", categoria.getImporto()));
             }
-
-            /// Cambia il colore di sfondo se la categoria è selezionata
-            if (position == selectedPosition) {
-                itemView.setBackgroundResource(R.drawable.selected_categoria); // Aggiungi il bordo per l'elemento selezionato
-            } else {
-                itemView.setBackgroundResource(0); // Rimuovi il bordo quando non selezionato
+            else {
+                /// Cambia il colore di sfondo se la categoria è selezionata
+                if (position == selectedPosition) {
+                    itemView.setBackgroundResource(R.drawable.selected_categoria); // Aggiungi il bordo per l'elemento selezionato
+                } else {
+                    itemView.setBackgroundResource(0); // Rimuovi il bordo quando non selezionato
+                }
             }
 
             // Gestisci il click per selezionare la categoria

@@ -50,6 +50,9 @@ public interface TransazioneDao {
     // Aggiorna una transazione
     @Update
     void update(Transazione transazione);
+
+    @Query("DELETE FROM transazione WHERE id = :transazioneId")
+    void deleteById(int transazioneId);
 }
 
 

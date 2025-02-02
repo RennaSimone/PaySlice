@@ -19,21 +19,18 @@ public class Transazione {
     private int contoId;  // Salviamo solo l'ID del conto
     private Date data;
     private double importo;
- //   private int badgeResId;
 
     public Transazione() {}
 
     // Costruttore
-    public Transazione(String nome, int categoriaId, int contoId, Date data, double importo /*, int badgeResId */ ) {
+    public Transazione(String nome, int categoriaId, int contoId, Date data, double importo ) {
         this.nome = nome;
         this.categoriaId = categoriaId;
         this.contoId = contoId;
         this.data = data;
         this.importo = importo;
-//        this.badgeResId = badgeResId;
     }
 
-    // Getter e Setter
     public int getId() {
         return id;
     }
@@ -81,13 +78,5 @@ public class Transazione {
     public void setImporto(double importo) {
         this.importo = importo;
     }
-/*
-    public int getBadgeResId() {
-        return badgeResId;
-    }
 
-    public void setBadgeResId(int badgeResId) {
-        this.badgeResId = badgeResId;
-    }
-*/
 }

@@ -9,6 +9,7 @@ import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageView;
 import android.widget.Spinner;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -27,6 +28,8 @@ import com.example.payslice.repository.conto.CategoriaRepository;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.source.CategoriaDataSource;
+import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
+import com.example.payslice.ui.home.dialog.ConfermaCancellazioneTransazioneDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
@@ -36,10 +39,11 @@ import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFa
 
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
+import java.util.Date;
 import java.util.List;
 import java.util.Locale;
 
-public class GestisciTransazioneActivity extends AppCompatActivity {
+public class GestisciTransazioneActivity extends AppCompatActivity implements ConfermaCancellazioneTransazioneDialog.OnConfermaCancellazioneListener {
 
     private CategoriaViewModel categoriaViewModel;
     private Button indietroButton, salvaButton;
@@ -53,6 +57,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
 
     private int categoriaSelezionataId = -1;
     private int contoIdSelezionato = -1;//
+
+    private CategoriaAdapter adapter;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -95,7 +101,7 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
         RecyclerView recyclerView = findViewById(R.id.recyclerViewCategorie);
         recyclerView.setLayoutManager(new LinearLayoutManager(this, LinearLayoutManager.HORIZONTAL, false));
 
-        CategoriaAdapter adapter = new CategoriaAdapter(categoria -> {
+        adapter = new CategoriaAdapter(categoria -> {
             categoriaSelezionataId = categoria.getId(); // Memorizza l'ID della categoria selezionata
         }, true);
         recyclerView.setAdapter(adapter);
@@ -138,6 +144,12 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
         // Gestisci la selezione della data
         dataTextView.setOnClickListener(v -> mostraDatePicker());
 
+        // Bottone cancella conto
+        ImageView cancellaContoButton = findViewById(R.id.button_cestino);
+        cancellaContoButton.setOnClickListener(v -> {
+            showConfermaCancellazioneTransazioneDialog(transazioneId);
+        });
+
         // Bottone indietro
         indietroButton = findViewById(R.id.button_indietro);
         indietroButton.setOnClickListener(v -> {
@@ -151,11 +163,13 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
     private void salvaTransazione(int transazioneId) {
         String nome = nomeEditText.getText().toString().trim();
         String importoStr = importoEditText.getText().toString().trim();
+        Date dataSelezionata = transazioneViewModel.getDataTransazione().getValue();
 
-        if (nome.isEmpty() || importoStr.isEmpty() || categoriaSelezionataId == -1 || contoIdSelezionato == -1 ) {
+        if (nome.isEmpty() || importoStr.isEmpty() || categoriaSelezionataId == -1 || contoIdSelezionato == -1) {
             Toast.makeText(this, "Per favore, compila tutti i campi.", Toast.LENGTH_SHORT).show();
             return;
         }
+
 
         // Crea una nuova transazione
         Transazione transazione = new Transazione();
@@ -163,20 +177,30 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
         transazione.setImporto(Double.parseDouble(importoStr));
         transazione.setCategoriaId(categoriaSelezionataId);
         transazione.setContoId(contoIdSelezionato);
-        transazione.setData(transazioneViewModel.getDataTransazione().getValue());
-//        transazione.setBadgeResId(categoriaViewModel.getBadgeFromIdCategoria(categoriaSelezionataId));
+        transazione.setData(dataSelezionata);
 
         // Associa la categoria selezionata
         transazioneViewModel.salvaCategoriaPerTransazione(transazione);
 
-        if (transazioneId == 0) {
-            transazioneViewModel.insert(transazione);
-        } else {
-            transazione.setId(transazioneId);
-            transazioneViewModel.update(transazione);
-        }
+        categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
+            if (categoria != null) {
+                boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
 
-        finish();
+                if (transazioneId == 0) {
+                    transazioneViewModel.insert(transazione);
+                    contoViewModel.aggiornaSaldoConto(contoIdSelezionato, transazione.getImporto(), isEntrata);
+                    /*
+                    categoriaViewModel.aggiornaImportoCategoria(categoria.getId(), transazione.getImporto());
+
+                     */
+                } else {
+                    transazione.setId(transazioneId);
+                    transazioneViewModel.update(transazione);
+                }
+
+                finish();
+            }
+        });
     }
 
     // Metodo per caricare i dati di una transazione esistente (modifica)
@@ -186,11 +210,25 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
                 nuovoTextView.setText(transazione.getNome());
                 nomeEditText.setText(transazione.getNome());
                 importoEditText.setText(String.valueOf(transazione.getImporto()));
+
                 if (transazione.getData() != null) {
                     SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
                     dataTextView.setText(sdf.format(transazione.getData()));
                     transazioneViewModel.setDataTransazione(transazione.getData());  // Imposta la data nel ViewModel
                 }
+
+                categoriaSelezionataId = transazione.getCategoriaId();
+
+                categoriaViewModel.getCategorie().observe(this, categorie -> {
+                    if (categorie != null) {
+                        for (Categoria categoria : categorie) {
+                            if (categoria.getId() == categoriaSelezionataId) {
+                                adapter.setCategoriaSelezionata(categoria.getId());
+                                break;
+                            }
+                        }
+                    }
+                });
             }
         });
     }
@@ -199,13 +237,33 @@ public class GestisciTransazioneActivity extends AppCompatActivity {
         Calendar calendar = Calendar.getInstance();
         DatePickerDialog datePickerDialog = new DatePickerDialog(this,
                 (view, year, month, dayOfMonth) -> {
-                    Calendar selectedCalendar = Calendar.getInstance();
-                    selectedCalendar.set(year, month, dayOfMonth);
-                    transazioneViewModel.setDataTransazione(selectedCalendar.getTime());  // Salva la data nel ViewModel
+                    calendar.set(year, month, dayOfMonth); // Imposta la data selezionata
+
+                    // Aggiorna il ViewModel con la data selezionata
+                    transazioneViewModel.setDataTransazione(calendar.getTime());
+
+                    // Aggiorna la TextView
+                    SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+                    String dataFormattata = sdf.format(calendar.getTime());
+                    dataTextView.setText(dataFormattata);
                 },
                 calendar.get(Calendar.YEAR),
                 calendar.get(Calendar.MONTH),
                 calendar.get(Calendar.DAY_OF_MONTH));
+
         datePickerDialog.show();
+    }
+
+    private void showConfermaCancellazioneTransazioneDialog(int transazioneId) {
+        // Crea e mostra il DialogFragment passando l'ID della transazione
+        ConfermaCancellazioneTransazioneDialog dialog = ConfermaCancellazioneTransazioneDialog.newInstance(transazioneId);
+        dialog.show(getSupportFragmentManager(), "delete_confirmation");
+    }
+
+    // Metodo per ricevere la conferma dal dialogo
+    @Override
+    public void onConfermaCancellazione(int transazioneId) {
+        transazioneViewModel.deleteTransazioneById(transazioneId); // Chiamata al ViewModel
+        finish(); // Torna al fragment principale
     }
 }

@@ -17,6 +17,8 @@ public interface CategoriaDao {
     @Insert
     void insertAll(List<Categoria> categorie);
 
+
+
     @Query("SELECT * FROM categoria")
     LiveData<List<Categoria>> getAllCategorie();
 
@@ -28,4 +30,9 @@ public interface CategoriaDao {
 
     @Query("SELECT nome FROM categoria WHERE id = :categoriaId LIMIT 1")
     String getCategoriaNomeById(int categoriaId);
+/*
+    @Query("UPDATE categoria SET importo = :importo WHERE id = :id")
+    void updateImportoCategoria(int id, double importo);
+
+ */
 }

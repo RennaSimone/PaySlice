@@ -16,11 +16,16 @@ import com.example.payslice.model.Conto;
 import com.example.payslice.model.Transazione;
 import com.example.payslice.util.DateTypeConverter;
 
+import java.util.concurrent.ExecutorService;
+import java.util.concurrent.Executors;
+
 @Database(entities = {Categoria.class, Conto.class, Transazione.class}, version = 5, exportSchema = false)
 @TypeConverters(DateTypeConverter.class)
 public abstract class PaySliceDatabase extends RoomDatabase {
 
     private static volatile PaySliceDatabase INSTANCE;
+    private static final int NUMBER_OF_THREADS = 4;
+    public static final ExecutorService databaseWriteExecutor = Executors.newFixedThreadPool(NUMBER_OF_THREADS);
 
     // Metodi per accedere ai DAO
     public abstract CategoriaDao categoriaDao();

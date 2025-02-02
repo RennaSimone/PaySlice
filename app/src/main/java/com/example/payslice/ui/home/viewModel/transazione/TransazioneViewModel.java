@@ -72,4 +72,6 @@ public class TransazioneViewModel extends ViewModel {
     public LiveData<Date> getDataTransazione() {
         return dataSelezionata;
     }
+
+    public void deleteTransazioneById(int transazioneId) { transazioneRepository.deleteById(transazioneId);}
 }

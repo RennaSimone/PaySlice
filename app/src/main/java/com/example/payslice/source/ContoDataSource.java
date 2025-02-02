@@ -1,4 +1,4 @@
-package com.example.payslice.source.conto;
+package com.example.payslice.source;
 
 import android.content.Context;
 import androidx.lifecycle.LiveData;
@@ -45,6 +45,16 @@ public class ContoDataSource {
     // Restituisce un conto specifico tramite ID
     public LiveData<Conto> getContoById(int contoId) {
         return contoDao.getContoById(contoId);
+    }
+
+    public void aggiornaSaldoConto(int contoId, double importo, boolean isEntrata) {
+        PaySliceDatabase.databaseWriteExecutor.execute(() -> {
+            if (isEntrata) {
+                contoDao.aggiungiImportoAlConto(contoId, importo);
+            } else {
+                contoDao.sottraiImportoDalConto(contoId, importo);
+            }
+        });
     }
 }
 

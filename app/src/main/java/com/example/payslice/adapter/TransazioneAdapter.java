@@ -13,6 +13,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.model.Transazione;
 
+import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
@@ -49,7 +50,21 @@ public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.
         Transazione transazione = transazioni.get(position);
         holder.nomeTransazione.setText(transazione.getNome());
         holder.importoTransazione.setText(String.format(Locale.getDefault(), "€ %.2f", transazione.getImporto()));
-//        holder.badgeCategoria.setImageResource(transazione.getBadgeResId());
+
+        // Gestione click sul singolo conto
+        holder.itemView.setOnClickListener(v -> {
+            if (listener != null) {
+                listener.onTransazioneClick(transazione);
+            }
+        });
+
+        // Formatta e mostra la data della transazione
+        if (transazione.getData() != null) {
+            SimpleDateFormat sdf = new SimpleDateFormat("dd/MM/yyyy", Locale.getDefault());
+            holder.dataTransazione.setText(sdf.format(transazione.getData()));
+        } else {
+            holder.dataTransazione.setText("Nessuna data");
+        }
     }
 
     @Override
@@ -58,15 +73,14 @@ public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.
     }
 
     static class TransazioneViewHolder extends RecyclerView.ViewHolder {
-        TextView nomeTransazione;
-        TextView importoTransazione;
-//        ImageView badgeCategoria;
+        TextView nomeTransazione,importoTransazione, dataTransazione;
+
 
         public TransazioneViewHolder(@NonNull View itemView) {
             super(itemView);
             nomeTransazione = itemView.findViewById(R.id.nomeTransazione);
             importoTransazione = itemView.findViewById(R.id.importoTransazione);
-//            badgeCategoria = itemView.findViewById(R.id.badgeCategoria);
+            dataTransazione = itemView.findViewById(R.id.dataTransazione);
         }
     }
 }

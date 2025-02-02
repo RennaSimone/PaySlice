@@ -27,4 +27,10 @@ public interface ContoDao {
 
     @Query("SELECT * FROM conto")
     LiveData<List<Conto>> getAllConti();
+
+    @Query("UPDATE conto SET importo = importo + :importo WHERE id = :contoId")
+    void aggiungiImportoAlConto(int contoId, double importo);
+
+    @Query("UPDATE conto SET importo = importo - :importo WHERE id = :contoId")
+    void sottraiImportoDalConto(int contoId, double importo);
 }
