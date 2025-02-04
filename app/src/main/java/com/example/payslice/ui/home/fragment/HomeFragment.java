@@ -64,16 +64,13 @@ public class HomeFragment extends Fragment {
         TransazioneAdapter adapter = new TransazioneAdapter();
         recyclerView.setAdapter(adapter);
 
-        // Carica le transazioni di tipo "spesa" di default
-        transazioneViewModel.loadTransazioni("spesa");
+        transazioneViewModel.getTransazioniOrderedByData().observe(getViewLifecycleOwner(), adapter::setTransazioni);
 
         adapter.setOnTransazioneClickListener(transazione -> {
             Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
             intent.putExtra("TRANSAZIONE_ID", transazione.getId()); // Passa l'ID della transazione
             startActivity(intent);
         });
-
-        transazioneViewModel.getTransazioniConBadge().observe(getViewLifecycleOwner(), adapter::setTransazioni);
 
         return view;
     }

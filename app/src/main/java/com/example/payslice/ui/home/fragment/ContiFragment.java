@@ -18,6 +18,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
 import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.ui.home.activity.ContoSelezionatoActivity;
 import com.example.payslice.ui.home.activity.GestisciContoActivity;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
@@ -58,7 +59,7 @@ public class ContiFragment extends Fragment {
         totaleTextView = root.findViewById(R.id.importo_in_conti);
 
         adapter.setOnContoClickListener(conto -> {
-            Intent intent = new Intent(getContext(), GestisciContoActivity.class);
+            Intent intent = new Intent(getContext(), ContoSelezionatoActivity.class);
             intent.putExtra("CONTO_ID", conto.getId()); // Passa l'ID del conto
             startActivity(intent);
         });

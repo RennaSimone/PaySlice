@@ -5,6 +5,7 @@ import androidx.lifecycle.MutableLiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.payslice.model.Categoria;
+import com.example.payslice.model.Conto;
 import com.example.payslice.model.Transazione;
 import com.example.payslice.repository.conto.TransazioneRepository;
 
@@ -26,10 +27,6 @@ public class TransazioneViewModel extends ViewModel {
         return transazioni;
     }
 
-    public LiveData<List<Transazione>> getTransazioniConBadge() {
-        return transazioneRepository.getTransazioniConBadge();
-    }
-
     public void loadTransazioni(String tipo) {
         transazioneRepository.getTransazioniByTipo(tipo).observeForever(transazioni::setValue);
     }
@@ -42,11 +39,6 @@ public class TransazioneViewModel extends ViewModel {
     // Metodo per recuperare tutte le transazioni associate a una specifica categoria
     public LiveData<List<Transazione>> getTransazioniByCategoriaId(int categoriaId) {
         return transazioneRepository.getTransazioniByCategoriaId(categoriaId);
-    }
-
-    // Imposta la categoria selezionata
-    public void setCategoriaSelezionata(Categoria categoria) {
-        categoriaSelezionata.setValue(categoria);
     }
 
     // Restituisce la categoria selezionata
@@ -83,5 +75,13 @@ public class TransazioneViewModel extends ViewModel {
 
     public void eliminaTransazioniByContoId(int contoId) {
         transazioneRepository.eliminaTransazioniByContoId(contoId);
+    }
+
+    public LiveData<List<Transazione>> getTransazioniByContoId(int contoId) {
+        return transazioneRepository.getTransazioniByContoId(contoId);
+    }
+
+    public  LiveData<List<Transazione>> getTransazioniOrderedByData() {
+        return transazioneRepository.getTransazioniOrderedByData();
     }
 }

@@ -33,10 +33,6 @@ public class TransazioneRepository {
         transazioneDataSource.insert(transazione);
     }
 
-    public LiveData<List<Transazione>> getTransazioniConBadge() {
-        return transazioneDataSource.getTransazioniConBadge();
-    }
-
     public LiveData<List<Transazione>> getTransazioniByTipo(String tipo) {
         return transazioneDataSource.getTransazioniByTipo(tipo);
     }
@@ -52,5 +48,13 @@ public class TransazioneRepository {
 
     public void eliminaTransazioniByContoId(int contoId) {
         transazioneDataSource.eliminaTransazioniByContoId(contoId);
+    }
+
+    public LiveData<List<Transazione>> getTransazioniByContoId(int contoId) {
+        return transazioneDataSource.getTransazioniByContoId(contoId);
+    }
+
+    public  LiveData<List<Transazione>> getTransazioniOrderedByData() {
+        return transazioneDataSource.getTransazioniOrderedByData();
     }
 }

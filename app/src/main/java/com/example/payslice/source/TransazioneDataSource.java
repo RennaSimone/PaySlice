@@ -44,10 +44,6 @@ public class TransazioneDataSource {
         return transazioneDao.getTransazioneById(id);
     }
 
-    public LiveData<List<Transazione>> getTransazioniConBadge() {
-        return transazioneDao.getTransazioniConBadge();
-    }
-
     // Inserisce una transazione
     public void insert(Transazione transazione) {
         executor.execute(() -> transazioneDao.insert(transazione));
@@ -73,5 +69,9 @@ public class TransazioneDataSource {
 
     public void eliminaTransazioniByContoId(int contoId) {
         executor.execute(() -> transazioneDao.eliminaTransazioniByContoId(contoId));
+    }
+
+    public  LiveData<List<Transazione>> getTransazioniOrderedByData() {
+        return transazioneDao.getTransazioniOrderedByData();
     }
 }

@@ -38,10 +38,6 @@ public interface TransazioneDao {
     @Query("SELECT * FROM transazione WHERE id = :id")
     LiveData<Transazione> getTransazioneById(int id);
 
-    @Query("SELECT t.*, c.badgeResId FROM transazione t " +
-            "JOIN categoria c ON t.categoriaId = c.id")
-    LiveData<List<Transazione>> getTransazioniConBadge();
-
     @Query("SELECT t.* FROM transazione t " +
             "JOIN categoria c ON t.categoriaId = c.id " +
             "WHERE c.tipo = :tipo")
@@ -56,6 +52,10 @@ public interface TransazioneDao {
 
     @Query("DELETE FROM transazione WHERE contoId = :contoId")
     void eliminaTransazioniByContoId(int contoId);
+
+    @Query("SELECT * FROM transazione ORDER BY data DESC")
+    LiveData<List<Transazione>> getTransazioniOrderedByData();
+
 }
 
 
