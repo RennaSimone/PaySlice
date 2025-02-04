@@ -1,5 +1,6 @@
 package com.example.payslice.ui.home.fragment;
 
+import android.content.Intent;
 import android.os.Bundle;
 import android.util.Log;
 import android.view.LayoutInflater;
@@ -18,6 +19,7 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.adapter.CategoriaAdapter;
 import com.example.payslice.repository.conto.CategoriaRepository;
+import com.example.payslice.ui.home.activity.CategoriaSelezionataActivity;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 
@@ -39,9 +41,9 @@ public class CategorieFragment extends Fragment {
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
 
         CategoriaAdapter adapter = new CategoriaAdapter(categoria -> {
-            // Comportamento al click di una categoria
-            String messaggio = "Hai cliccato: " + categoria.getNome();
-            Toast.makeText(getContext(), messaggio, Toast.LENGTH_SHORT).show();
+            Intent intent = new Intent(getContext(), CategoriaSelezionataActivity.class);
+            intent.putExtra("CATEGORIA_ID", categoria.getId());
+            getContext().startActivity(intent);
         }, false);
         recyclerView.setAdapter(adapter);
 

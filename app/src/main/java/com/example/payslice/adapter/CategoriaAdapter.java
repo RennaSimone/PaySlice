@@ -98,9 +98,7 @@ public class CategoriaAdapter extends RecyclerView.Adapter<CategoriaAdapter.Cate
             itemView.setOnClickListener(v -> {
                 setSelectedPosition(position);  // Cambia la selezione
                 listener.onCategoriaClick(categoria);// Informa la Activity della selezione
-                Intent intent = new Intent(v.getContext(), CategoriaSelezionataActivity.class);
-                intent.putExtra("CATEGORIA_ID", categoria.getId());
-                v.getContext().startActivity(intent);
+
             });
         }
     }
