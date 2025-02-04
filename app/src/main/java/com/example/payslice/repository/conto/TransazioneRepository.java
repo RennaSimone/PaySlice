@@ -49,4 +49,8 @@ public class TransazioneRepository {
     public void deleteById(int transazioneId) {
         transazioneDataSource.deleteById(transazioneId);
     }
+
+    public void eliminaTransazioniByContoId(int contoId) {
+        transazioneDataSource.eliminaTransazioniByContoId(contoId);
+    }
 }

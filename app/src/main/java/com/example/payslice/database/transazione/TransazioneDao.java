@@ -53,6 +53,9 @@ public interface TransazioneDao {
 
     @Query("DELETE FROM transazione WHERE id = :transazioneId")
     void deleteById(int transazioneId);
+
+    @Query("DELETE FROM transazione WHERE contoId = :contoId")
+    void eliminaTransazioniByContoId(int contoId);
 }
 
 

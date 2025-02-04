@@ -16,9 +16,12 @@ import androidx.lifecycle.ViewModelProvider;
 import com.example.payslice.R;
 import com.example.payslice.model.Conto;
 import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
+import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
+import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
 
 public class GestisciContoActivity extends AppCompatActivity implements ConfermaCancellazioneContoDialog.OnConfermaCancellazioneListener{
 
@@ -29,6 +32,7 @@ public class GestisciContoActivity extends AppCompatActivity implements Conferma
     private int contoId;
 
     private ContoViewModel contoViewModel;
+    private TransazioneViewModel transazioneViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -39,6 +43,10 @@ public class GestisciContoActivity extends AppCompatActivity implements Conferma
         ContoRepository contoRepository = new ContoRepository(this);
         ContoViewModelFactory factory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, factory).get(ContoViewModel.class);
+
+        TransazioneRepository transazioneRepository = new TransazioneRepository(getApplicationContext());
+        TransazioneViewModelFactory transazioneFactory = new TransazioneViewModelFactory(transazioneRepository);
+        transazioneViewModel = new ViewModelProvider(this, transazioneFactory).get(TransazioneViewModel.class);
 
         // Controlla se è in modalità modifica o creazione
         Intent intent = getIntent();
@@ -126,6 +134,7 @@ public class GestisciContoActivity extends AppCompatActivity implements Conferma
     // Metodo per ricevere la conferma dal dialogo
     @Override
     public void onConfermaCancellazione(int contoId) {
+        transazioneViewModel.eliminaTransazioniByContoId(contoId);
         contoViewModel.deleteContoById(contoId); // Chiamata al ViewModel
         finish(); // Torna al fragment principale
     }

@@ -80,4 +80,8 @@ public class TransazioneViewModel extends ViewModel {
     }
 
     public void deleteTransazioneById(int transazioneId) { transazioneRepository.deleteById(transazioneId);}
+
+    public void eliminaTransazioniByContoId(int contoId) {
+        transazioneRepository.eliminaTransazioniByContoId(contoId);
+    }
 }

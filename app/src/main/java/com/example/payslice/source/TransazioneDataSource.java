@@ -70,4 +70,8 @@ public class TransazioneDataSource {
     public void deleteById (int transazioneId) {
         executor.execute(() -> transazioneDao.deleteById(transazioneId));
     }
+
+    public void eliminaTransazioniByContoId(int contoId) {
+        executor.execute(() -> transazioneDao.eliminaTransazioniByContoId(contoId));
+    }
 }
