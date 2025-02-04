@@ -28,4 +28,5 @@ public interface CategoriaDao {
 
     @Query("SELECT nome FROM categoria WHERE id = :categoriaId LIMIT 1")
     String getCategoriaNomeById(int categoriaId);
+
 }

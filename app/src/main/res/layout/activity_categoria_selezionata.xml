@@ -39,23 +39,27 @@
             android:gravity="center"
             android:padding="8dp"
             android:textSize="16sp"/>
-
     </LinearLayout>
 
-    <LinearLayout
-        android:id="@+id/activityListContainer"
+    <!-- RecyclerView posizionato sopra il bottone -->
+    <androidx.recyclerview.widget.RecyclerView
+        android:id="@+id/recyclerViewTransazioni"
         android:layout_width="match_parent"
-        android:layout_height="match_parent"
+        android:layout_height="0dp"
         android:layout_below="@id/headerContainer"
+        android:layout_above="@id/buttonIndietro"
         android:layout_margin="16dp"
-        android:orientation="vertical"
-        android:padding="8dp">
+        android:padding="8dp"/>
 
-        <androidx.recyclerview.widget.RecyclerView
-            android:id="@+id/recyclerViewTransazioni"
-            android:layout_width="match_parent"
-            android:layout_height="match_parent"
-            android:padding="16dp"/>
-
-    </LinearLayout>
+    <!-- Bottone posizionato in basso e centrato -->
+    <Button
+        android:id="@+id/buttonIndietro"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:text="Indietro"
+        android:textSize="16sp"
+        android:layout_centerHorizontal="true"
+        android:layout_alignParentBottom="true"
+        android:layout_marginBottom="20dp"
+        android:onClick="tornaIndietro"/>
 </RelativeLayout>

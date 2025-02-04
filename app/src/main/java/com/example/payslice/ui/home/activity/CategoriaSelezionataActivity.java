@@ -1,6 +1,8 @@
 package com.example.payslice.ui.home.activity;
 
 import android.os.Bundle;
+import android.view.View;
+
 import androidx.appcompat.app.AppCompatActivity;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
@@ -42,6 +44,11 @@ public class CategoriaSelezionataActivity extends AppCompatActivity {
             caricaTransazioni(categoriaId);
         }
     }
+
+    public void tornaIndietro(View view) {
+        finish(); // Chiude l'Activity e torna alla schermata precedente
+    }
+
 
     private void caricaTransazioni(int categoriaId) {
         transazioneViewModel.getTransazioniByCategoriaId(categoriaId).observe(this, transazioni -> {
