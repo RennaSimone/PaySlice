@@ -7,6 +7,7 @@ import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
 import android.widget.ImageView;
+import android.widget.TextView;
 import android.widget.Toast;
 
 import androidx.annotation.NonNull;
@@ -19,15 +20,21 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 
 import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
 import com.example.payslice.ui.home.activity.ProfiloActivity;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
+import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+
+import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 
     private TransazioneViewModel transazioneViewModel;
+    private ContoViewModel contoViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -38,9 +45,23 @@ public class HomeFragment extends Fragment {
         TransazioneViewModelFactory factory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, factory).get(TransazioneViewModel.class);
 
+        ///////////////////////////////////
+        ContoRepository contoRepository = new ContoRepository(requireContext());
+        ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
+        contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
+
         // Imposta RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerView_transazioni_home);
         recyclerView.setLayoutManager(new LinearLayoutManager(getContext()));
+
+        TextView totaleTextView = view.findViewById(R.id.totaleValore_in_home);
+
+        contoViewModel.getConti().observe(getViewLifecycleOwner(), conti -> {
+            double totale = contoViewModel.getTotaleConsiderato();
+            String totaleFormatted = String.format(Locale.getDefault(), "%.2f", totale);
+            totaleTextView.setText(totaleFormatted);
+        });
+        ////////////////////////////////////
 
         TransazioneAdapter adapter = new TransazioneAdapter();
         recyclerView.setAdapter(adapter);
