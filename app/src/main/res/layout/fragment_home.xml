@@ -70,47 +70,15 @@
             android:layout_marginRight="10dp"
             android:background="@drawable/round_background">
 
-            <LinearLayout
-                android:id="@+id/button_containerHome"
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                android:orientation="horizontal"
-                android:layout_alignParentTop="true">
-
-                <Button
-                    android:id="@+id/button_spesaHome"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_weight="1"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/spesa" />
-
-                <Button
-                    android:id="@+id/button_entrataHome"
-                    android:layout_width="0dp"
-                    android:layout_height="50dp"
-                    android:layout_weight="1"
-                    android:layout_marginTop="10dp"
-                    android:layout_marginStart="10dp"
-                    android:layout_marginEnd="10dp"
-                    android:layout_marginBottom="10dp"
-                    android:text="@string/entrata" />
-            </LinearLayout>
-
         <androidx.recyclerview.widget.RecyclerView
             android:id="@+id/recyclerView_transazioni_home"
             android:layout_width="match_parent"
             android:layout_height="match_parent"
-            android:layout_below="@id/button_containerHome"
             android:layout_alignParentBottom="true"
             android:layout_marginTop="10dp"
             android:layout_marginBottom="10dp"
             android:layout_marginLeft="10dp"
             android:layout_marginRight="10dp"/>
-
         </RelativeLayout>
 
         <Button

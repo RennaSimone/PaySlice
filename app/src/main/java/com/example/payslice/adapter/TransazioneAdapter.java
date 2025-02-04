@@ -1,10 +1,8 @@
 package com.example.payslice.adapter;
 
-import android.graphics.Color;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
-import android.widget.ImageView;
 import android.widget.TextView;
 
 import androidx.annotation.NonNull;
@@ -17,17 +15,22 @@ import java.text.SimpleDateFormat;
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
-import java.util.Map;
 
 public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.TransazioneViewHolder> {
 
     private List<Transazione> transazioni = new ArrayList<>();
     private OnTransazioneClickListener listener;
+    //private final boolean isEntrata;
 
     public interface OnTransazioneClickListener {
         void onTransazioneClick(Transazione transazione);
     }
-
+    /*
+    public TransazioneAdapter(OnTransazioneClickListener listener, boolean isEntrata) {
+        this.listener = listener;
+        this.isEntrata= isEntrata;
+    }
+*/
     public void setOnTransazioneClickListener(OnTransazioneClickListener listener) {
         this.listener = listener;
     }
@@ -41,7 +44,7 @@ public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.
     @Override
     public TransazioneViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
         // Usa il layout card_transazione per ogni transazione
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_transazione, parent, false);
+        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_transazione_spesa, parent, false);
         return new TransazioneViewHolder(view);
     }
 

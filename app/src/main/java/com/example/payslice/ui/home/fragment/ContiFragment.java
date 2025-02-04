@@ -68,7 +68,7 @@ public class ContiFragment extends Fragment {
 
     private void aggiornaTotale() {
         double totale = contoViewModel.getTotaleConsiderato();
-        String totaleFormatted = String.format(Locale.getDefault(), "%.2f", totale);
+        String totaleFormatted = String.format(Locale.getDefault(), "€ %.2f", totale);
         totaleTextView.setText(totaleFormatted); // Mostra solo l'importo
     }
 

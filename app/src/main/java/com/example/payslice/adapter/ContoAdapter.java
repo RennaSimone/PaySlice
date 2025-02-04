@@ -12,6 +12,7 @@ import com.example.payslice.model.Conto;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Locale;
 
 public class ContoAdapter extends RecyclerView.Adapter<ContoAdapter.ContoViewHolder> {
 
@@ -42,7 +43,7 @@ public class ContoAdapter extends RecyclerView.Adapter<ContoAdapter.ContoViewHol
     public void onBindViewHolder(@NonNull ContoViewHolder holder, int position) {
         Conto conto = conti.get(position);
         holder.nomeConto.setText(conto.getNome());
-        holder.importoConto.setText(String.valueOf(conto.getImporto()));
+        holder.importoConto.setText(String.format(Locale.getDefault(), "€ %.2f", conto.getImporto()));
 
         // Gestione click sul singolo conto
         holder.itemView.setOnClickListener(v -> {
