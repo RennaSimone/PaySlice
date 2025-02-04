@@ -163,6 +163,7 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
     private void salvaTransazione(int transazioneId) {
         String nome = nomeEditText.getText().toString().trim();
         String importoStr = importoEditText.getText().toString().trim();
+        double nuovoImporto = Double.parseDouble(importoStr);
         Date dataSelezionata = transazioneViewModel.getDataTransazione().getValue();
 
         if (nome.isEmpty() || importoStr.isEmpty() || categoriaSelezionataId == -1 || contoIdSelezionato == -1) {
@@ -170,37 +171,65 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
             return;
         }
 
+        if (transazioneId != 0) {
+            // Recupera i dati della transazione esistente
+            transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazioneEsistente -> {
+                if (transazioneEsistente != null) {
+                    double vecchioImporto = transazioneEsistente.getImporto();
+                    int vecchioContoId = transazioneEsistente.getContoId();
 
-        // Crea una nuova transazione
-        Transazione transazione = new Transazione();
-        transazione.setNome(nome);
-        transazione.setImporto(Double.parseDouble(importoStr));
-        transazione.setCategoriaId(categoriaSelezionataId);
-        transazione.setContoId(contoIdSelezionato);
-        transazione.setData(dataSelezionata);
-
-        // Associa la categoria selezionata
-        transazioneViewModel.salvaCategoriaPerTransazione(transazione);
-
-        categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
-            if (categoria != null) {
-                boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
-
-                if (transazioneId == 0) {
-                    transazioneViewModel.insert(transazione);
-                    contoViewModel.aggiornaSaldoConto(contoIdSelezionato, transazione.getImporto(), isEntrata);
-                    /*
-                    categoriaViewModel.aggiornaImportoCategoria(categoria.getId(), transazione.getImporto());
-
-                     */
-                } else {
+                    // Creazione della nuova transazione aggiornata
+                    Transazione transazione = new Transazione();
                     transazione.setId(transazioneId);
-                    transazioneViewModel.update(transazione);
-                }
+                    transazione.setNome(nome);
+                    transazione.setImporto(nuovoImporto);
+                    transazione.setCategoriaId(categoriaSelezionataId);
+                    transazione.setContoId(contoIdSelezionato);
+                    transazione.setData(dataSelezionata);
 
-                finish();
-            }
-        });
+                    categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
+                        if (categoria != null) {
+                            boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
+
+                            transazioneViewModel.update(transazione);
+
+                            // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
+                            if (vecchioContoId != contoIdSelezionato) {
+                                contoViewModel.aggiornaSaldoConto(vecchioContoId, -vecchioImporto, isEntrata); // Ripristina saldo vecchio conto
+                                contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata); // Aggiorna saldo nuovo conto
+                            } else {
+                                // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
+                                double differenzaImporto = nuovoImporto - vecchioImporto;
+                                contoViewModel.aggiornaSaldoConto(contoIdSelezionato, differenzaImporto, isEntrata);
+                            }
+
+                            finish();
+                        }
+                    });
+                }
+            });
+        } else {
+            // Caso di nuova transazione
+            Transazione transazione = new Transazione();
+            transazione.setNome(nome);
+            transazione.setImporto(nuovoImporto);
+            transazione.setCategoriaId(categoriaSelezionataId);
+            transazione.setContoId(contoIdSelezionato);
+            transazione.setData(dataSelezionata);
+
+            transazioneViewModel.salvaCategoriaPerTransazione(transazione);
+
+            categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
+                if (categoria != null) {
+                    boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
+
+                    transazioneViewModel.insert(transazione);
+                    contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata);
+
+                    finish();
+                }
+            });
+        }
     }
 
     // Metodo per caricare i dati di una transazione esistente (modifica)
@@ -218,12 +247,23 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                 }
 
                 categoriaSelezionataId = transazione.getCategoriaId();
+                contoIdSelezionato =  transazione.getContoId();
 
                 categoriaViewModel.getCategorie().observe(this, categorie -> {
                     if (categorie != null) {
                         for (Categoria categoria : categorie) {
                             if (categoria.getId() == categoriaSelezionataId) {
                                 adapter.setCategoriaSelezionata(categoria.getId());
+                                break;
+                            }
+                        }
+                    }
+                });
+                contoViewModel.getConti().observe(this, conti -> {
+                    if (conti != null) {
+                        for (int i = 0; i < conti.size(); i++) {
+                            if (conti.get(i).getId() == contoIdSelezionato) {
+                                contoSpinner.setSelection(i);
                                 break;
                             }
                         }
@@ -263,7 +303,26 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
     // Metodo per ricevere la conferma dal dialogo
     @Override
     public void onConfermaCancellazione(int transazioneId) {
-        transazioneViewModel.deleteTransazioneById(transazioneId); // Chiamata al ViewModel
+        transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazione -> {
+            if (transazione != null) {
+                double importo = transazione.getImporto();
+                int contoId = transazione.getContoId();
+
+                categoriaViewModel.getCategoriaById(transazione.getCategoriaId()).observe(this, categoria -> {
+                    if (categoria != null) {
+                        boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
+
+                        // Ripristina il saldo del conto
+                        contoViewModel.aggiornaSaldoConto(contoId, -importo, isEntrata);
+
+                        // Elimina la transazione dopo aver aggiornato il saldo
+                        transazioneViewModel.deleteTransazioneById(transazioneId);
+
+                        finish(); // Torna alla schermata principale
+                    }
+                });
+            }
+        });
         finish(); // Torna al fragment principale
     }
 }
