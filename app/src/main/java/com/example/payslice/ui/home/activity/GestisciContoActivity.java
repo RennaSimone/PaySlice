@@ -23,9 +23,9 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
 
-public class GestisciContoActivity extends AppCompatActivity implements ConfermaCancellazioneContoDialog.OnConfermaCancellazioneListener{
+public class GestisciContoActivity extends AppCompatActivity {
 
-    private TextView nuovoTextView;
+    private TextView nuovoTextView, nonModificabileTextView;
     private EditText nomeEditText, importoEditText;
     private Switch inTotaleSwitch;
     private Button salvaButton, indietroButton;
@@ -48,24 +48,27 @@ public class GestisciContoActivity extends AppCompatActivity implements Conferma
         TransazioneViewModelFactory transazioneFactory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, transazioneFactory).get(TransazioneViewModel.class);
 
+        nonModificabileTextView = findViewById(R.id.non_modificabile);
+
         // Controlla se è in modalità modifica o creazione
         Intent intent = getIntent();
         if (intent.hasExtra("CONTO_ID")) {
             contoId = intent.getIntExtra("CONTO_ID", 0);
-            if (contoId != 0)
+            if (contoId != 0) {
                 caricaDatiConto(contoId);
-        }
+                nonModificabileTextView.setVisibility(TextView.VISIBLE);
+            }
+        } else nonModificabileTextView.setVisibility(TextView.GONE);
 
         nuovoTextView = findViewById(R.id.textView_NomeOrNuovo_Conto);
         nomeEditText = findViewById(R.id.editText_nomeConto);
         importoEditText = findViewById(R.id.importo_conto);
-        inTotaleSwitch = findViewById(R.id.switch_inserisiInTotale);
 
-        // Bottone cancella conto
-        ImageView cancellaContoButton = findViewById(R.id.button_cestino);
-        cancellaContoButton.setOnClickListener(v -> {
-            showConfermaCancellazioneContoDialog(contoId);
-        });
+        if (contoId != 0) {
+            importoEditText.setEnabled(false); // Disabilita la modifica
+            importoEditText.setFocusable(false); // Evita che il campo venga selezionato
+        }
+        inTotaleSwitch = findViewById(R.id.switch_inserisiInTotale);
 
         // Bottone indietro
         indietroButton = findViewById(R.id.button_indietro);
@@ -123,19 +126,5 @@ public class GestisciContoActivity extends AppCompatActivity implements Conferma
                 inTotaleSwitch.setChecked(conto.getInTotale());
             }
         });
-    }
-
-    private void showConfermaCancellazioneContoDialog(int contoId) {
-        // Crea e mostra il DialogFragment passando l'ID del conto
-        ConfermaCancellazioneContoDialog dialog = ConfermaCancellazioneContoDialog.newInstance(contoId);
-        dialog.show(getSupportFragmentManager(), "delete_confirmation");
-    }
-
-    // Metodo per ricevere la conferma dal dialogo
-    @Override
-    public void onConfermaCancellazione(int contoId) {
-        transazioneViewModel.eliminaTransazioniByContoId(contoId);
-        contoViewModel.deleteContoById(contoId); // Chiamata al ViewModel
-        finish(); // Torna al fragment principale
     }
 }

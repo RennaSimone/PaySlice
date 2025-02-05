@@ -62,7 +62,8 @@
                     android:layout_marginStart="10dp"
                     android:layout_marginEnd="10dp"
                     android:layout_marginBottom="10dp"
-                    android:text="@string/entrata"/>
+                    android:text="@string/entrata"
+                    android:backgroundTint="#22B14C"/>
             </LinearLayout>
 
             <androidx.recyclerview.widget.RecyclerView

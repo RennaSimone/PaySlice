@@ -1,65 +1,79 @@
 <?xml version="1.0" encoding="utf-8"?>
-<RelativeLayout
-    xmlns:android="http://schemas.android.com/apk/res/android"
+<RelativeLayout xmlns:android="http://schemas.android.com/apk/res/android"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    android:background="#FFFFFF">
+    xmlns:app="http://schemas.android.com/apk/res-auto">
 
     <LinearLayout
-        android:id="@+id/headerContainer"
+        android:id="@+id/nomeCategoria_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:layout_margin="16dp"
-        android:background="#FFA726"
-        android:orientation="horizontal">
+        android:layout_alignParentTop="true"
+        android:orientation="vertical">
 
         <TextView
-            android:layout_width="0dp"
+            android:id="@+id/textView_NomeCategoria"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/nome"
-            android:gravity="center"
-            android:padding="8dp"
-            android:textSize="16sp"/>
+            android:layout_gravity="center"
+            android:background="@drawable/background_textview_modificaconto"
+            android:padding="10dp"
+            android:paddingStart="32dp"
+            android:paddingEnd="32dp"
+            android:layout_marginTop="@dimen/margin"
+            android:text="@string/categoria_selezionata"
+            android:textColor="#FFFFFF"
+            android:textSize="20sp" />
 
         <TextView
-            android:layout_width="0dp"
+            android:id="@+id/importo_Categoria"
+            android:layout_width="wrap_content"
             android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/data"
-            android:gravity="center"
-            android:padding="8dp"
-            android:textSize="16sp"/>
-
-        <TextView
-            android:layout_width="0dp"
-            android:layout_height="wrap_content"
-            android:layout_weight="1"
-            android:text="@string/importo"
-            android:gravity="center"
-            android:padding="8dp"
-            android:textSize="16sp"/>
+            android:layout_gravity="center"
+            android:text="€€€€"
+            android:textSize="45sp" />
     </LinearLayout>
 
-    <!-- RecyclerView posizionato sopra il bottone -->
-    <androidx.recyclerview.widget.RecyclerView
-        android:id="@+id/recyclerViewTransazioni"
+    <LinearLayout
         android:layout_width="match_parent"
-        android:layout_height="0dp"
-        android:layout_below="@id/headerContainer"
-        android:layout_above="@id/buttonIndietro"
-        android:layout_margin="16dp"
-        android:padding="8dp"/>
+        android:layout_height="match_parent"
+        android:layout_marginTop="10dp"
+        android:layout_marginBottom="10dp"
+        android:layout_marginStart="10dp"
+        android:layout_marginEnd="10dp"
+        android:background="@drawable/round_background"
+        android:layout_below="@id/nomeCategoria_container"
+        android:layout_above="@id/button_container">
 
-    <!-- Bottone posizionato in basso e centrato -->
-    <Button
-        android:id="@+id/buttonIndietro"
-        android:layout_width="wrap_content"
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/recyclerViewTransazioni"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:layout_marginTop="10dp"
+            android:layout_marginBottom="10dp"
+            android:layout_marginLeft="10dp"
+            android:layout_marginRight="10dp"
+            />
+    </LinearLayout>
+
+    <LinearLayout
+        android:id="@+id/button_container"
+        android:layout_width="match_parent"
         android:layout_height="wrap_content"
-        android:text="Indietro"
-        android:textSize="16sp"
-        android:layout_centerHorizontal="true"
         android:layout_alignParentBottom="true"
-        android:layout_marginBottom="20dp"
-        android:onClick="tornaIndietro"/>
+        android:orientation="vertical"
+        >
+
+        <Button
+            android:id="@+id/button_indietro"
+            android:layout_width="wrap_content"
+            android:layout_height="50dp"
+            android:layout_marginStart="10dp"
+            android:layout_marginTop="10dp"
+            android:layout_marginEnd="10dp"
+            android:layout_marginBottom="10dp"
+            android:text="@string/indietro"
+            android:layout_gravity="center_horizontal"
+            />
+    </LinearLayout>
 </RelativeLayout>

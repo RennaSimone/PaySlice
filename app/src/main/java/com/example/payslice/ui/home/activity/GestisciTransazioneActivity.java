@@ -27,8 +27,6 @@ import com.example.payslice.model.Transazione;
 import com.example.payslice.repository.conto.CategoriaRepository;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
-import com.example.payslice.source.CategoriaDataSource;
-import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneTransazioneDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
@@ -40,23 +38,23 @@ import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFa
 import java.text.SimpleDateFormat;
 import java.util.Calendar;
 import java.util.Date;
-import java.util.List;
 import java.util.Locale;
 
 public class GestisciTransazioneActivity extends AppCompatActivity implements ConfermaCancellazioneTransazioneDialog.OnConfermaCancellazioneListener {
 
     private CategoriaViewModel categoriaViewModel;
-    private Button indietroButton, salvaButton;
     private TransazioneViewModel transazioneViewModel;
     private ContoViewModel contoViewModel;
-    private int transazioneId;
 
     private TextView nuovoTextView, dataTextView;
     private EditText nomeEditText, importoEditText;
     private Spinner contoSpinner;
+    private Button indietroButton, salvaButton;
+    private ImageView cancellaTransazioneButton;
 
     private int categoriaSelezionataId = -1;
-    private int contoIdSelezionato = -1;//
+    private int contoIdSelezionato = -1;
+    private int transazioneId;//
 
     private CategoriaAdapter adapter;
 
@@ -79,14 +77,20 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
 
+        cancellaTransazioneButton = findViewById(R.id.button_cestino);
+
         /// Controlla se è in modalità modifica o creazione
         Intent intent = getIntent();
         if(intent.hasExtra("TRANSAZIONE_ID")) {
             transazioneId = intent.getIntExtra("TRANSAZIONE_ID", 0);
             if (transazioneId != 0) {
                 caricaDatiTransazione(transazioneId);
+                cancellaTransazioneButton.setVisibility(View.VISIBLE);
+                cancellaTransazioneButton.setOnClickListener(v -> {
+                    showConfermaCancellazioneTransazioneDialog(transazioneId);
+                });
             }
-        }
+        } else cancellaTransazioneButton.setVisibility(View.GONE);
 
         nuovoTextView = findViewById(R.id.textView_NomeOrNuova_Transazione);
         nomeEditText = findViewById(R.id.editText_nomeTransazione);
@@ -143,12 +147,6 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
 
         // Gestisci la selezione della data
         dataTextView.setOnClickListener(v -> mostraDatePicker());
-
-        // Bottone cancella conto
-        ImageView cancellaContoButton = findViewById(R.id.button_cestino);
-        cancellaContoButton.setOnClickListener(v -> {
-            showConfermaCancellazioneTransazioneDialog(transazioneId);
-        });
 
         // Bottone indietro
         indietroButton = findViewById(R.id.button_indietro);

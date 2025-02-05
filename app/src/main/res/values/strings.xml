@@ -68,5 +68,9 @@
     <string name="aggiungi_transazione">Aggiungi transazione</string>
     <string name="sei_sicuro_di_voler_cancellare_la_transazione">Sei sicuro di voler cancellare la transazione?</string>
     <string name="modifica">Modifica</string>
+    <string name="tutte_le_transazioni_del_conto_verranno_eliminate">TUTTE le transazioni del conto verranno eliminate</string>
+    <string name="non_modificabile">[Non modificabile]</string>
+    <string name="conto_selezionato">Conto selezionato</string>
+    <string name="categoria_selezionata">Categoria selezionata</string>
 
 </resources>

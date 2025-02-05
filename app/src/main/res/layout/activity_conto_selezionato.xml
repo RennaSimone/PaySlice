@@ -21,12 +21,12 @@
             android:paddingStart="32dp"
             android:paddingEnd="32dp"
             android:layout_marginTop="@dimen/margin"
-            android:text="@string/scegli_conto"
+            android:text="@string/conto_selezionato"
             android:textColor="#FFFFFF"
             android:textSize="20sp" />
 
         <TextView
-            android:id="@+id/importo_in_conti"
+            android:id="@+id/importo_conto"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:layout_gravity="center"
@@ -90,7 +90,11 @@
             android:layout_marginEnd="10dp"
             android:layout_marginBottom="10dp"
             android:layout_weight="1"
-            android:text="@string/indietro" />
+            android:text="@string/indietro"
+            android:backgroundTint="#FFFFFF"
+            android:textColor="#000000"
+            app:strokeWidth="2dp"
+            />
 
         <Button
             android:id="@+id/button_modifica"
