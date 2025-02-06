@@ -1,5 +1,6 @@
 package com.example.payslice.adapter;
 
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -9,28 +10,28 @@ import androidx.annotation.NonNull;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
+import com.example.payslice.model.Categoria;
 import com.example.payslice.model.Transazione;
 
 import java.text.SimpleDateFormat;
 import java.util.ArrayList;
+import java.util.HashMap;
 import java.util.List;
 import java.util.Locale;
+import java.util.Map;
 
 public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.TransazioneViewHolder> {
 
     private List<Transazione> transazioni = new ArrayList<>();
     private OnTransazioneClickListener listener;
-    //private final boolean isEntrata;
+
+    private static final int TIPO_ENTRATA = 0;
+    private static final int TIPO_USCITA = 1;
 
     public interface OnTransazioneClickListener {
         void onTransazioneClick(Transazione transazione);
     }
-    /*
-    public TransazioneAdapter(OnTransazioneClickListener listener, boolean isEntrata) {
-        this.listener = listener;
-        this.isEntrata= isEntrata;
-    }
-*/
+
     public void setOnTransazioneClickListener(OnTransazioneClickListener listener) {
         this.listener = listener;
     }
@@ -40,11 +41,25 @@ public class TransazioneAdapter extends RecyclerView.Adapter<TransazioneAdapter.
         notifyDataSetChanged();
     }
 
+    @Override
+    public int getItemViewType(int position) {
+        // Restituisci un valore che identifica il tipo di transazione
+        if ("entrata".equals(transazioni.get(position).getTipo())) {
+            return TIPO_ENTRATA;
+        } else {
+            return TIPO_USCITA;
+        }
+    }
+
     @NonNull
     @Override
     public TransazioneViewHolder onCreateViewHolder(@NonNull ViewGroup parent, int viewType) {
-        // Usa il layout card_transazione per ogni transazione
-        View view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_transazione_spesa, parent, false);
+        View view;
+        if (viewType == TIPO_ENTRATA) {
+            view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_transazione_entrata, parent, false);
+        } else {
+            view = LayoutInflater.from(parent.getContext()).inflate(R.layout.card_transazione_spesa, parent, false);
+        }
         return new TransazioneViewHolder(view);
     }
 

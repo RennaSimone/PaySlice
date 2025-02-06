@@ -189,6 +189,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                         if (categoria != null) {
                             boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
 
+                            transazione.setTipo(categoria.getTipo());
+
                             transazioneViewModel.update(transazione);
 
                             // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
@@ -220,6 +222,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
             categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
                 if (categoria != null) {
                     boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
+
+                    transazione.setTipo(categoria.getTipo());
 
                     transazioneViewModel.insert(transazione);
                     contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata);

@@ -19,7 +19,7 @@ import com.example.payslice.util.DateTypeConverter;
 import java.util.concurrent.ExecutorService;
 import java.util.concurrent.Executors;
 
-@Database(entities = {Categoria.class, Conto.class, Transazione.class}, version = 5, exportSchema = false)
+@Database(entities = {Categoria.class, Conto.class, Transazione.class}, version = 6, exportSchema = false)
 @TypeConverters(DateTypeConverter.class)
 public abstract class PaySliceDatabase extends RoomDatabase {
 

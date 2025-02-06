@@ -1,6 +1,7 @@
 package com.example.payslice.source;
 
 import android.content.Context;
+import android.util.Log;
 
 import androidx.lifecycle.LiveData;
 
@@ -34,6 +35,7 @@ public class CategoriaDataSource {
     public void insertAll(List<Categoria> categorie) {
         executor.execute(() -> categoriaDao.insertAll(categorie));
     }
+
     public LiveData<List<Categoria>> getCategorieByTipo(String tipo) {
         return categoriaDao.getCategorieByTipo(tipo);
     }

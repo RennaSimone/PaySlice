@@ -22,10 +22,15 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 
 import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.model.Categoria;
+import com.example.payslice.model.Transazione;
+import com.example.payslice.repository.conto.CategoriaRepository;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
@@ -33,12 +38,14 @@ import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFa
 import com.example.payslice.ui.welcome.LoginActivity;
 import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
+import java.util.List;
 import java.util.Locale;
 
 public class HomeFragment extends Fragment {
 
     private TransazioneViewModel transazioneViewModel;
     private ContoViewModel contoViewModel;
+    private CategoriaViewModel categoriaViewModel;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -52,6 +59,10 @@ public class HomeFragment extends Fragment {
         ContoRepository contoRepository = new ContoRepository(requireContext());
         ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
+
+        CategoriaRepository categoriaRepository = new CategoriaRepository(requireContext());
+        CategoriaViewModelFactory categoriaFactory = new CategoriaViewModelFactory(categoriaRepository);
+        categoriaViewModel = new ViewModelProvider(this, categoriaFactory).get(CategoriaViewModel.class);
 
         // Imposta RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerView_transazioni_home);
@@ -67,7 +78,6 @@ public class HomeFragment extends Fragment {
 
         TransazioneAdapter adapter = new TransazioneAdapter();
         recyclerView.setAdapter(adapter);
-
         transazioneViewModel.getTransazioniOrderedByData().observe(getViewLifecycleOwner(), adapter::setTransazioni);
 
         adapter.setOnTransazioneClickListener(transazione -> {

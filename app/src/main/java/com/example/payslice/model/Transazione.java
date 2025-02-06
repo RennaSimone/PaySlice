@@ -15,17 +15,19 @@ public class Transazione {
     @PrimaryKey(autoGenerate = true)
     private int id;
     private String nome;
-    private int categoriaId;  // Salviamo solo l'ID della categoria
-    private int contoId;  // Salviamo solo l'ID del conto
+    private int categoriaId;
+    private String tipo;
+    private int contoId;
     private Date data;
     private double importo;
 
     public Transazione() {}
 
     // Costruttore
-    public Transazione(String nome, int categoriaId, int contoId, Date data, double importo ) {
+    public Transazione(String nome, int categoriaId, String tipo, int contoId, Date data, double importo ) {
         this.nome = nome;
         this.categoriaId = categoriaId;
+        this.tipo = tipo;
         this.contoId = contoId;
         this.data = data;
         this.importo = importo;
@@ -53,6 +55,14 @@ public class Transazione {
 
     public void setCategoriaId(int categoriaId) {
         this.categoriaId = categoriaId;
+    }
+
+    public String getTipo() {
+        return tipo;
+    }
+
+    public void setTipo(String tipo) {
+        this.tipo = tipo;
     }
 
     public int getContoId() {
