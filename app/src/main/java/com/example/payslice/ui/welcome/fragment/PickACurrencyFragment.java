@@ -55,13 +55,20 @@ public class PickACurrencyFragment extends Fragment {
         textViewResult = view.findViewById(R.id.textView_result);
         textViewLastUpdate = view.findViewById(R.id.textView_last_update);
         buttonConvert = view.findViewById(R.id.button_convert);
+        Button buttonIndietro = view.findViewById(R.id.button_indietro); // Nuovo bottone Indietro
 
         // Recupera i tassi di cambio dall'API
         fetchExchangeRates();
 
         // Click sul bottone di conversione
         buttonConvert.setOnClickListener(v -> convertCurrency());
+
+        // Click sul bottone "Indietro"
+        buttonIndietro.setOnClickListener(v -> {
+            requireActivity().onBackPressed(); // Torna alla schermata precedente
+        });
     }
+
 
     private void fetchExchangeRates() {
         Retrofit retrofit = new Retrofit.Builder()
