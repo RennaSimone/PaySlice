@@ -6,6 +6,18 @@
     app:startDestination="@id/loginFragment">
 
     <fragment
+        android:id="@+id/navigation_home"
+        android:name="com.example.payslice.ui.home.fragment.HomeFragment"
+        android:label="HomeFragment"
+        tools:layout="@layout/fragment_home">
+
+        <action
+            android:id="@+id/action_navigation_home_to_pickACurrencyFragment"
+            app:destination="@id/pickACurrencyFragment"/>
+    </fragment>
+
+
+    <fragment
         android:id="@+id/loginFragment"
         android:name="com.example.payslice.ui.welcome.fragment.LoginFragment"
         tools:layout="@layout/fragment_login"

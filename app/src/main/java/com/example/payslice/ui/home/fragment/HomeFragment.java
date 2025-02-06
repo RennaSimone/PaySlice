@@ -16,6 +16,8 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
+import androidx.navigation.NavController;
+import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
@@ -90,13 +92,16 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
+        ImageView exchangeButton = view.findViewById(R.id.button_exchange);
 
-        aggiungiTransazioneButton.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
-            startActivity(intent);
+        exchangeButton.setOnClickListener(v -> {
+            Log.d("HomeFragment", "Navigazione a PickACurrencyFragment...");
+            NavController navController = Navigation.findNavController(view);
+            navController.navigate(R.id.action_navigation_home_to_pickACurrencyFragment);
         });
     }
+
+
 
     private void showLogoutConfirmationDialog() {
         // Crea e mostra il DialogFragment

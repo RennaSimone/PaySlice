@@ -27,10 +27,10 @@ public class ExchangeRates {
     }
 
     public static class TimeCube {
-        @Attribute(name = "time", required = false)  // ✅ Aggiunto l'attributo time
+        @Attribute(name = "time", required = false)  // ✅ CAMBIATO DA @Element A @Attribute
         private String time;
 
-        @ElementList(entry = "Cube", inline = true)
+        @ElementList(entry = "Cube", inline = true, required = false)
         private List<Rate> rates;
 
         public String getTime() {
@@ -39,10 +39,6 @@ public class ExchangeRates {
 
         public List<Rate> getRates() {
             return rates;
-        }
-
-        public void setRates(List<Rate> rates) {
-            this.rates = rates;
         }
     }
 }
