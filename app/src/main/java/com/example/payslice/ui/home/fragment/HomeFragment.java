@@ -2,6 +2,8 @@ package com.example.payslice.ui.home.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
+import android.os.Handler;
+import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -28,6 +30,8 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+import com.example.payslice.ui.welcome.LoginActivity;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 import java.util.Locale;
 
@@ -72,6 +76,13 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         });
 
+        ImageView profiloButton = view.findViewById(R.id.button_profilo);
+
+        profiloButton.setOnClickListener(v -> {
+            Log.d("HomeFragment", "Profilo cliccato, mostro il dialogo di logout");
+            showLogoutConfirmationDialog();
+        });
+
         return view;
     }
 
@@ -79,12 +90,7 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        ImageView profiloButton = view.findViewById(R.id.button_profilo);
         Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
-
-        profiloButton.setOnClickListener(v -> {
-            showLogoutConfirmationDialog();
-        });
 
         aggiungiTransazioneButton.setOnClickListener(v -> {
             Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
@@ -94,6 +100,7 @@ public class HomeFragment extends Fragment {
 
     private void showLogoutConfirmationDialog() {
         // Crea e mostra il DialogFragment
+        Log.d("HomeFragment", "Mostra il dialogo di conferma logout");
         FragmentTransaction transaction = getChildFragmentManager().beginTransaction();
         ConfermaLogoutDialog dialog = new ConfermaLogoutDialog();
         dialog.show(transaction, "logout_confirmation");

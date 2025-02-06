@@ -9,8 +9,6 @@ import com.example.payslice.repository.user.UserRepository;
 import com.example.payslice.source.user.UserAuthenticationFirebaseDataSource;
 import com.example.payslice.model.User;
 
-// Coordina i dati tra il Repository e la UI.
-
 public class UserViewModel extends ViewModel {
 
     private final UserRepository userRepository;
@@ -78,21 +76,16 @@ public class UserViewModel extends ViewModel {
         });
     }
     public void logOut() {
-        userRepository.logOut();  // Delegazione del logout al repository
-        isLoggedOutLiveData.postValue(true);   // Notifica il successo del logout
+        userRepository.logOut(); // Delegazione del logout al repository
+        isLoggedOutLiveData.postValue(true); // Notifica il successo del logout
     }
 
     // LiveData per tracciare la conferma dell'utente
     private final MutableLiveData<Boolean> isLogoutConfirmed = new MutableLiveData<>();
 
-    // Getter per LiveData
-    public LiveData<Boolean> getLogoutConfirmed() {
-        return isLogoutConfirmed;
-    }
-
     // Metodo per impostare lo stato di conferma
     public void confirmLogout(boolean confirmed) {
-        isLogoutConfirmed.setValue(confirmed);
+        isLogoutConfirmed.postValue(confirmed);
     }
 
     public boolean isUserLoggedIn() {
