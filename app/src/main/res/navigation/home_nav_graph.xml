@@ -9,7 +9,7 @@
         android:id="@+id/pickACurrencyFragment"
         android:name="com.example.payslice.ui.welcome.fragment.PickACurrencyFragment"
         android:label="Pick a Currency"
-        tools:layout="@layout/fragment_pick_a_currency"/>
+        tools:layout="@layout/activity_pick_a_currency"/>
 
     <fragment
         android:id="@+id/navigation_home"

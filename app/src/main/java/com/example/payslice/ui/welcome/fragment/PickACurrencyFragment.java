@@ -42,7 +42,7 @@ public class PickACurrencyFragment extends Fragment {
     @Nullable
     @Override
     public View onCreateView(@NonNull LayoutInflater inflater, @Nullable ViewGroup container, @Nullable Bundle savedInstanceState) {
-        return inflater.inflate(R.layout.fragment_pick_a_currency, container, false);
+        return inflater.inflate(R.layout.activity_pick_a_currency, container, false);
     }
 
     @Override

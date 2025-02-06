@@ -5,7 +5,7 @@
     xmlns:tools="http://schemas.android.com/tools"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
-    tools:context=".ui.welcome.fragment.PickACurrencyFragment">
+    tools:context=".ui.home.activity.PickACurrencyActivity">
 
     <TextView
         android:id="@+id/textView_title"
@@ -19,7 +19,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="32dp"/>
 
-    <!-- Input per l'importo -->
     <EditText
         android:id="@+id/editText_amount"
         android:layout_width="0dp"
@@ -32,7 +31,6 @@
         app:layout_constraintEnd_toEndOf="parent"
         android:layout_marginTop="16dp"/>
 
-    <!-- Spinner per selezionare la valuta di partenza -->
     <Spinner
         android:id="@+id/spinner_from_currency"
         android:layout_width="0dp"
@@ -43,7 +41,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Spinner per selezionare la valuta di destinazione -->
     <Spinner
         android:id="@+id/spinner_to_currency"
         android:layout_width="0dp"
@@ -54,7 +51,6 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Bottone per avviare la conversione -->
     <Button
         android:id="@+id/button_convert"
         android:layout_width="wrap_content"
@@ -65,7 +61,7 @@
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
 
-    <!-- Testo per il risultato della conversione -->
+    <!-- Aggiungi questi due TextView -->
     <TextView
         android:id="@+id/textView_result"
         android:layout_width="wrap_content"
@@ -73,7 +69,6 @@
         android:text="Risultato: --"
         android:textSize="18sp"
         android:textStyle="bold"
-        android:layout_marginTop="24dp"
         app:layout_constraintTop_toBottomOf="@id/button_convert"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"/>
@@ -85,21 +80,18 @@
         android:text="Ultimo aggiornamento: ---"
         android:textColor="@android:color/darker_gray"
         android:textSize="14sp"
-        app:layout_constraintTop_toBottomOf="@id/textView_title"
+        app:layout_constraintTop_toBottomOf="@id/textView_result"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
         android:gravity="center"/>
-    <!-- Bottone per tornare indietro -->
+
     <Button
         android:id="@+id/button_indietro"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:layout_marginTop="288dp"
         android:text="Indietro"
-        app:layout_constraintEnd_toEndOf="parent"
-        app:layout_constraintHorizontal_bias="0.509"
+        app:layout_constraintTop_toBottomOf="@id/textView_last_update"
         app:layout_constraintStart_toStartOf="parent"
-        app:layout_constraintTop_toBottomOf="@id/textView_result" />
-
+        app:layout_constraintEnd_toEndOf="parent"/>
 
 </androidx.constraintlayout.widget.ConstraintLayout>

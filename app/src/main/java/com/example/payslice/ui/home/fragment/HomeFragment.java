@@ -16,24 +16,20 @@ import androidx.annotation.Nullable;
 import androidx.fragment.app.Fragment;
 import androidx.fragment.app.FragmentTransaction;
 import androidx.lifecycle.ViewModelProvider;
-import androidx.navigation.NavController;
-import androidx.navigation.Navigation;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
-
 import com.example.payslice.adapter.TransazioneAdapter;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
+import com.example.payslice.ui.home.activity.PickACurrencyActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
-import com.example.payslice.ui.welcome.LoginActivity;
-import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 import java.util.Locale;
 
@@ -95,14 +91,13 @@ public class HomeFragment extends Fragment {
         ImageView exchangeButton = view.findViewById(R.id.button_exchange);
 
         exchangeButton.setOnClickListener(v -> {
-            Log.d("HomeFragment", "Navigazione a PickACurrencyFragment...");
-            NavController navController = Navigation.findNavController(view);
-            navController.navigate(R.id.action_navigation_home_to_pickACurrencyFragment);
+            Log.d("HomeFragment", "Navigazione a PickACurrencyActivity...");
+            Intent intent = new Intent(getContext(), PickACurrencyActivity.class);
+            startActivity(intent);
         });
     }
 
-
-
+    // Metodo spostato fuori da onViewCreated
     private void showLogoutConfirmationDialog() {
         // Crea e mostra il DialogFragment
         Log.d("HomeFragment", "Mostra il dialogo di conferma logout");
