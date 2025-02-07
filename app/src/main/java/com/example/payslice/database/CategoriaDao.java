@@ -1,11 +1,9 @@
-package com.example.payslice.database.categoria;
+package com.example.payslice.database;
 
 import androidx.lifecycle.LiveData;
 import androidx.room.Dao;
-import androidx.room.Delete;
 import androidx.room.Insert;
 import androidx.room.Query;
-import androidx.room.Update;
 
 import com.example.payslice.model.Categoria;
 
@@ -26,12 +24,12 @@ public interface CategoriaDao {
     @Query("SELECT * FROM categoria WHERE id = :categoriaId")
     LiveData<Categoria> getCategoriaById(int categoriaId);
 
-    @Query("SELECT nome FROM categoria WHERE id = :categoriaId LIMIT 1")
-    String getCategoriaNomeById(int categoriaId);
-/*
-    @Query("UPDATE categoria SET importo = :importo WHERE id = :id")
-    void updateImportoCategoria(int id, double importo);
+    @Insert
+    void insertCategorie(Categoria... categorie);
 
- */
+    @Query("UPDATE categoria SET importo = importo + :importo WHERE id = :categoriaId")
+    void aggiornaImportoCategoria(int categoriaId, double importo);
 
+    @Query("SELECT tipo FROM categoria WHERE id = :id")
+    String getTipoById(int id);
 }

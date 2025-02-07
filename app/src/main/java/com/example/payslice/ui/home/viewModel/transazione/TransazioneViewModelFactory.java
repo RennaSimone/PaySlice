@@ -4,7 +4,7 @@ import androidx.annotation.NonNull;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.repository.TransazioneRepository;
 
 public class TransazioneViewModelFactory implements ViewModelProvider.Factory {
 

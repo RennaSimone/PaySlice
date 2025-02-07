@@ -4,7 +4,7 @@ import androidx.lifecycle.LiveData;
 import androidx.lifecycle.ViewModel;
 
 import com.example.payslice.model.Conto;
-import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.repository.ContoRepository;
 
 import java.util.List;
 

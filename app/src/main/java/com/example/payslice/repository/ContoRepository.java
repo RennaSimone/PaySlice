@@ -1,4 +1,4 @@
-package com.example.payslice.repository.conto;
+package com.example.payslice.repository;
 
 import android.content.Context;
 import androidx.lifecycle.LiveData;

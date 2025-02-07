@@ -7,7 +7,6 @@ import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
 import android.widget.Button;
-import android.widget.Toast;
 
 import androidx.annotation.NonNull;
 import androidx.annotation.Nullable;
@@ -18,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.CategoriaAdapter;
-import com.example.payslice.repository.conto.CategoriaRepository;
+import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.ui.home.activity.CategoriaSelezionataActivity;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
@@ -47,9 +46,6 @@ public class CategorieFragment extends Fragment {
         }, false);
         recyclerView.setAdapter(adapter);
 
-        // Carica le categorie di tipo "spesa" di default
-        categoriaViewModel.loadCategorie("spesa");
-
         // Osserva i cambiamenti nelle categorie
         categoriaViewModel.getCategorie().observe(getViewLifecycleOwner(), categorie -> {
             if (categorie != null) {
@@ -57,6 +53,8 @@ public class CategorieFragment extends Fragment {
                 adapter.setCategorie(categorie);  // Imposta le categorie nel RecyclerView
             }
         });
+
+        categoriaViewModel.getCategorieByTipo("spesa");
 
         return view;
     }
@@ -68,10 +66,7 @@ public class CategorieFragment extends Fragment {
         Button aggiungiSpesaButton = view.findViewById(R.id.button_spesaCategorie);
         Button aggiungiEntrataButton = view.findViewById(R.id.button_entrataCategorie);
 
-        aggiungiSpesaButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("spesa"));
-        aggiungiEntrataButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("entrata"));
+        aggiungiSpesaButton.setOnClickListener(v -> categoriaViewModel.getCategorieByTipo("spesa"));
+        aggiungiEntrataButton.setOnClickListener(v -> categoriaViewModel.getCategorieByTipo("entrata"));
     }
 }
-
-
-

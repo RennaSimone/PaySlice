@@ -1,4 +1,4 @@
-package com.example.payslice.repository.conto;
+package com.example.payslice.repository;
 
 import androidx.lifecycle.LiveData;
 
@@ -6,7 +6,6 @@ import com.example.payslice.model.Transazione;
 import com.example.payslice.source.TransazioneDataSource;
 
 import java.util.List;
-import java.util.Map;
 
 import android.content.Context;
 

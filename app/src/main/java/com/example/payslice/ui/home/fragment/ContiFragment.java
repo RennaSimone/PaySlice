@@ -17,7 +17,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.ContoAdapter;
-import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.ui.home.activity.ContoSelezionatoActivity;
 import com.example.payslice.ui.home.activity.GestisciContoActivity;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;

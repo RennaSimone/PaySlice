@@ -3,7 +3,7 @@ package com.example.payslice.ui.home.viewModel.conto;
 import androidx.lifecycle.ViewModel;
 import androidx.lifecycle.ViewModelProvider;
 
-import com.example.payslice.repository.conto.ContoRepository;
+import com.example.payslice.repository.ContoRepository;
 
 // Questa classe permette di costruire il ViewModel con i parametri personalizzati.
 public class ContoViewModelFactory implements ViewModelProvider.Factory {

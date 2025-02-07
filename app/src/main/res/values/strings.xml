@@ -73,5 +73,10 @@
     <string name="non_modificabile">[Non modificabile]</string>
     <string name="conto_selezionato">Conto selezionato</string>
     <string name="categoria_selezionata">Categoria selezionata</string>
+    <string name="ultimo_aggiornamento">Ultimo aggiornamento: ---</string>
+    <string name="risultato">Risultato: --</string>
+    <string name="converti">Converti</string>
+    <string name="convertitore_di_valuta">Convertitore di Valuta</string>
+    <string name="inserisci_importo">Inserisci importo</string>
 
 </resources>

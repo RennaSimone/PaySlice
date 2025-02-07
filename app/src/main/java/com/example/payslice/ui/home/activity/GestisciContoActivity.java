@@ -5,7 +5,6 @@ import android.os.Bundle;
 
 import android.widget.Button;
 import android.widget.EditText;
-import android.widget.ImageView;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -15,9 +14,8 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Conto;
-import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.repository.conto.TransazioneRepository;
-import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
+import com.example.payslice.repository.ContoRepository;
+import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;

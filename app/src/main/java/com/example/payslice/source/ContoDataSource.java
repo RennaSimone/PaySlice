@@ -3,7 +3,7 @@ package com.example.payslice.source;
 import android.content.Context;
 import androidx.lifecycle.LiveData;
 
-import com.example.payslice.database.conto.ContoDao;
+import com.example.payslice.database.ContoDao;
 import com.example.payslice.database.PaySliceDatabase;
 import com.example.payslice.model.Conto;
 

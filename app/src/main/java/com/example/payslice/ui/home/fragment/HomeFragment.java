@@ -2,7 +2,6 @@ package com.example.payslice.ui.home.fragment;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.os.Handler;
 import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
@@ -21,11 +20,9 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
-import com.example.payslice.model.Categoria;
-import com.example.payslice.model.Transazione;
-import com.example.payslice.repository.conto.CategoriaRepository;
-import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.repository.CategoriaRepository;
+import com.example.payslice.repository.ContoRepository;
+import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
 import com.example.payslice.ui.home.activity.PickACurrencyActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
@@ -36,7 +33,6 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
 
-import java.util.List;
 import java.util.Locale;
 
 public class HomeFragment extends Fragment {

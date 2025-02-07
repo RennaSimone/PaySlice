@@ -1,28 +1,20 @@
 package com.example.payslice.ui.home.activity;
 
-import static androidx.test.InstrumentationRegistry.getContext;
-
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.widget.Button;
 import android.widget.ImageView;
 import android.widget.TextView;
 
-import androidx.activity.EdgeToEdge;
 import androidx.appcompat.app.AppCompatActivity;
-import androidx.core.graphics.Insets;
-import androidx.core.view.ViewCompat;
-import androidx.core.view.WindowInsetsCompat;
 import androidx.lifecycle.ViewModelProvider;
 import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
-import com.example.payslice.model.Conto;
-import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.repository.ContoRepository;
+import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;

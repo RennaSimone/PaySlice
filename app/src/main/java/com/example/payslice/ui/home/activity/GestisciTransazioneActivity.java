@@ -3,7 +3,6 @@ package com.example.payslice.ui.home.activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -24,9 +23,9 @@ import com.example.payslice.adapter.CategoriaAdapter;
 import com.example.payslice.model.Categoria;
 import com.example.payslice.model.Conto;
 import com.example.payslice.model.Transazione;
-import com.example.payslice.repository.conto.CategoriaRepository;
-import com.example.payslice.repository.conto.ContoRepository;
-import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.repository.CategoriaRepository;
+import com.example.payslice.repository.ContoRepository;
+import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneTransazioneDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
@@ -110,7 +109,7 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         }, true);
         recyclerView.setAdapter(adapter);
 
-        categoriaViewModel.loadCategorie("spesa");
+        categoriaViewModel.getCategorieByTipo("spesa");
 
         // Osserva i cambiamenti nelle categorie
         categoriaViewModel.getCategorie().observe(this, categorie -> {
@@ -119,8 +118,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
             }
         });
 
-        aggiungiSpesaButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("spesa"));
-        aggiungiEntrataButton.setOnClickListener(v -> categoriaViewModel.loadCategorie("entrata"));
+        aggiungiSpesaButton.setOnClickListener(v -> categoriaViewModel.getCategorieByTipo("spesa"));
+        aggiungiEntrataButton.setOnClickListener(v -> categoriaViewModel.getCategorieByTipo("entrata"));
 
         // Osserva i conti nel ViewModel
         contoViewModel.getConti().observe(this, conti -> {
@@ -174,6 +173,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
             transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazioneEsistente -> {
                 if (transazioneEsistente != null) {
                     double vecchioImporto = transazioneEsistente.getImporto();
+                    double differenzaImporto = nuovoImporto - vecchioImporto;
+                    int vecchiaCategoriaId = transazioneEsistente.getCategoriaId();
                     int vecchioContoId = transazioneEsistente.getContoId();
 
                     // Creazione della nuova transazione aggiornata
@@ -188,10 +189,20 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                     categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
                         if (categoria != null) {
                             boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
-
                             transazione.setTipo(categoria.getTipo());
 
                             transazioneViewModel.update(transazione);
+/*
+                            // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
+                            if (vecchioContoId != contoIdSelezionato) {
+                                categoriaViewModel.aggiornaImportoCategoria(vecchiaCategoriaId, -vecchioImporto); // Ripristina saldo vecchio conto
+                                categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto); // Aggiorna saldo nuovo conto
+                            } else {
+                                // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
+                                categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, differenzaImporto);
+                            }
+
+ */
 
                             // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
                             if (vecchioContoId != contoIdSelezionato) {
@@ -199,10 +210,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                                 contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata); // Aggiorna saldo nuovo conto
                             } else {
                                 // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
-                                double differenzaImporto = nuovoImporto - vecchioImporto;
                                 contoViewModel.aggiornaSaldoConto(contoIdSelezionato, differenzaImporto, isEntrata);
                             }
-
                             finish();
                         }
                     });
@@ -217,8 +226,6 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
             transazione.setContoId(contoIdSelezionato);
             transazione.setData(dataSelezionata);
 
-            transazioneViewModel.salvaCategoriaPerTransazione(transazione);
-
             categoriaViewModel.getCategoriaById(categoriaSelezionataId).observe(this, categoria -> {
                 if (categoria != null) {
                     boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
@@ -226,6 +233,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                     transazione.setTipo(categoria.getTipo());
 
                     transazioneViewModel.insert(transazione);
+
+                    //categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto);
                     contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata);
 
                     finish();
@@ -308,13 +317,14 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazione -> {
             if (transazione != null) {
                 double importo = transazione.getImporto();
+                int categoriaId = transazione.getCategoriaId();
                 int contoId = transazione.getContoId();
 
                 categoriaViewModel.getCategoriaById(transazione.getCategoriaId()).observe(this, categoria -> {
                     if (categoria != null) {
                         boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
 
-                        // Ripristina il saldo del conto
+                        // categoriaViewModel.aggiornaImportoCategoria(categoriaId, -importo);
                         contoViewModel.aggiornaSaldoConto(contoId, -importo, isEntrata);
 
                         // Elimina la transazione dopo aver aggiornato il saldo

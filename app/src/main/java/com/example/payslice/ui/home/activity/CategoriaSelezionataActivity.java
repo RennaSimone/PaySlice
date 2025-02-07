@@ -12,8 +12,8 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
-import com.example.payslice.repository.conto.CategoriaRepository;
-import com.example.payslice.repository.conto.TransazioneRepository;
+import com.example.payslice.repository.CategoriaRepository;
+import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;

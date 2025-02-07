@@ -2,7 +2,7 @@ package com.example.payslice.source;
 
 import androidx.lifecycle.LiveData;
 
-import com.example.payslice.database.transazione.TransazioneDao;
+import com.example.payslice.database.TransazioneDao;
 import com.example.payslice.database.PaySliceDatabase;
 import com.example.payslice.model.Transazione;
 
