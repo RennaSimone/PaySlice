@@ -13,9 +13,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.model.Transazione;
+import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneContoDialog;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
+import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
@@ -27,6 +31,7 @@ public class ContoSelezionatoActivity extends AppCompatActivity implements Confe
 
     private TransazioneViewModel transazioneViewModel;
     private ContoViewModel contoViewModel;
+    private CategoriaViewModel categoriaViewModel;
 
     private TextView textViewNomeConto, textViewSaldo;
     private Button modificaButton, indietroButton;
@@ -40,6 +45,10 @@ public class ContoSelezionatoActivity extends AppCompatActivity implements Confe
         ContoRepository contoRepository = new ContoRepository(this);
         ContoViewModelFactory contoViewModelFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoViewModelFactory).get(ContoViewModel.class);
+
+        CategoriaRepository categoriaRepository = new CategoriaRepository(getApplicationContext());
+        CategoriaViewModelFactory categoriaFactory = new CategoriaViewModelFactory(categoriaRepository);
+        categoriaViewModel = new ViewModelProvider(this, categoriaFactory).get(CategoriaViewModel.class);
 
         Intent receivedIntent = getIntent();
         contoId = receivedIntent.getIntExtra("CONTO_ID", 0);
@@ -104,7 +113,20 @@ public class ContoSelezionatoActivity extends AppCompatActivity implements Confe
     // Metodo per ricevere la conferma dal dialogo
     @Override
     public void onConfermaCancellazione(int contoId) {
-        transazioneViewModel.eliminaTransazioniByContoId(contoId);
+        transazioneViewModel.getTransazioniByContoId(contoId).observe(this, transazioni -> {
+            if (transazioni != null) {
+                for (Transazione transazione : transazioni) {
+                    int categoriaId = transazione.getCategoriaId(); // Ottieni l'ID della categoria
+                    double importo = transazione.getImporto(); // Ottieni l'importo della transazione
+
+                    // Aggiorna il saldo della categoria rimuovendo l'importo della transazione
+                    categoriaViewModel.aggiornaImportoCategoria(categoriaId, -importo); // Sottrai l'importo dalla categoria
+                }
+
+                // Elimina le transazioni
+                transazioneViewModel.eliminaTransazioniByContoId(contoId);
+            }
+        });
         contoViewModel.deleteContoById(contoId); // Chiamata al ViewModel
         finish(); // Torna al fragment principale
     }
