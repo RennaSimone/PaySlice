@@ -85,7 +85,7 @@ public class LoginFragment extends Fragment {
                     if (isSuccessful != null) {
                         if (isSuccessful) {
                             Navigation.findNavController(view).navigate(
-                                    R.id.action_loginFragment_to_pickACurrencyFragment);
+                                    R.id.action_loginFragment_to_homeActivity);
                         }
                     }
                 });
@@ -125,7 +125,7 @@ public class LoginFragment extends Fragment {
         userViewModel.getUserLiveData().observe(getViewLifecycleOwner(), user -> {
             if (user != null) {
                 Toast.makeText(getContext(), "Welcome " + user.getEmail(), Toast.LENGTH_SHORT).show();
-                Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_pickACurrencyFragment);
+                Navigation.findNavController(view).navigate(R.id.action_loginFragment_to_homeActivity);
             }
         });
         userViewModel.getErrorLiveData().observe(getViewLifecycleOwner(), error -> {

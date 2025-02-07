@@ -84,6 +84,13 @@ public class HomeFragment extends Fragment {
             startActivity(intent);
         });
 
+        Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
+
+        aggiungiTransazioneButton.setOnClickListener(v -> {
+            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+            startActivity(intent);
+        });
+
         ImageView profiloButton = view.findViewById(R.id.button_profilo);
 
         profiloButton.setOnClickListener(v -> {
