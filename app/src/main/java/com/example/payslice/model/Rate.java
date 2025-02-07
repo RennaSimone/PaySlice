@@ -19,9 +19,8 @@ public class Rate {
         this.currency = currency;
     }
 
-    public float getRate() {
-        return rate;
-    }
+    public double getRate() {
+        return (double) rate;    }
 
     public void setRate(float rate) {
         this.rate = rate;

@@ -20,7 +20,6 @@ import androidx.recyclerview.widget.LinearLayoutManager;
 import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
-
 import com.example.payslice.adapter.TransazioneAdapter;
 import com.example.payslice.model.Categoria;
 import com.example.payslice.model.Transazione;
@@ -28,6 +27,7 @@ import com.example.payslice.repository.conto.CategoriaRepository;
 import com.example.payslice.repository.conto.ContoRepository;
 import com.example.payslice.repository.conto.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
+import com.example.payslice.ui.home.activity.PickACurrencyActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
@@ -35,8 +35,6 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
-import com.example.payslice.ui.welcome.LoginActivity;
-import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 import java.util.List;
 import java.util.Locale;
@@ -100,14 +98,16 @@ public class HomeFragment extends Fragment {
     public void onViewCreated(@NonNull View view, @Nullable Bundle savedInstanceState) {
         super.onViewCreated(view, savedInstanceState);
 
-        Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
+        ImageView exchangeButton = view.findViewById(R.id.button_exchange);
 
-        aggiungiTransazioneButton.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+        exchangeButton.setOnClickListener(v -> {
+            Log.d("HomeFragment", "Navigazione a PickACurrencyActivity...");
+            Intent intent = new Intent(getContext(), PickACurrencyActivity.class);
             startActivity(intent);
         });
     }
 
+    // Metodo spostato fuori da onViewCreated
     private void showLogoutConfirmationDialog() {
         // Crea e mostra il DialogFragment
         Log.d("HomeFragment", "Mostra il dialogo di conferma logout");

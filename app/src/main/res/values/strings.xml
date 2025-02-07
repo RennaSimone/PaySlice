@@ -30,6 +30,7 @@
     <string name="cancella_conto">Sei sicuro di voler cancellare il conto?</string>
     <string name="conferma">Conferma</string>
     <string name="cancella">Cancella</string>
+    <string name="exchange_currency">Scambia Valuta</string>
 
     <string name="already_registered">⬇️Effettua l\'accesso ora!⬇️</string>
     <string name="welcome">Benvenuto su PaySlice</string>
