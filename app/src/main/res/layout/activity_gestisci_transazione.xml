@@ -205,7 +205,7 @@
                     android:background="@drawable/round_background"
                     android:padding="10dp"
                     android:paddingEnd="16dp"
-                    android:hint="@string/zero_value"
+                    android:text="@string/zero_value"
                     android:inputType="numberDecimal"
                     />
 

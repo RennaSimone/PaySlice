@@ -3,6 +3,7 @@ package com.example.payslice.ui.home.activity;
 import android.app.DatePickerDialog;
 import android.content.Intent;
 import android.os.Bundle;
+import android.util.Log;
 import android.view.View;
 import android.widget.AdapterView;
 import android.widget.ArrayAdapter;
@@ -168,7 +169,9 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         Date dataSelezionata = transazioneViewModel.getDataTransazione().getValue();
 
         if (nome.isEmpty() || importoStr.isEmpty() || categoriaSelezionataId == -1 || contoIdSelezionato == -1) {
+            Log.e("ERROR", "ORA ESEGUO IL LOG!");
             Toast.makeText(this, "Per favore, compila tutti i campi.", Toast.LENGTH_SHORT).show();
+            Log.e("ERROR", "ORA ESCO!");
             return;
         }
 
