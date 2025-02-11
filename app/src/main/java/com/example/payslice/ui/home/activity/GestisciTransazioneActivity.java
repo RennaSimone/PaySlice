@@ -199,7 +199,7 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
                             transazioneViewModel.update(transazione);
 
                             // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
-                            if (vecchioContoId != contoIdSelezionato) {
+                            if (vecchiaCategoriaId != categoriaSelezionataId) {
                                 categoriaViewModel.aggiornaImportoCategoria(vecchiaCategoriaId, -vecchioImporto); // Ripristina saldo vecchio conto
                                 categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto); // Aggiorna saldo nuovo conto
                             } else {
