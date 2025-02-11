@@ -26,6 +26,7 @@ import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
 import com.example.payslice.ui.home.activity.PickACurrencyActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
+import com.example.payslice.ui.home.dialog.MancanzaContoDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
@@ -83,14 +84,20 @@ public class HomeFragment extends Fragment {
         Button aggiungiTransazioneButton = view.findViewById(R.id.button_aggiungiTransazione);
 
         aggiungiTransazioneButton.setOnClickListener(v -> {
-            Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
-            startActivity(intent);
+            contoViewModel.getConti().observe(getViewLifecycleOwner(), conti -> {
+                if (conti != null && !conti.isEmpty()) {
+                    Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+                    startActivity(intent);
+                } else {
+                    showMancanzaContoDialog();
+                }
+            });
+
         });
 
         ImageView profiloButton = view.findViewById(R.id.button_profilo);
 
         profiloButton.setOnClickListener(v -> {
-            Log.d("HomeFragment", "Profilo cliccato, mostro il dialogo di logout");
             showLogoutConfirmationDialog();
         });
 
@@ -112,10 +119,13 @@ public class HomeFragment extends Fragment {
 
     // Metodo spostato fuori da onViewCreated
     private void showLogoutConfirmationDialog() {
-        // Crea e mostra il DialogFragment
-        Log.d("HomeFragment", "Mostra il dialogo di conferma logout");
         FragmentTransaction transaction = getChildFragmentManager().beginTransaction();
         ConfermaLogoutDialog dialog = new ConfermaLogoutDialog();
         dialog.show(transaction, "logout_confirmation");
+    }
+
+    private void showMancanzaContoDialog() {
+        MancanzaContoDialog mancataContoDialog = new MancanzaContoDialog();
+        mancataContoDialog.show(getChildFragmentManager(), "MancanzaContoDialog");
     }
 }

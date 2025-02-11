@@ -2,7 +2,6 @@ package com.example.payslice.ui.home.dialog;
 
 import android.content.Intent;
 import android.os.Bundle;
-import android.util.Log;
 import android.view.LayoutInflater;
 import android.view.View;
 import android.view.ViewGroup;
@@ -36,7 +35,6 @@ public class ConfermaLogoutDialog extends DialogFragment {
         confirmButton.setOnClickListener(v -> {
             userViewModel.logOut();
 
-            // Passa a LoginActivity
             Intent intent = new Intent(requireContext(), LoginActivity.class);
             startActivity(intent);
             requireActivity().finish();
@@ -44,7 +42,6 @@ public class ConfermaLogoutDialog extends DialogFragment {
 
         Button cancelButton = view.findViewById(R.id.button_annullaLogout);
         cancelButton.setOnClickListener(v -> {
-            // Annulla il logout
             userViewModel.confirmLogout(false);
             dismiss();
         });

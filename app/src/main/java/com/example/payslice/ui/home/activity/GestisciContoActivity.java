@@ -1,10 +1,14 @@
 package com.example.payslice.ui.home.activity;
 
+import android.app.AlertDialog;
 import android.content.Intent;
 import android.os.Bundle;
 
+import android.view.Gravity;
+import android.view.View;
 import android.widget.Button;
 import android.widget.EditText;
+import android.widget.ImageButton;
 import android.widget.Switch;
 import android.widget.TextView;
 import android.widget.Toast;
@@ -23,14 +27,13 @@ import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFa
 
 public class GestisciContoActivity extends AppCompatActivity {
 
-    private TextView nuovoTextView, nonModificabileTextView;
+    private TextView nuovoTextView, nonModificabileTextView, testoPopup;
     private EditText nomeEditText, importoEditText;
     private Switch inTotaleSwitch;
     private Button salvaButton, indietroButton;
     private int contoId;
 
     private ContoViewModel contoViewModel;
-    private TransazioneViewModel transazioneViewModel;
 
     @Override
     protected void onCreate(Bundle savedInstanceState) {
@@ -41,10 +44,6 @@ public class GestisciContoActivity extends AppCompatActivity {
         ContoRepository contoRepository = new ContoRepository(this);
         ContoViewModelFactory factory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, factory).get(ContoViewModel.class);
-
-        TransazioneRepository transazioneRepository = new TransazioneRepository(getApplicationContext());
-        TransazioneViewModelFactory transazioneFactory = new TransazioneViewModelFactory(transazioneRepository);
-        transazioneViewModel = new ViewModelProvider(this, transazioneFactory).get(TransazioneViewModel.class);
 
         nonModificabileTextView = findViewById(R.id.non_modificabile);
 
@@ -61,6 +60,7 @@ public class GestisciContoActivity extends AppCompatActivity {
         nuovoTextView = findViewById(R.id.textView_NomeOrNuovo_Conto);
         nomeEditText = findViewById(R.id.editText_nomeConto);
         importoEditText = findViewById(R.id.importo_conto);
+        testoPopup = findViewById(R.id.testo_popup);
 
         if (contoId != 0) {
             importoEditText.setEnabled(false); // Disabilita la modifica
@@ -68,10 +68,25 @@ public class GestisciContoActivity extends AppCompatActivity {
         }
         inTotaleSwitch = findViewById(R.id.switch_inserisiInTotale);
 
+        ImageButton btnInfoImporto = findViewById(R.id.btnInfoImporto);
+        btnInfoImporto.setOnClickListener(v -> {
+            if (testoPopup.getVisibility() == View.VISIBLE) {
+                testoPopup.setVisibility(View.INVISIBLE);
+            } else {
+                testoPopup.setVisibility(View.VISIBLE);
+            }
+        });
+
         // Bottone indietro
         indietroButton = findViewById(R.id.button_indietro);
         indietroButton.setOnClickListener(v -> {
-            finish();
+            // Verifica se l'activity è stata avviata tramite MancanzaContoDialog (o altra logica)
+            if (getIntent().getBooleanExtra("FROM_MANCANZA_CONTO_DIALOG", false)) {
+                finish();
+            } else {
+                // Comportamento predefinito: torna indietro nel back stack
+                super.onBackPressed();
+            }
         });
 
         // Bottone salva
@@ -124,5 +139,17 @@ public class GestisciContoActivity extends AppCompatActivity {
                 inTotaleSwitch.setChecked(conto.getInTotale());
             }
         });
+    }
+
+    @Override
+    public void onBackPressed() {
+        // Verifica se la navigazione proviene da un Fragment
+        if (getSupportFragmentManager().getBackStackEntryCount() > 0) {
+            // Se ci sono transazioni nel back stack, esegui il pop della transazione
+            getSupportFragmentManager().popBackStack();
+        } else {
+            // Altrimenti, termina l'activity
+            super.onBackPressed();
+        }
     }
 }

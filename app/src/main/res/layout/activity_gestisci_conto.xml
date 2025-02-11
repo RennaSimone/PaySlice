@@ -55,7 +55,7 @@
         android:padding="5dp"
         android:text="@string/saldo_iniziale_conto"
         android:layout_below="@id/editText_nomeConto"
-        android:textSize="16dp"
+        android:textSize="16sp"
         />
 
     <LinearLayout
@@ -75,7 +75,7 @@
             android:background="@drawable/round_background"
             android:padding="10dp"
             android:paddingEnd="16dp"
-            android:hint="@string/zero_value"
+            android:text="@string/zero_value"
             android:inputType="numberDecimal"
             />
 
@@ -105,11 +105,13 @@
     </LinearLayout>
 
     <LinearLayout
+        android:id="@+id/totale_container"
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="horizontal"
         android:layout_marginTop="32dp"
-        android:layout_below="@id/saldo_container">
+        android:layout_below="@id/saldo_container"
+        android:weightSum="1">
 
         <TextView
             android:id="@+id/textView6"
@@ -125,12 +127,44 @@
             android:gravity="center"
             android:textSize="16sp" />
 
+        <ImageButton
+            android:id="@+id/btnInfoImporto"
+            android:layout_width="30dp"
+            android:layout_height="30dp"
+            android:src="@android:drawable/ic_dialog_info"
+            android:contentDescription="@string/inserisci_l_importo_del_conto_nel_totale_visualizzato_nella_schermata_home"
+            android:padding="5dp"
+            app:tint="@android:color/white"
+            android:layout_weight="0.1"
+            />
+
         <Switch
             android:id="@+id/switch_inserisiInTotale"
             android:layout_width="wrap_content"
             android:layout_height="match_parent"
             android:layout_marginEnd="48dp"
             tools:ignore="UseSwitchCompatOrMaterialXml"
+            android:layout_weight="0.3"
+            />
+
+    </LinearLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_below="@id/totale_container">
+
+        <TextView
+            android:id="@+id/testo_popup"
+            android:layout_width="wrap_content"
+            android:layout_height="match_parent"
+            android:layout_gravity="center"
+            android:text="@string/inserisci_l_importo_del_conto_nel_totale_visualizzato_nella_schermata_home"
+            android:layout_marginTop="5dp"
+            android:layout_marginStart="@dimen/margin"
+            android:layout_marginEnd="@dimen/margin"
+            android:textStyle="italic"
+            android:visibility="gone"
             />
 
     </LinearLayout>

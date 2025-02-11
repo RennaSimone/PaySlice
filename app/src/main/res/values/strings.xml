@@ -78,5 +78,9 @@
     <string name="converti">Converti</string>
     <string name="convertitore_di_valuta">Convertitore di Valuta</string>
     <string name="inserisci_importo">Inserisci importo</string>
+    <string name="inserisci_l_importo_del_conto_nel_totale_visualizzato_nella_schermata_home">Inserisci l\'importo del conto nel totale visualizzato nella schermata Home.</string>
+    <string name="non_possibile_creare_una_transazione">Non è possibile creare una transazione</string>
+    <string name="non_hai_ancora_creato_un_conto">Non hai ancora creato un conto!</string>
+    <string name="vuoi_creare_un_conto_adesso">Vuoi creare un conto adesso?</string>
 
 </resources>
