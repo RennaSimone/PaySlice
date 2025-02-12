@@ -30,6 +30,7 @@ import com.example.payslice.model.Transazione;
 import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
+import com.example.payslice.ui.home.HomeActivity;
 import com.example.payslice.ui.home.dialog.ConfermaCancellazioneTransazioneDialog;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
@@ -155,6 +156,8 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         // Bottone indietro
         indietroButton = findViewById(R.id.button_indietro);
         indietroButton.setOnClickListener(v -> {
+            Intent intentBack = new Intent(GestisciTransazioneActivity.this, HomeActivity.class);
+            startActivity(intentBack);
             finish();
         });
         // Bottone salva

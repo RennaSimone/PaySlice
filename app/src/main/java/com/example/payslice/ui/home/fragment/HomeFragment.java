@@ -40,7 +40,8 @@ public class HomeFragment extends Fragment {
 
     private TransazioneViewModel transazioneViewModel;
     private ContoViewModel contoViewModel;
-    private CategoriaViewModel categoriaViewModel;
+
+    private boolean canNavigate = false;
 
     public View onCreateView(@NonNull LayoutInflater inflater,
                              ViewGroup container, Bundle savedInstanceState) {
@@ -54,10 +55,6 @@ public class HomeFragment extends Fragment {
         ContoRepository contoRepository = new ContoRepository(requireContext());
         ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
-
-        CategoriaRepository categoriaRepository = new CategoriaRepository(requireContext());
-        CategoriaViewModelFactory categoriaFactory = new CategoriaViewModelFactory(categoriaRepository);
-        categoriaViewModel = new ViewModelProvider(this, categoriaFactory).get(CategoriaViewModel.class);
 
         // Imposta RecyclerView
         RecyclerView recyclerView = view.findViewById(R.id.recyclerView_transazioni_home);
@@ -86,13 +83,17 @@ public class HomeFragment extends Fragment {
         aggiungiTransazioneButton.setOnClickListener(v -> {
             contoViewModel.getConti().observe(getViewLifecycleOwner(), conti -> {
                 if (conti != null && !conti.isEmpty()) {
-                    Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
-                    startActivity(intent);
+                    canNavigate = true;  // I conti sono presenti, possiamo navigare
                 } else {
                     showMancanzaContoDialog();
                 }
             });
 
+            // Esegui la navigazione solo quando il flag è impostato su true
+            if (canNavigate) {
+                Intent intent = new Intent(getContext(), GestisciTransazioneActivity.class);
+                startActivity(intent);
+            }
         });
 
         ImageView profiloButton = view.findViewById(R.id.button_profilo);
