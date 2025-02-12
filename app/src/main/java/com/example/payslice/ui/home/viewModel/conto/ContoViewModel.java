@@ -24,7 +24,8 @@ public class ContoViewModel extends ViewModel {
     }
 
     // Inserisce un nuovo conto
-    public void insertConto(Conto conto) {
+    public void insertConto(String nome, double importo, boolean inTotale) {
+        Conto conto = new Conto(nome, importo, inTotale);
         contoRepository.insert(conto);
     }
 
@@ -34,7 +35,12 @@ public class ContoViewModel extends ViewModel {
     }
 
     // Aggiorna un conto
-    public void updateConto(Conto conto) {
+    public void updateConto(int contoId, String nome, double importo, boolean inTotale) {
+        Conto conto = new Conto();
+        conto.setId(contoId);
+        conto.setNome(nome);
+        conto.setImporto(importo);
+        conto.setInTotale(inTotale);
         contoRepository.update(conto);
     }
 

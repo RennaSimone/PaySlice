@@ -91,42 +91,24 @@ public class GestisciContoActivity extends AppCompatActivity {
 
         // Bottone salva
         salvaButton = findViewById(R.id.button_salva);
-        salvaButton.setOnClickListener(v -> salvaConto(contoId));
-    }
+        salvaButton.setOnClickListener(v -> {
+            String nome = nomeEditText.getText().toString().trim();
+            String importoStr = importoEditText.getText().toString().trim();
 
-    // Metodo per salvare un nuovo conto
-    private void salvaConto(int contoId) {
-        String nome = nomeEditText.getText().toString().trim();
-        String importoStr = importoEditText.getText().toString().trim();
-
-        if (nome.isEmpty() || importoStr.isEmpty()) {
-            // Mostra un messaggio di errore se i campi sono vuoti
-            Toast.makeText(this, "Per favore, compila tutti i campi.", Toast.LENGTH_SHORT).show();
-            return;
-        }
-
-        double importo = Double.parseDouble(importoStr);
-        boolean inTotale = inTotaleSwitch.isChecked();
-
-        // Verifica se è stato passato un ID per modificare un conto esistente
-        if (contoId != 0) {
-            // Modifica il conto esistente
-            Conto contoEsistente = new Conto();
-
-            contoEsistente.setId(contoId);
-            contoEsistente.setNome(nome);
-            contoEsistente.setImporto(importo);
-            contoEsistente.setInTotale(inTotale);
-
-            contoViewModel.updateConto(contoEsistente);
-        } else {
-            // Crea un nuovo conto
-            Conto nuovoConto = new Conto(nome, importo, inTotale);
-            contoViewModel.insertConto(nuovoConto);
-        }
-
-        // Torna indietro alla schermata principale (ContiFragment)
-        finish();
+            if (nome.isEmpty() || importoStr.isEmpty()) {
+                // Mostra un messaggio di errore se i campi sono vuoti
+                Toast.makeText(this, "Per favore, compila tutti i campi.", Toast.LENGTH_SHORT).show();
+            } else {
+                double importo = Double.parseDouble(importoStr);
+                boolean inTotale = inTotaleSwitch.isChecked();
+                if (contoId != 0) {
+                    contoViewModel.updateConto(contoId, nome, importo, inTotale);
+                } else {
+                    contoViewModel.insertConto(nome, importo, inTotale);
+                }
+                finish();
+            }
+        });
     }
 
     // Metodo per caricare i dati di un conto esistente (modifica)
