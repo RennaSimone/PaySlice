@@ -35,11 +35,22 @@ public class TransazioneViewModel extends ViewModel {
         return transazioneRepository.getTransazioniByCategoriaId(categoriaId);
     }
 
-    public void insert(Transazione transazione) {
+    public void insert(String nome, int categoriaId, String tipo,
+                       int contoId, Date data, double importo) {
+        Transazione transazione = new Transazione(nome, categoriaId, tipo, contoId, data, importo);
         transazioneRepository.insert(transazione);
     }
 
-    public void update(Transazione transazione) {
+    public void update(int transazioneId, String nome, int categoriaId, String tipo,
+                       int contoId, Date data, double importo) {
+        Transazione transazione = new Transazione();
+        transazione.setId(transazioneId);
+        transazione.setNome(nome);
+        transazione.setImporto(importo);
+        transazione.setCategoriaId(categoriaId);
+        transazione.setContoId(contoId);
+        transazione.setData(data);
+        transazione.setTipo(tipo);
         transazioneRepository.update(transazione);
     }
 

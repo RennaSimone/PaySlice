@@ -172,85 +172,51 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         Date dataSelezionata = transazioneViewModel.getDataTransazione().getValue();
 
         if (nome.isEmpty() || importoStr.isEmpty() || categoriaSelezionataId == -1 || contoIdSelezionato == -1) {
-            Log.e("ERROR", "ORA ESEGUO IL LOG!");
             Toast.makeText(this, "Per favore, compila tutti i campi.", Toast.LENGTH_SHORT).show();
-            Log.e("ERROR", "ORA ESCO!");
             return;
         }
 
-        if (transazioneId != 0) {
-            // Recupera i dati della transazione esistente
-            transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazioneEsistente -> {
-                if (transazioneEsistente != null) {
-                    double vecchioImporto = transazioneEsistente.getImporto();
-                    double differenzaImporto = nuovoImporto - vecchioImporto;
-                    int vecchiaCategoriaId = transazioneEsistente.getCategoriaId();
-                    int vecchioContoId = transazioneEsistente.getContoId();
+        LiveData<Categoria> categoriaLiveData = categoriaViewModel.getCategoriaById(categoriaSelezionataId);
+        LiveDataUtils.observeOnce(categoriaLiveData, this, categoria -> {
+            if (categoria != null) {
+                boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
+                String tipo = categoria.getTipo();
+                if (transazioneId != 0) {
+                    transazioneViewModel.getTransazioneById(transazioneId).observe(this, transazioneEsistente -> {
+                        double vecchioImporto = transazioneEsistente.getImporto();
+                        double differenzaImporto = nuovoImporto - vecchioImporto;
+                        int vecchiaCategoriaId = transazioneEsistente.getCategoriaId();
+                        int vecchioContoId = transazioneEsistente.getContoId();
 
-                    // Creazione della nuova transazione aggiornata
-                    Transazione transazione = new Transazione();
-                    transazione.setId(transazioneId);
-                    transazione.setNome(nome);
-                    transazione.setImporto(nuovoImporto);
-                    transazione.setCategoriaId(categoriaSelezionataId);
-                    transazione.setContoId(contoIdSelezionato);
-                    transazione.setData(dataSelezionata);
+                        transazioneViewModel.update(transazioneId, nome, categoriaSelezionataId, tipo,
+                                contoIdSelezionato, dataSelezionata, nuovoImporto);
 
-                    LiveData<Categoria> categoriaLiveData = categoriaViewModel.getCategoriaById(categoriaSelezionataId);
-                    LiveDataUtils.observeOnce(categoriaLiveData, this, categoria -> {
-                        if (categoria != null) {
-                            boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
-                            transazione.setTipo(categoria.getTipo());
-
-                            transazioneViewModel.update(transazione);
-
-                            // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
-                            if (vecchiaCategoriaId != categoriaSelezionataId) {
-                                categoriaViewModel.aggiornaImportoCategoria(vecchiaCategoriaId, -vecchioImporto); // Ripristina saldo vecchio conto
-                                categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto); // Aggiorna saldo nuovo conto
-                            } else {
-                                // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
-                                categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, differenzaImporto);
-                            }
-
-                            // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
-                            if (vecchioContoId != contoIdSelezionato) {
-                                contoViewModel.aggiornaSaldoConto(vecchioContoId, -vecchioImporto, isEntrata); // Ripristina saldo vecchio conto
-                                contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata); // Aggiorna saldo nuovo conto
-                            } else {
-                                // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
-                                contoViewModel.aggiornaSaldoConto(contoIdSelezionato, differenzaImporto, isEntrata);
-                            }
-                            finish();
+                        if (vecchiaCategoriaId != categoriaSelezionataId) {
+                            categoriaViewModel.aggiornaImportoCategoria(vecchiaCategoriaId, -vecchioImporto); // Ripristina saldo vecchio conto
+                            categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto); // Aggiorna saldo nuovo conto
+                        } else {
+                            categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, differenzaImporto);
                         }
+
+                        // Se il conto è cambiato, ripristina il vecchio saldo e aggiorna il nuovo conto
+                        if (vecchioContoId != contoIdSelezionato) {
+                            contoViewModel.aggiornaSaldoConto(vecchioContoId, -vecchioImporto, isEntrata); // Ripristina saldo vecchio conto
+                            contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata); // Aggiorna saldo nuovo conto
+                        } else {
+                            // Se il conto è lo stesso, aggiorna solo la differenza dell'importo
+                            contoViewModel.aggiornaSaldoConto(contoIdSelezionato, differenzaImporto, isEntrata);
+                        }
+                        finish();
                     });
-                }
-            });
-        } else {
-            // Caso di nuova transazione
-            Transazione transazione = new Transazione();
-            transazione.setNome(nome);
-            transazione.setImporto(nuovoImporto);
-            transazione.setCategoriaId(categoriaSelezionataId);
-            transazione.setContoId(contoIdSelezionato);
-            transazione.setData(dataSelezionata);
-
-            LiveData<Categoria> categoriaLiveData = categoriaViewModel.getCategoriaById(categoriaSelezionataId);
-            LiveDataUtils.observeOnce(categoriaLiveData, this, categoria -> {
-                if (categoria != null) {
-                    boolean isEntrata = categoria.getTipo().equalsIgnoreCase("entrata");
-                    transazione.setTipo(categoria.getTipo());
-
-                    transazioneViewModel.insert(transazione);
-
+                } else {
+                    transazioneViewModel.insert(nome, categoriaSelezionataId, tipo,
+                            contoIdSelezionato, dataSelezionata, nuovoImporto);
                     categoriaViewModel.aggiornaImportoCategoria(categoriaSelezionataId, nuovoImporto);
                     contoViewModel.aggiornaSaldoConto(contoIdSelezionato, nuovoImporto, isEntrata);
-
-                    // Termina l'attività
                     finish();
                 }
-            });
-        }
+            }
+        });
     }
 
     // Metodo per caricare i dati di una transazione esistente (modifica)
