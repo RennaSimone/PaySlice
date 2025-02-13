@@ -17,8 +17,7 @@ public class FirebaseTransazioneDataSource {
 
     // Aggiungi una nuova transazione
     public void insert(Transazione transazione) {
-        //String transazioneIdString = String.valueOf(transazione.getId()); // Converte l'ID della transazione in Stringa
-        //transazioneRef.child(transazioneIdString).setValue(transazione); // Aggiungi la transazione come nodo figlio dell'utente
+        transazioneRef.push().setValue(transazione);
     }
 
     // Aggiorna una transazione esistente

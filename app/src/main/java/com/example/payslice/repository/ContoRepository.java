@@ -34,6 +34,16 @@ public class ContoRepository {
     // Elimina un conto (sia in locale che su Firebase)
     public void deleteById(int contoId) {
         contoDataSource.deleteById(contoId);
+
+        getContoById(contoId).observeForever(new Observer<Conto>() {
+            @Override
+            public void onChanged(Conto conto) {
+                // Una volta che il LiveData emette un valore, puoi eliminare il conto
+                if (conto != null) {
+                    firebaseContoDataSource.delete(conto);
+                }
+            }
+        });
     }
 
     // Restituisce tutti i conti

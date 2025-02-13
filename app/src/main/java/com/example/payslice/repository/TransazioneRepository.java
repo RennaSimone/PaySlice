@@ -46,16 +46,16 @@ public class TransazioneRepository {
     public void update(Transazione transazione) {
         // Aggiorna la transazione nella base locale
         transazioneDataSource.update(transazione);
-        // Aggiorna la transazione su Firebase
-        firebaseDataSource.update(transazione);
+
+
     }
 
     // Elimina una transazione
     public void deleteById(int transazioneId) {
         // Elimina la transazione dalla base locale
         transazioneDataSource.deleteById(transazioneId);
-        // Elimina la transazione anche su Firebase
-        firebaseDataSource.deleteById(transazioneId);
+
+
     }
 
     public void eliminaTransazioniByContoId(int contoId) {

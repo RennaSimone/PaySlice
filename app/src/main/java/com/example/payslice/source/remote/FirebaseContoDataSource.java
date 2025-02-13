@@ -49,4 +49,37 @@ public class FirebaseContoDataSource {
             }
         });
     }
+    public void delete(Conto conto) {
+        contoRef.orderByChild("id").equalTo(conto.getId()).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    // Log per vedere quante voci sono state trovate
+                    Log.d("FirebaseContoDataSource", "Conti trovati: " + dataSnapshot.getChildrenCount());
+
+                    for (DataSnapshot childSnapshot : dataSnapshot.getChildren()) {
+                        String firebaseKey = childSnapshot.getKey(); // Ottiene la chiave Firebase del conto
+                        Log.d("FirebaseContoDataSource", "ID trovato: " + firebaseKey); // Log della chiave trovata
+                        contoRef.child(firebaseKey).removeValue() // Rimuove il conto
+                                .addOnSuccessListener(aVoid -> {
+                                    Log.d("FirebaseContoDataSource", "Conto eliminato con ID: " + firebaseKey); // Log del conto eliminato
+                                })
+                                .addOnFailureListener(e -> {
+                                    Log.e("FirebaseContoDataSource", "Errore durante l'eliminazione del conto: " + e.getMessage()); // Log dell'errore
+                                });
+                        break; // Elimina solo il primo trovato (se gli ID sono univoci)
+                    }
+                } else {
+                    Log.d("FirebaseContoDataSource", "Nessun conto trovato con l'ID: " + conto.getId());
+                }
+            }
+
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+                Log.e("FirebaseContoDataSource", "Errore durante l'eliminazione: " + databaseError.getMessage());
+            }
+        });
+    }
+
+
 }
