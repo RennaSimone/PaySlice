@@ -26,7 +26,7 @@ import retrofit2.Response;
 import retrofit2.Retrofit;
 import retrofit2.converter.simplexml.SimpleXmlConverterFactory;
 
-public class PickACurrencyActivity extends AppCompatActivity {
+public class ConvertiValutaActivity extends AppCompatActivity {
 
     private EditText editTextAmount;
     private Spinner spinnerFromCurrency, spinnerToCurrency;
@@ -104,13 +104,13 @@ public class PickACurrencyActivity extends AppCompatActivity {
                     textViewLastUpdate.setText("Ultimo aggiornamento: " + lastUpdate);
 
                 } else {
-                    Toast.makeText(PickACurrencyActivity.this, "Errore nel caricamento dei dati", Toast.LENGTH_SHORT).show();
+                    Toast.makeText(ConvertiValutaActivity.this, "Errore nel caricamento dei dati", Toast.LENGTH_SHORT).show();
                 }
             }
 
             @Override
             public void onFailure(Call<ExchangeRates> call, Throwable t) {
-                Toast.makeText(PickACurrencyActivity.this, "Connessione fallita", Toast.LENGTH_SHORT).show();
+                Toast.makeText(ConvertiValutaActivity.this, "Connessione fallita", Toast.LENGTH_SHORT).show();
                 Log.e("API_FAILURE", "Errore nella chiamata API", t);
             }
         });

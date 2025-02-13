@@ -21,15 +21,12 @@ import androidx.recyclerview.widget.RecyclerView;
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
 import com.example.payslice.model.User;
-import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.activity.GestisciTransazioneActivity;
-import com.example.payslice.ui.home.activity.PickACurrencyActivity;
+import com.example.payslice.ui.home.activity.ConvertiValutaActivity;
 import com.example.payslice.ui.home.dialog.ConfermaLogoutDialog;
 import com.example.payslice.ui.home.dialog.MancanzaContoDialog;
-import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
-import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModelFactory;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
@@ -118,7 +115,7 @@ public class HomeFragment extends Fragment {
 
         exchangeButton.setOnClickListener(v -> {
             Log.d("HomeFragment", "Navigazione a PickACurrencyActivity...");
-            Intent intent = new Intent(getContext(), PickACurrencyActivity.class);
+            Intent intent = new Intent(getContext(), ConvertiValutaActivity.class);
             startActivity(intent);
         });
     }
