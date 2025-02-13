@@ -12,8 +12,9 @@ import java.util.Date;
 @TypeConverters(DateTypeConverter.class)
 public class Transazione {
 
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     private int id;
+
     private String nome;
     private int categoriaId;
     private String tipo;
@@ -25,6 +26,7 @@ public class Transazione {
 
     // Costruttore
     public Transazione(String nome, int categoriaId, String tipo, int contoId, Date data, double importo ) {
+        this.id = generateUniqueId();
         this.nome = nome;
         this.categoriaId = categoriaId;
         this.tipo = tipo;
@@ -89,5 +91,8 @@ public class Transazione {
         this.importo = importo;
     }
 
+    private int generateUniqueId() {
+        return (int) (System.currentTimeMillis() % Integer.MAX_VALUE);
+    }
 }
 

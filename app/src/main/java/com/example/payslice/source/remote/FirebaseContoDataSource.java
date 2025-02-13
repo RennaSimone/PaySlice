@@ -1,42 +1,52 @@
 package com.example.payslice.source.remote;
 
+import android.util.Log;
+
 import com.example.payslice.model.Conto;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
 import com.google.firebase.database.DatabaseReference;
 import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 public class FirebaseContoDataSource {
-    private DatabaseReference databaseReference;
+
+    private final DatabaseReference contoRef;
 
     public FirebaseContoDataSource(String userId) {
         FirebaseDatabase database = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/");
-        databaseReference = database.getReference("users").child(userId).child("conti"); // Conti organizzati per userId
+        contoRef = database.getReference("users").child(userId).child("conti");
     }
 
-    // Inserisce un nuovo conto su Firebase (l'ID è trattato come Stringa per Firebase)
+    // Aggiungi una nuova transazione
     public void insert(Conto conto) {
-        String contoId = String.valueOf(conto.getId());  // Convertiamo l'ID int in Stringa
-        databaseReference.child(contoId).setValue(conto);  // Aggiungi il conto su Firebase
+        contoRef.push().setValue(conto);
     }
 
-    // Aggiorna un conto esistente su Firebase
     public void update(Conto conto) {
-        String contoId = String.valueOf(conto.getId());  // Convertiamo l'ID int in Stringa
-        databaseReference.child(contoId).setValue(conto);  // Aggiorna il conto su Firebase
-    }
+        contoRef.orderByChild("id").equalTo(conto.getId()).addListenerForSingleValueEvent(new ValueEventListener() {
+            @Override
+            public void onDataChange(DataSnapshot dataSnapshot) {
+                if (dataSnapshot.exists()) {
+                    // Log per vedere quante voci sono state trovate
+                    Log.d("FirebaseContoDataSource", "Conti trovati: " + dataSnapshot.getChildrenCount());
 
-    // Elimina un conto per ID su Firebase
-    public void deleteById(int contoId) {
-        databaseReference.child(String.valueOf(contoId)).removeValue();  // Convertiamo l'ID int in Stringa
-    }
+                    for (DataSnapshot childSnapshot : dataSnapshot.getChildren()) {
+                        String firebaseKey = childSnapshot.getKey(); // Ottiene la chiave Firebase del conto
+                        Log.d("FirebaseContoDataSource", "ID trovato: " + firebaseKey); // Log della chiave trovata
+                        contoRef.child(firebaseKey).setValue(conto); // Sovrascrive il conto
+                        Log.d("FirebaseContoDataSource", "Conto aggiornato con ID: " + firebaseKey); // Log del conto aggiornato
+                        break; // Aggiorna solo il primo trovato (se gli ID sono univoci)
+                    }
+                } else {
+                    Log.d("FirebaseContoDataSource", "Nessun conto trovato con l'ID: " + conto.getId());
+                }
+            }
 
-    // Ottieni un conto per ID
-    public DatabaseReference getContoById(int contoId) {
-        return databaseReference.child(String.valueOf(contoId));  // Convertiamo l'ID int in Stringa
-    }
-
-    // Ottieni tutti i conti
-    public DatabaseReference getAllConti() {
-        return databaseReference;  // Ottieni tutti i conti
+            @Override
+            public void onCancelled(DatabaseError databaseError) {
+                Log.e("FirebaseContoDataSource", "Errore durante l'aggiornamento: " + databaseError.getMessage());
+            }
+        });
     }
 }
-

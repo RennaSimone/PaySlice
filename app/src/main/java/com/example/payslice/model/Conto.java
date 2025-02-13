@@ -7,14 +7,15 @@ import androidx.room.PrimaryKey;
 public class Conto {
 
     public Conto() {}
-
-    @PrimaryKey(autoGenerate = true)
+    @PrimaryKey
     private int id;
+
     private String nome;
     private double importo;
     private boolean inTotale;
 
     public Conto(String nome, double importo, boolean inTotale) {
+        this.id = generateUniqueId();
         this.nome = nome;
         this.importo = importo;
         this.inTotale = inTotale;
@@ -46,6 +47,10 @@ public class Conto {
 
     public boolean getInTotale() {
         return inTotale;
+    }
+
+    private int generateUniqueId() {
+        return (int) (System.currentTimeMillis() % Integer.MAX_VALUE);
     }
 
     @Override

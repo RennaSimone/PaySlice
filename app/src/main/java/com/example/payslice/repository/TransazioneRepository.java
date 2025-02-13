@@ -30,23 +30,32 @@ public class TransazioneRepository {
         return transazioneDataSource.getTransazioneById(transazioneId);
     }
 
-    // Inserisce una transazione
+    // Inserisce una nuova transazione
     public void insert(Transazione transazione) {
+        // Aggiungi la transazione alla base locale
         transazioneDataSource.insert(transazione);
-        firebaseDataSource.aggiungiTransazione(transazione, );
+        // Aggiungi la transazione a Firebase sotto l'ID dell'utente
+        firebaseDataSource.insert(transazione);
     }
 
     public LiveData<List<Transazione>> getTransazioniByTipo(String tipo) {
         return transazioneDataSource.getTransazioniByTipo(tipo);
     }
 
-    // Aggiorna una transazione
+    // Aggiorna una transazione esistente
     public void update(Transazione transazione) {
+        // Aggiorna la transazione nella base locale
         transazioneDataSource.update(transazione);
+        // Aggiorna la transazione su Firebase
+        firebaseDataSource.update(transazione);
     }
 
+    // Elimina una transazione
     public void deleteById(int transazioneId) {
+        // Elimina la transazione dalla base locale
         transazioneDataSource.deleteById(transazioneId);
+        // Elimina la transazione anche su Firebase
+        firebaseDataSource.deleteById(transazioneId);
     }
 
     public void eliminaTransazioniByContoId(int contoId) {

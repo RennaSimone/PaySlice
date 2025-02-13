@@ -12,9 +12,6 @@ import java.util.List;
 @Dao
 public interface CategoriaDao {
 
-    @Insert
-    void insertAll(List<Categoria> categorie);
-
     @Query("SELECT * FROM categoria")
     LiveData<List<Categoria>> getAllCategorie();
 
