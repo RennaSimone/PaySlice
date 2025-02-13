@@ -49,6 +49,7 @@ public class FirebaseContoDataSource {
             }
         });
     }
+
     public void delete(Conto conto) {
         contoRef.orderByChild("id").equalTo(conto.getId()).addListenerForSingleValueEvent(new ValueEventListener() {
             @Override
