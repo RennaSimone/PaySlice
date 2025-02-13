@@ -82,7 +82,7 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
         CategoriaViewModelFactory categoriaFactory = new CategoriaViewModelFactory(categoriaRepository);
         categoriaViewModel = new ViewModelProvider(this, categoriaFactory).get(CategoriaViewModel.class);
 
-        ContoRepository contoRepository = new ContoRepository(getApplicationContext());
+        ContoRepository contoRepository = new ContoRepository(getApplicationContext(), user.getIdToken());
         ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
 

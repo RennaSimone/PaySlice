@@ -18,12 +18,14 @@ import androidx.lifecycle.ViewModelProvider;
 
 import com.example.payslice.R;
 import com.example.payslice.model.Conto;
+import com.example.payslice.model.User;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 public class GestisciContoActivity extends AppCompatActivity {
 
@@ -39,9 +41,10 @@ public class GestisciContoActivity extends AppCompatActivity {
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gestisci_conto);
+        UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User user = userViewModel.getLoggedUser();
 
-        // Imposta il ViewModel per interagire con il repository
-        ContoRepository contoRepository = new ContoRepository(this);
+        ContoRepository contoRepository = new ContoRepository(getApplicationContext(), user.getIdToken());
         ContoViewModelFactory factory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, factory).get(ContoViewModel.class);
 

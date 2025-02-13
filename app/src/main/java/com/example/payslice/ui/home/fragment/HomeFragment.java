@@ -57,7 +57,7 @@ public class HomeFragment extends Fragment {
         TransazioneViewModelFactory factory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, factory).get(TransazioneViewModel.class);
 
-        ContoRepository contoRepository = new ContoRepository(requireContext());
+        ContoRepository contoRepository = new ContoRepository(requireContext(), user.getIdToken());
         ContoViewModelFactory contoFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoFactory).get(ContoViewModel.class);
 

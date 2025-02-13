@@ -33,7 +33,7 @@ public class TransazioneRepository {
     // Inserisce una transazione
     public void insert(Transazione transazione) {
         transazioneDataSource.insert(transazione);
-        firebaseDataSource.aggiungiTransazione(transazione);
+        firebaseDataSource.aggiungiTransazione(transazione, );
     }
 
     public LiveData<List<Transazione>> getTransazioniByTipo(String tipo) {

@@ -43,8 +43,10 @@ public class ContoSelezionatoActivity extends AppCompatActivity implements Confe
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_conto_selezionato);
+        UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User user = userViewModel.getLoggedUser();
 
-        ContoRepository contoRepository = new ContoRepository(this);
+        ContoRepository contoRepository = new ContoRepository(getApplicationContext(), user.getIdToken());
         ContoViewModelFactory contoViewModelFactory = new ContoViewModelFactory(contoRepository);
         contoViewModel = new ViewModelProvider(this, contoViewModelFactory).get(ContoViewModel.class);
 
@@ -64,8 +66,6 @@ public class ContoSelezionatoActivity extends AppCompatActivity implements Confe
                 textViewSaldo.setText(String.format(Locale.getDefault(), "€ %.2f", conto.getImporto()));
             }
         });
-        UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
-        User user = userViewModel.getLoggedUser();
 
         // Inizializza il ViewModel e Repository
         TransazioneRepository transazioneRepository = new TransazioneRepository(this, user.getIdToken());
