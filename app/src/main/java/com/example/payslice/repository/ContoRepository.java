@@ -4,7 +4,7 @@ import android.content.Context;
 import androidx.lifecycle.LiveData;
 
 import com.example.payslice.model.Conto;
-import com.example.payslice.source.ContoDataSource;
+import com.example.payslice.source.local.ContoDataSource;
 
 import java.util.List;
 

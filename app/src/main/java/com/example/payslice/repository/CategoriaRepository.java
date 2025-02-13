@@ -5,7 +5,7 @@ import android.content.Context;
 import androidx.lifecycle.LiveData;
 
 import com.example.payslice.model.Categoria;
-import com.example.payslice.source.CategoriaDataSource;
+import com.example.payslice.source.local.CategoriaDataSource;
 
 import java.util.List;
 

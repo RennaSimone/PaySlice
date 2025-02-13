@@ -27,6 +27,7 @@ import com.example.payslice.adapter.CategoriaAdapter;
 import com.example.payslice.model.Categoria;
 import com.example.payslice.model.Conto;
 import com.example.payslice.model.Transazione;
+import com.example.payslice.model.User;
 import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
@@ -38,6 +39,7 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 import com.example.payslice.util.LiveDataUtils;
 
 import java.text.SimpleDateFormat;
@@ -67,9 +69,11 @@ public class GestisciTransazioneActivity extends AppCompatActivity implements Co
     protected void onCreate(Bundle savedInstanceState) {
         super.onCreate(savedInstanceState);
         setContentView(R.layout.activity_gestisci_transazione);
+        UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User user = userViewModel.getLoggedUser();
 
-        // Imposta il ViewModel per interagire con il repository
-        TransazioneRepository transazioneRepository = new TransazioneRepository(getApplicationContext());
+        // Inizializza il ViewModel e Repository
+        TransazioneRepository transazioneRepository = new TransazioneRepository(this, user.getIdToken());
         TransazioneViewModelFactory factory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, factory).get(TransazioneViewModel.class);
 

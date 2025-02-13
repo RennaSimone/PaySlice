@@ -20,6 +20,7 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.model.User;
 import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.ContoRepository;
 import com.example.payslice.repository.TransazioneRepository;
@@ -33,6 +34,7 @@ import com.example.payslice.ui.home.viewModel.conto.ContoViewModel;
 import com.example.payslice.ui.home.viewModel.conto.ContoViewModelFactory;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 import java.util.Locale;
 
@@ -47,8 +49,11 @@ public class HomeFragment extends Fragment {
                              ViewGroup container, Bundle savedInstanceState) {
         View view = inflater.inflate(R.layout.fragment_home, container, false);
 
+        UserViewModel userViewModel = new ViewModelProvider(requireActivity()).get(UserViewModel.class);
+        User user = userViewModel.getLoggedUser();
+
         // Inizializza il ViewModel e Repository
-        TransazioneRepository transazioneRepository = new TransazioneRepository(getContext());
+        TransazioneRepository transazioneRepository = new TransazioneRepository(getContext(), user.getIdToken());
         TransazioneViewModelFactory factory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, factory).get(TransazioneViewModel.class);
 

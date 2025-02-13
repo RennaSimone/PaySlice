@@ -143,4 +143,13 @@ public class UserAuthenticationFirebaseDataSource {
     public boolean isUserLoggedIn() {
         return FirebaseAuth.getInstance().getCurrentUser() != null;
     }
+
+    public User getLoggedUser() {
+        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+        if (firebaseUser == null) {
+            return null;
+        } else {
+            return new User(firebaseUser.getDisplayName(), firebaseUser.getEmail(), firebaseUser.getUid());
+        }
+    }
 }

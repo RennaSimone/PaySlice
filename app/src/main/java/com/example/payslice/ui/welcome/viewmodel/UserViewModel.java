@@ -8,6 +8,7 @@ import com.example.payslice.model.Result;
 import com.example.payslice.repository.user.UserRepository;
 import com.example.payslice.source.user.UserAuthenticationFirebaseDataSource;
 import com.example.payslice.model.User;
+import com.google.firebase.auth.FirebaseUser;
 
 public class UserViewModel extends ViewModel {
 
@@ -90,5 +91,9 @@ public class UserViewModel extends ViewModel {
 
     public boolean isUserLoggedIn() {
         return userRepository.isUserLoggedIn();
+    }
+
+    public User getLoggedUser() {
+        return userRepository.getLoggedUser();
     }
 }

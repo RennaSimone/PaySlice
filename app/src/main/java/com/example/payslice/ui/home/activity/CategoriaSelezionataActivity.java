@@ -12,11 +12,13 @@ import androidx.recyclerview.widget.RecyclerView;
 
 import com.example.payslice.R;
 import com.example.payslice.adapter.TransazioneAdapter;
+import com.example.payslice.model.User;
 import com.example.payslice.repository.CategoriaRepository;
 import com.example.payslice.repository.TransazioneRepository;
 import com.example.payslice.ui.home.viewModel.categoria.CategoriaViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModel;
 import com.example.payslice.ui.home.viewModel.transazione.TransazioneViewModelFactory;
+import com.example.payslice.ui.welcome.viewmodel.UserViewModel;
 
 import java.util.Locale;
 
@@ -51,8 +53,11 @@ public class CategoriaSelezionataActivity extends AppCompatActivity {
                 textViewImporto.setText(String.format(Locale.getDefault(), "€ %.2f", categoria.getImporto()));
             }
         });
+        UserViewModel userViewModel = new ViewModelProvider(this).get(UserViewModel.class);
+        User user = userViewModel.getLoggedUser();
 
-        TransazioneRepository transazioneRepository = new TransazioneRepository(getApplicationContext());
+        // Inizializza il ViewModel e Repository
+        TransazioneRepository transazioneRepository = new TransazioneRepository(this, user.getIdToken());
         TransazioneViewModelFactory transazioneViewModelFactory = new TransazioneViewModelFactory(transazioneRepository);
         transazioneViewModel = new ViewModelProvider(this, transazioneViewModelFactory).get(TransazioneViewModel.class);
 
