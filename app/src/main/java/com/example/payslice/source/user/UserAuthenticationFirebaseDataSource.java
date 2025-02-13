@@ -1,5 +1,8 @@
 package com.example.payslice.source.user;
 
+import android.util.Log;
+
+import androidx.annotation.NonNull;
 import androidx.lifecycle.LiveData;
 import androidx.lifecycle.MutableLiveData;
 
@@ -13,6 +16,11 @@ import com.google.firebase.auth.FirebaseAuthInvalidUserException;
 import com.google.firebase.auth.FirebaseAuthUserCollisionException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.GoogleAuthProvider;
+import com.google.firebase.database.DataSnapshot;
+import com.google.firebase.database.DatabaseError;
+import com.google.firebase.database.DatabaseReference;
+import com.google.firebase.database.FirebaseDatabase;
+import com.google.firebase.database.ValueEventListener;
 
 // Classe che si occupa delle interazioni con Firebase Authentication
 
@@ -26,24 +34,42 @@ public class UserAuthenticationFirebaseDataSource {
 
     // Registrazione utente
     public LiveData<Result<String>> registerUser(String email, String password) {
-
         MutableLiveData<Result<String>> resultLiveData = new MutableLiveData<>();
 
         firebaseAuth.createUserWithEmailAndPassword(email, password)
                 .addOnCompleteListener(task -> {
                     if (task.isSuccessful()) {
-                        resultLiveData.setValue(new Result.Success<>("Registrazione avvenuta con successo!"));
-                    } else {
-                        if (task.getException() instanceof FirebaseAuthUserCollisionException) {
-                            resultLiveData.setValue(new Result.Error<>(new Exception("Esiste già un account con questa mail")));
-                        } else {
-                            resultLiveData.setValue(new Result.Error<>(task.getException()));
+
+                        FirebaseUser firebaseUser = firebaseAuth.getCurrentUser();
+                        if (firebaseUser != null) {
+
+                            User user = new User(
+                                    firebaseUser.getDisplayName() != null ? firebaseUser.getDisplayName() : "Anonimo",
+                                    firebaseUser.getEmail(),
+                                    null // L'idToken non è necessario qui
+                            );
+
+                            // Salva l'utente nel Realtime Database
+                            DatabaseReference databaseReference = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/").getReference("users");
+
+                            databaseReference.child(firebaseUser.getUid()).setValue(user)
+                                    .addOnCompleteListener(dbTask -> {
+                                        if (dbTask.isSuccessful()) {
+                                            resultLiveData.setValue(new Result.Success<>("Registrazione e salvataggio completati!"));
+                                        } else {
+                                            resultLiveData.setValue(new Result.Error<>(dbTask.getException()));
+                                        }
+                                    });
                         }
+                    } else {
+                        resultLiveData.setValue(new Result.Error<>(task.getException()));
                     }
                 });
 
+
         return resultLiveData;
     }
+
 
     // Login utente
     public LiveData<Result<String>> loginUser(String email, String password) {
@@ -80,7 +106,26 @@ public class UserAuthenticationFirebaseDataSource {
                                     firebaseUser.getEmail(),
                                     idToken
                             );
-                            callback.onComplete(new Result.Success<>(user));
+
+                            DatabaseReference databaseReference = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/").getReference("users");
+
+                            // Controlla se l'utente esiste già nel database
+                            databaseReference.child(firebaseUser.getUid()).addListenerForSingleValueEvent(new ValueEventListener() {
+                                @Override
+                                public void onDataChange(@NonNull DataSnapshot snapshot) {
+                                    if (!snapshot.exists()) {
+                                        // Se l'utente non esiste, lo salviamo nel database
+                                        databaseReference.child(firebaseUser.getUid()).setValue(user);
+                                    }
+                                    callback.onComplete(new Result.Success<>(user));
+                                }
+
+                                @Override
+                                public void onCancelled(@NonNull DatabaseError error) {
+                                    callback.onComplete(new Result.Error<>(error.toException()));
+                                }
+                            });
+
                         } else {
                             callback.onComplete(new Result.Error<>(new Exception("FirebaseUser is null")));
                         }
@@ -89,6 +134,7 @@ public class UserAuthenticationFirebaseDataSource {
                     }
                 });
     }
+
 
     public void signOut() {
         FirebaseAuth.getInstance().signOut();
