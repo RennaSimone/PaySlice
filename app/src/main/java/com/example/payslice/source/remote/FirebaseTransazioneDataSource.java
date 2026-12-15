@@ -1,5 +1,7 @@
 package com.example.payslice.source.remote;
 
+
+import com.example.payslice.util.Constants;
 import android.util.Log;
 
 import com.example.payslice.model.Transazione;
@@ -15,7 +17,7 @@ public class FirebaseTransazioneDataSource {
 
     // Costruttore che riceve l'ID dell'utente per accedere alle transazioni specifiche di quell'utente
     public FirebaseTransazioneDataSource(String userId) {
-        FirebaseDatabase database = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/");
+        FirebaseDatabase database = FirebaseDatabase.getInstance(Constants.DATABASE_URL);
         transazioneRef = database.getReference("users").child(userId).child("transazioni");
     }
 

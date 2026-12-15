@@ -1,15 +1,25 @@
-*.iml
-.gradle
-/local.properties
-/.idea/caches
-/.idea/libraries
-/.idea/modules.xml
-/.idea/workspace.xml
-/.idea/navEditor.xml
-/.idea/assetWizardSettings.xml
-.DS_Store
-/build
+# Gradle / build
+.gradle/
+build/
 /captures
 .externalNativeBuild
 .cxx
+.kotlin/
+
+# IDE
+*.iml
+.idea/
+
+# Config locale e segreti
 local.properties
+google-services.json
+*.jks
+*.keystore
+*.p12
+.env
+*.apk
+*.aab
+
+# OS
+.DS_Store
+Thumbs.db

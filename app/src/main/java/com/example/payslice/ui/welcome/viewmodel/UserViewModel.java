@@ -76,6 +76,7 @@ public class UserViewModel extends ViewModel {
             }
         });
     }
+
     public void logOut() {
         userRepository.logOut(); // Delegazione del logout al repository
         isLoggedOutLiveData.postValue(true); // Notifica il successo del logout

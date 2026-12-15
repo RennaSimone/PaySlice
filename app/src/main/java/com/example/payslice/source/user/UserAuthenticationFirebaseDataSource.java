@@ -1,5 +1,7 @@
 package com.example.payslice.source.user;
 
+
+import com.example.payslice.util.Constants;
 import android.util.Log;
 
 import androidx.annotation.NonNull;
@@ -50,7 +52,7 @@ public class UserAuthenticationFirebaseDataSource {
                             );
 
                             // Salva l'utente nel Realtime Database
-                            DatabaseReference databaseReference = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/").getReference("users");
+                            DatabaseReference databaseReference = FirebaseDatabase.getInstance(Constants.DATABASE_URL).getReference("users");
 
                             databaseReference.child(firebaseUser.getUid()).setValue(user)
                                     .addOnCompleteListener(dbTask -> {
@@ -107,7 +109,7 @@ public class UserAuthenticationFirebaseDataSource {
                                     idToken
                             );
 
-                            DatabaseReference databaseReference = FirebaseDatabase.getInstance("https://payslice-ccff2-default-rtdb.europe-west1.firebasedatabase.app/").getReference("users");
+                            DatabaseReference databaseReference = FirebaseDatabase.getInstance(Constants.DATABASE_URL).getReference("users");
 
                             // Controlla se l'utente esiste già nel database
                             databaseReference.child(firebaseUser.getUid()).addListenerForSingleValueEvent(new ValueEventListener() {

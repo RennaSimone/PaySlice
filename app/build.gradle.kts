@@ -1,6 +1,13 @@
+import java.util.Properties
+
 plugins {
     alias(libs.plugins.android.application)
     id("com.google.gms.google-services")
+}
+
+val localProps = Properties().apply {
+    val f = rootProject.file("local.properties")
+    if (f.exists()) f.inputStream().use { load(it) }
 }
 
 android {
@@ -15,6 +22,13 @@ android {
         versionName = "1.0"
 
         testInstrumentationRunner = "androidx.test.runner.AndroidJUnitRunner"
+
+        // URL del tuo Realtime Database Firebase: impostalo in local.properties (vedi README.md)
+        buildConfigField(
+            "String",
+            "FIREBASE_DATABASE_URL",
+            "\"${localProps.getProperty("firebase.database.url", "")}\""
+        )
     }
 
     buildTypes {
@@ -33,6 +47,7 @@ android {
     buildFeatures {
         viewBinding = true
         dataBinding = true
+        buildConfig = true
     }
 }
 
